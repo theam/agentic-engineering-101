@@ -9,12 +9,17 @@ shows when a learner turns on **Reading mode**.
 - One `reading.md` per module, next to its lesson: `content/en/NN-<slug>/reading.md`,
   with its Spanish counterpart at `content/es/NN-<slug>/reading.md`.
 - It is not the lesson and not the video script. It is the lesson understood
-  and ordered for reading: one **part** per video of the module, in the same
-  order and with the same title.
+  and ordered for reading, in the **parts** the lesson asks for. The parts
+  don't follow the videos: a module can have more or fewer parts than videos,
+  and each part has its own title.
 - Everything in it comes from the lesson, its lab and the glossary.
 - Academy reads the English file from a pinned commit when it builds, and
   draws it with its own components. A module gets Reading mode only when
-  Academy turns it on and its parts match the videos it publishes.
+  Academy turns it on.
+- Academy saves reading progress by part, apart from the videos. Once a
+  reading is published, changing the number or the order of its parts means
+  moving every learner's progress, so settle the parts before it is published.
+- Reading mode has no quiz. The quizzes stay with the videos.
 
 ## Structure
 
@@ -44,8 +49,8 @@ Paragraphs, bullet lists and **bold** as usual.
 ## Part 2 · …
 ```
 
-- `## Part N · Title`: one per video, numbered 1, 2, 3… The title is the
-  video's title. In Spanish, `## Parte N · Título`.
+- `## Part N · Title`: one per part, numbered 1, 2, 3… in order, with no gaps.
+  The title is the part's own, not a video's. In Spanish, `## Parte N · Título`.
 - `<!-- minutes: N -->`: reading time of the part. The only comment allowed
   inside a part.
 - The first blockquote of a part, before any section, is its main idea.
@@ -106,8 +111,8 @@ The better prompt is short because it leans on a system:
 Follow the [authoring guide](authoring.md). Two extra rules for a reading:
 
 - **The video is an extra. The text comes from the lesson and its lab.** A part
-  usually carries a bit more than its video, summarized and structured for
-  reading.
+  usually carries more than the videos that cover the same ground, summarized
+  and structured for reading.
 - **Introduce every person, study or term the first time it appears**, and keep
   each number with its limit when the lesson gives one.
 
