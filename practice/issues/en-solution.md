@@ -38,17 +38,17 @@ We checked this table by implementing S1 to S6, C1 and C2 minimally, each on its
 - S1 with C1 stops on `shelf/commands/list_books.py`. S6 with C1 stops on `shelf/commands/add.py`.
 - C1 with C2 stops on `tests/test_store.py`. Git merges `models.py` and `store.py` without complaint. If you resolve the test by taking either side, a stored-format test fails until someone decides what version 2 contains.
 
-We also replayed the labs' order with squash merges. S1 and S2 (lab 0), S3 (lab 2) and S6 (lab 3) landed on `main` first. Then S4, S5, C1 and C2 each branched from that `main`. S4 and S5 merged cleanly, and so did whichever of C1 and C2 went next. The other one, after merging `origin/main` into its branch, stopped only on `tests/test_store.py`, in either order, with the same stored-format failure until we applied the decision.
+We also tested squash merges. S1 (lab 0), S2, S3 (lab 2) and S6 (lab 3) landed on `main` first. Then S4, S5, C1 and C2 each branched from that `main`. S4 and S5 merged cleanly, and so did whichever of C1 and C2 went next. The other one, after merging `origin/main` into its branch, stopped only on `tests/test_store.py`, in either order, with the same stored-format failure until we applied the decision.
 
 Your agent's implementation will differ from ours, so treat these results as likely, not guaranteed.
 
-One way to split the work into three tracks for lab 6, once labs 0, 2 and 3 have landed S1, S2, S3 and S6:
+One way to split the work into three tracks for lab 6, if S1, S2, S3 and S6 have already landed:
 
 1. **Track A:** S4 and S5, one after the other. S4 adds a new command, and S5 adds one plus a `remove` method in `shelf/store.py`.
 2. **Track B:** C1.
 3. **Track C:** C2.
 
-If S1, S2, S3 or S6 is still open because you skipped a lab, add it to track A.
+If S1, S2, S3 or S6 is still open, add it to track A.
 
 All three can run at the same time. Merge track A first. Then there are two reasonable ways to land C1 and C2, and lab 4 records the choice as `D-0001`:
 
@@ -61,7 +61,7 @@ Neither is wrong. Choosing is a human decision, and making that decision on purp
 
 | Lab | Issues | What you do with them |
 | --- | --- | --- |
-| [Lab 0: the whole game](../../content/en/00-start-here/lab.md) | S1 | One agent builds a status filter. S2 and a fresh review are optional after module 03. |
+| [Lab 0: the whole game](../../content/en/00-start-here/lab.md) | S1 | One agent builds a status filter. |
 | [Lab 2: one agent, done well](../../content/en/02-one-agent-done-well/lab.md) | S3 | Take one issue through discuss → plan → build → verify, and log every correction you make. |
 | [Lab 3: close the loop](../../content/en/03-close-the-loop/lab.md) | S6 | Write S6's tests first, add a Stop hook that runs the tests, and watch it send an agent back to fix its implementation. |
 | [Lab 4: context is infrastructure](../../content/en/04-context-is-infrastructure/lab.md) | C1, C2 | No code. Decide which of the two merges first and record it as decision `D-0001`. |

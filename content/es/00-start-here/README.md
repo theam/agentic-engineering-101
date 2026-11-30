@@ -175,7 +175,7 @@ El segundo prompt dirige al agente a las fuentes, acota la respuesta, define qu�
 
 ## Otras formas de verlo
 
-**¿Primero el juego completo o primero los fundamentos?** En el laboratorio 0 empiezas con un agente y un pull request. Si quieres probar una segunda sesión y una revisión independiente, vuelve al ejercicio opcional después del módulo 03.
+**¿Primero el juego completo o primero los fundamentos?** En el laboratorio 0 empiezas con un agente y un pull request.
 
 **¿Hasta dónde llegar?** No todo el mundo quiere veinte sesiones. [Mitchell Hashimoto](https://mitchellh.com/writing/my-ai-adoption-journey) cuenta que obtiene un valor real con un único agente en segundo plano y las notificaciones desactivadas, y escribe: «No estoy ejecutando [¿todavía?] varios agentes, y ahora mismo no quiero hacerlo» (traducción propia). [Simon Willison](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) explica que solo puede centrarse en revisar e integrar un cambio importante a la vez. Son ingenieros serios, y el paralelismo no es una virtud en sí mismo.
 
