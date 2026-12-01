@@ -136,10 +136,7 @@ sigue con lo de la exportación
 ```
 
 ```prompt-strong
-Lee kb/ACTIVE.md y todo lo enlazado desde la fila de la exportación a CSV. En
-cinco líneas, dime el objetivo, el siguiente paso, el bloqueo y la decisión
-pendiente. Señala cualquier punto donde la base de conocimiento y el código
-actual no coincidan. Después espera.
+Lee kb/ACTIVE.md y todo lo enlazado desde la fila de la exportación a CSV. En cinco líneas, dime el objetivo, el siguiente paso, el bloqueo y la decisión pendiente. Señala cualquier punto donde la base de conocimiento y el código actual no coincidan. Después espera.
 ```
 
 El prompt mejor es una rutina corta para eso:
@@ -257,14 +254,11 @@ Mucho de lo que necesita una tarea vive fuera de tus repositorios: el hilo de ch
 Así que conecta al agente a donde vive el trabajo, con una herramienta de línea de comandos o un servidor MCP, una forma estándar de conectar herramientas y datos a un agente. Prefiere la línea de comandos cuando hay una buena herramienta: el agente normalmente ya la conoce, y no añade descripciones de herramientas al contexto. Después dale al agente el enlace, no la historia.
 
 ```prompt-weak
-La responsable de producto quiere que la exportación incluya etiquetas porque
-los clientes no paran de pedirlo. Añade etiquetas a la exportación CSV.
+La responsable de producto quiere que la exportación incluya etiquetas porque los clientes no paran de pedirlo. Añade etiquetas a la exportación CSV.
 ```
 
 ```prompt-strong
-Lee este hilo: [enlace al mensaje del chat]. Busca la issue relacionada y
-cualquier decisión en la base de conocimiento. Dime qué se pide de verdad, qué
-existe ya en el código y qué no está claro. Después espera.
+Lee este hilo: [enlace al mensaje del chat]. Busca la issue relacionada y cualquier decisión en la base de conocimiento. Dime qué se pide de verdad, qué existe ya en el código y qué no está claro. Después espera.
 ```
 
 El prompt mejor entrega la fuente, no tu resumen de ella:

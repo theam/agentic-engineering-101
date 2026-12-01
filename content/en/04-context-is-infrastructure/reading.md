@@ -136,9 +136,7 @@ continue with the export work
 ```
 
 ```prompt-strong
-Read kb/ACTIVE.md and everything linked from the CSV export row. In five lines,
-tell me the objective, the next step, the blocker and the open decision. Flag
-anything where the knowledge base and the current code disagree. Then wait.
+Read kb/ACTIVE.md and everything linked from the CSV export row. In five lines, tell me the objective, the next step, the blocker and the open decision. Flag anything where the knowledge base and the current code disagree. Then wait.
 ```
 
 The better prompt is a short routine for that:
@@ -256,14 +254,11 @@ Much of what a task needs lives outside your repositories: the chat thread where
 So connect the agent to where the work lives, through a command-line tool or an MCP server, a standard way to plug tools and data into an agent. Prefer a command-line tool when a good one exists: the agent usually knows it already, and it adds no tool descriptions to the context. Then give the agent the link, not the story.
 
 ```prompt-weak
-The product lead wants the export to include tags because customers keep
-asking for it. Add tags to the CSV export.
+The product lead wants the export to include tags because customers keep asking for it. Add tags to the CSV export.
 ```
 
 ```prompt-strong
-Read this thread: [link to the chat message]. Find the related issue and any
-decision in the knowledge base. Tell me what is actually being asked, what
-already exists in the code, and what is unclear. Then wait.
+Read this thread: [link to the chat message]. Find the related issue and any decision in the knowledge base. Tell me what is actually being asked, what already exists in the code, and what is unclear. Then wait.
 ```
 
 The better prompt hands over the source, not your summary of it:
