@@ -97,17 +97,3 @@ Lee el diff. Cuando el resultado sea el esperado, pídele al agente que haga com
 ## Reflexiona
 
 Guarda tres líneas para el [laboratorio 1](../01-from-chatbot-to-system/lab.md): qué le pediste al agente, qué comprobaste tú y en qué momento te quedaste esperando.
-
-## Para ir más allá
-
-**Opcional, después del módulo 03.** Prueba una segunda tarea del [catálogo de issues](../../../practice/issues/es.md), S2, que consiste en buscar libros por título o autor. Abre S2 como issue en tu repositorio de prácticas. Encárgasela a una segunda sesión en su propio [worktree de Git](../06-run-sessions-in-parallel/README.md). Pide a una sesión nueva que [revise un pull request](../07-agents-review-agents/README.md), contraste el cambio con su issue y ejecute los tests. Decide qué corregir, haz merge de los cambios que aceptes y retira los worktrees que hayas terminado de usar.
-
-Empieza S2 desde la carpeta de Shelf. El segundo comando abre otra carpeta de trabajo con una rama nueva.
-
-```sh
-git fetch origin
-git worktree add --no-track -b s2-search ../shelf-s2 origin/main
-cd ../shelf-s2
-```
-
-Dale a la nueva sesión el número real de la issue S2. Pídele que muestre un test en el que buscar `GARCÍA` encuentre `García`, que ejecute la suite y que abra su propio pull request. Pásale la URL a la sesión que revisa y pregúntale: «¿Qué criterio de aceptación podría fallar todavía? Ejecuta los tests y enséñame la evidencia». Ante cada hallazgo, corrígelo, abre una issue para más adelante o anota por qué discrepas. Después de integrar S2 y guardar el trabajo que quieras conservar, vuelve a tu carpeta principal de Shelf y ejecuta `git worktree remove ../shelf-s2`.

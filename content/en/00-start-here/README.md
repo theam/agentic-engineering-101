@@ -175,7 +175,7 @@ The second prompt points the agent at sources, bounds the answer, defines what "
 
 ## Other ways to see it
 
-**Whole game first, or foundations first?** Lab 0 starts with one agent and one pull request. If you want to try a second session and an independent review, return to the optional exercise after module 03.
+**Whole game first, or foundations first?** Lab 0 starts with one agent and one pull request.
 
 **How far should you go?** Not everyone wants twenty sessions. [Mitchell Hashimoto](https://mitchellh.com/writing/my-ai-adoption-journey) describes getting real value from a single background agent with notifications off, and writes: "I'm not [yet?] running multiple agents, and currently don't really want to." [Simon Willison](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) notes that he can only review and land one significant change at a time. These are serious engineers, and parallelism is not a virtue in itself.
 
