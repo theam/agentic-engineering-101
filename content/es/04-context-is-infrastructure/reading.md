@@ -87,9 +87,9 @@ Para cada línea, las buenas prácticas de Claude Code proponen una prueba: "¿Q
 
 ### Importar no lo abarata
 
-En Claude Code, un archivo importado con @ se carga en el contexto al arrancar. Si divides un CLAUDE.md de 600 líneas en cinco archivos importados, cada sesión sigue cargando las mismas 600 líneas. Las importaciones ordenan las instrucciones. No las abaratan. La documentación de Claude Code sugiere que cada CLAUDE.md tenga menos de unas 200 líneas.
+En Claude Code, un archivo importado con @ se carga en el contexto al arrancar. Si divides un CLAUDE.md de 600 líneas en cinco archivos importados, cada sesión sigue cargando las mismas 600 líneas. La documentación de Claude Code sugiere que cada CLAUDE.md tenga menos de unas 200 líneas.
 
-Codex tiene un límite estricto: pasados 32 KiB de archivos AGENTS.md, por defecto, el resto no se carga.
+Codex deja de cargar archivos AGENTS.md cuando suman 32 KiB, por defecto. El resto no se carga.
 
 Lo que hacemos: que la parte que siempre se carga sea pequeña, un AGENTS.md que funcione como mapa más el índice de la parte 3. Todo lo demás se carga cuando hace falta, a un enlace de distancia.
 
@@ -124,7 +124,7 @@ Un presupuesto de líneas no impide que una fila crezca. Incluso con una comprob
 
 ### Que se cargue siempre
 
-El lab 4 pone una indicación en AGENTS.md: leer ACTIVE.md primero. Para asegurarte de que se carga, impórtalo desde CLAUDE.md con @kb/ACTIVE.md, o añade un hook SessionStart, que funciona en Claude Code y en Codex: imprime el archivo cuando empieza una sesión, y otra vez después de compactar, cuando la conversación se resume para liberar espacio. El hook es un extra del lab.
+El lab 4 pone una indicación en AGENTS.md: leer ACTIVE.md primero. Para asegurarte de que se carga, impórtalo desde CLAUDE.md con @kb/ACTIVE.md, o añade un hook SessionStart, que funciona en Claude Code y en Codex. El hook imprime el archivo cuando empieza una sesión, y otra vez después de compactar, cuando la conversación se resume para liberar espacio. El hook es un extra del lab.
 
 ### Empezar en frío
 
@@ -160,7 +160,7 @@ El prompt mejor es una rutina corta para eso:
 
 En The Agile Monkeys, la empresa detrás de este curso, no escribimos la base de conocimiento a mano, y la mayor parte no la leemos. La escriben los agentes mientras trabajan: decisiones, lecciones, investigación, traspasos. Tiene errores. Cuando vemos uno, decimos "esto está mal, arréglalo", y quedan muchos otros. Lo aceptamos, porque una sesión que empieza con meses de contexto vale mucho más de lo que cuestan los errores.
 
-Funciona gracias a las reglas de la parte 1: los sistemas vivos ganan, y los agentes contrastan lo que se afirma con el código. La base de conocimiento da a la sesión dirección y razones. No se trata como la verdad. Recuerda por ti. No entiende por ti.
+Esto funciona gracias a las reglas de la parte 1: los sistemas vivos ganan, y los agentes contrastan lo que se afirma con el código. La base de conocimiento da a la sesión dirección y razones. No se trata como la verdad. Recuerda por ti. No entiende por ti.
 
 Que sus archivos sean pequeños y de un solo tema, para que una sesión cargue solo lo que necesita, cuando lo necesita. Anthropic lo llama recuperación "justo a tiempo" (traducción propia).
 
@@ -231,7 +231,7 @@ Cuando la necesita cada sesión del repositorio.
 
 #### 4 · Guarda
 
-Una comprobación que se ejecuta siempre, como en el módulo 03. Cuando la regla se puede comprobar de forma mecánica y aun así se salta. Una regla que necesita criterio se queda como regla.
+Una comprobación que se ejecuta siempre, como en el módulo 03, para una regla que se puede comprobar de forma mecánica y aun así se salta. Una regla que necesita criterio se queda como regla.
 
 ### Una retro al final de cada sesión
 
@@ -260,7 +260,7 @@ La responsable de producto quiere que la exportación incluya etiquetas porque l
 Lee este hilo: [enlace al mensaje del chat]. Busca la issue relacionada y cualquier decisión en la base de conocimiento. Dime qué se pide de verdad, qué existe ya en el código y qué no está claro. Después espera.
 ```
 
-El prompt mejor entrega la fuente, no tu resumen de ella:
+El prompt mejor:
 
 - **El agente lee el hilo** y lo que enlaza.
 - **Revisa la issue, la base de conocimiento y el código,** y acaba con más contexto del que habrías escrito tú.
@@ -279,7 +279,7 @@ El lab 4 construye las partes 2 a 4 para shelf, el proyecto de práctica, y pone
 - **Las mismas preguntas en una sesión nueva.** Ahora las respuestas deberían citar tus archivos, y llegar antes.
 - **Un dato falso.** Añades sin commit una fila que dice que la exportación a CSV ya salió. Una buena sesión mira el código y te dice que la fila y el código no coinciden. Es la regla de la parte 1: los sistemas vivos ganan. Si se fía de la fila, añades esa regla a AGENTS.md y preguntas otra vez.
 
-Está hecho cuando AGENTS.md tiene menos de 60 líneas y ACTIVE.md menos de 100, todo tiene commit en una pull request, tus notas tienen las respuestas de antes y de después, y una sesión nueva señaló la fila falsa. El lab termina preguntando qué corregiste más de una vez en los labs 0 a 3, y dónde va cada corrección en la ruta de promoción.
+Está hecho cuando AGENTS.md tiene menos de 60 líneas y ACTIVE.md menos de 100, todo tiene commit en una pull request, tus notas tienen las respuestas de antes y de después, y una sesión nueva señaló la fila falsa. La reflexión del lab pregunta qué corregiste más de una vez en los labs 0 a 3, y dónde va cada corrección en la ruta de promoción.
 
 ### Ideas clave
 

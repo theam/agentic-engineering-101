@@ -87,9 +87,9 @@ For each line, the Claude Code best practices suggest one test: "Would removing 
 
 ### Imports don't make it cheaper
 
-In Claude Code, a file imported with @ loads into context at launch. Split a 600-line CLAUDE.md into five imported files and every session still loads the same 600 lines. Imports organize your instructions. They don't make them cheaper. Claude Code's documentation suggests keeping each CLAUDE.md under about 200 lines.
+In Claude Code, a file imported with @ loads into context at launch. Split a 600-line CLAUDE.md into five imported files and every session still loads the same 600 lines. Claude Code's documentation suggests keeping each CLAUDE.md under about 200 lines.
 
-Codex has a strict limit: past 32 KiB of AGENTS.md files, by default, the rest isn't loaded at all.
+Codex stops loading AGENTS.md files once they total 32 KiB, by default. The rest isn't loaded at all.
 
 What we do: keep the always-loaded part small, an AGENTS.md that works as a map plus the index of part 3. Everything else loads on demand, one link away.
 
@@ -124,7 +124,7 @@ A line budget doesn't stop one row from growing. Even with a check enforcing the
 
 ### Load it every time
 
-Lab 4 puts a pointer in AGENTS.md: read ACTIVE.md first. To make sure it loads, import it from CLAUDE.md with @kb/ACTIVE.md, or add a SessionStart hook, which works in Claude Code and Codex: it prints the file when a session starts, and again after compaction, when the conversation is summarized to free space. The hook is a stretch goal of the lab.
+Lab 4 puts a pointer in AGENTS.md: read ACTIVE.md first. To make sure it loads, import it from CLAUDE.md with @kb/ACTIVE.md, or add a SessionStart hook, which works in Claude Code and Codex. The hook prints the file when a session starts, and again after compaction, when the conversation is summarized to free space. The hook is a stretch goal of the lab.
 
 ### Starting cold
 
@@ -160,7 +160,7 @@ The better prompt is a short routine for that:
 
 At The Agile Monkeys, the company behind this course, we don't write the knowledge base by hand, and we don't read most of it. Agents write it while they work: decisions, lessons, research, handoffs. It contains errors. When we see one, we say "this is wrong, fix it", and many others remain. We accept that, because a session that starts with months of context is worth far more than the errors cost.
 
-It works because of the rules in part 1: live systems win, and agents check claims against the code. The knowledge base gives a session direction and reasons. It isn't treated as the truth. It remembers for you. It doesn't understand for you.
+This works because of the rules in part 1: live systems win, and agents check claims against the code. The knowledge base gives a session direction and reasons. It isn't treated as the truth. It remembers for you. It doesn't understand for you.
 
 Keep its files small and on one topic each, so a session loads only what it needs, when it needs it. Anthropic calls this "just in time" retrieval.
 
@@ -231,7 +231,7 @@ When every session in the repository needs it.
 
 #### 4 · Guard
 
-A check that runs every time, as in module 03. When the rule can be checked mechanically and still gets missed. A rule that needs judgment stays a rule.
+A check that runs every time, as in module 03, for a rule that can be checked mechanically and still gets missed. A rule that needs judgment stays a rule.
 
 ### A retro at the end of each session
 
@@ -260,7 +260,7 @@ The product lead wants the export to include tags because customers keep asking 
 Read this thread: [link to the chat message]. Find the related issue and any decision in the knowledge base. Tell me what is actually being asked, what already exists in the code, and what is unclear. Then wait.
 ```
 
-The better prompt hands over the source, not your summary of it:
+The better prompt:
 
 - **The agent reads the thread** and what it links to.
 - **It checks the issue, the knowledge base and the code,** and ends up with more context than you would have typed.
@@ -279,7 +279,7 @@ Lab 4 builds parts 2 to 4 for shelf, the practice project, and tests part 1. You
 - **The same questions in a new session.** Now the answers should cite your files, and come faster.
 - **A false fact.** You add an uncommitted row saying a CSV export shipped. A good session checks the code and tells you the row and the code disagree. That is part 1's rule: live systems win. If it trusts the row, you add that rule to AGENTS.md and ask again.
 
-It's done when AGENTS.md stays under 60 lines and ACTIVE.md under 100, everything is committed in a pull request, your notes have the before and after answers, and a fresh session flagged the false row. The lab ends by asking what you corrected more than once in labs 0 to 3, and where each correction belongs on the promotion path.
+It's done when AGENTS.md stays under 60 lines and ACTIVE.md under 100, everything is committed in a pull request, your notes have the before and after answers, and a fresh session flagged the false row. The lab's reflection asks what you corrected more than once in labs 0 to 3, and where each correction belongs on the promotion path.
 
 ### Key points
 
