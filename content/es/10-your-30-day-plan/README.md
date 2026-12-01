@@ -55,7 +55,7 @@ El módulo 09 no tiene semana propia. Aplica su base de seguridad antes de la se
 
 ## Antes del día 1: prepara el terreno
 
-1. **Recupera tu punto de partida.** Abre las notas del [laboratorio 1](../01-from-chatbot-to-system/lab.md): sesiones en paralelo, PR mergeados, tiempo de ciclo, minutos humanos por PR, coste por PR mergeado, retrabajo, tiempo esperando al agente y uso del plan. Si te lo saltaste, dedica ahora los primeros tres a cinco días laborables a tomarlo. Sin punto de partida, la semana 4 es una opinión.
+1. **Recupera tu punto de partida.** Usa la [ampliación del laboratorio 1](../01-from-chatbot-to-system/lab.md) o hazla hoy para los 28 días anteriores al plan. Guarda cantidad de PR, mediana de tiempo de ciclo, fechas y método. Añade tiempo humano, coste o retrabajo cuando tengas una fuente.
 2. **Elige un repositorio** en el que vayas a trabajar todos los días durante el mes. Para las primeras semanas, elige uno en el que un PR malo sea una molestia, no un incidente. Si trabaja más gente en él, cuéntales lo que vas a hacer: vas a añadir archivos que van a ver.
 3. **Protege tiempo.** Unos 30 minutos al día de práctica deliberada además del trabajo normal, y 15 minutos para un check-in semanal. Si puedes, busca a alguien que siga el mismo plan y haz los check-ins en compañía.
 4. **Crea un archivo de plan** donde tu agente pueda leerlo, por ejemplo `kb/30-day-plan.md` en una base de conocimiento (knowledge base) personal o en el propio repositorio. El [laboratorio 10](lab.md) te da la plantilla.

@@ -17,7 +17,7 @@ The 90 minutes in the front matter are the lab's own time: about 30 minutes to s
 
 ## Before you start
 
-- **Your baseline** from [Lab 1](../01-from-chatbot-to-system/lab.md). If you don't have one, measure one working week first, before week 1.
+- **Your starting point.** Use the [Lab 1 stretch](../01-from-chatbot-to-system/lab.md) or run its command now for the 28 days before the plan. Save the repository, dates, merged PR count and median cycle time. Add other metrics when you have records.
 - **A repository:**
   - **On your own repo** (recommended): one you'll work in every day for the month. For the first weeks, pick one where a bad PR is an inconvenience, not an incident.
   - **Practice project:** if you can't use real code yet, compress the plan into four 1–2 hour sessions on your copy of [`practice/shelf`](../../../practice/shelf/). Session 1 is lab 4, session 2 is lab 3, session 3 is lab 6 (three tracks: S4 with S5, C1 and C2, including the conflict between C1 and C2), and session 4 is labs 7 and 8. The numbers will be tiny. The goal is the habit and the templates.
@@ -131,7 +131,7 @@ The 90 minutes in the front matter are the lab's own time: about 30 minutes to s
    Create kb/retrospective.md with a before/after table:
    Metric | Baseline | Week 4 | Change | Source | Confounders.
    Use the same method as the baseline in kb/30-day-plan.md. For merged PRs run
-   gh pr list --state merged --author "@me" --search "merged:>=YYYY-MM-DD"
+   the Lab 1 stretch command on the same repo for the final 28 days
    and show me the output. Take every number from a source you can show me.
    Leave a cell empty when there is no source. Do not estimate.
    ```

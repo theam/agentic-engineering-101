@@ -16,7 +16,7 @@ Measure one real week of agentic work in the units from [the lesson](README.md):
 ## Before you start
 
 - **A week of real agent work.** Your own repository gives the most useful numbers. On the [practice project](../../../practice/shelf/), use the week you did Labs 5 to 7. The numbers will be small, but the method is the same.
-- **Your baseline** from [Lab 1](../01-from-chatbot-to-system/lab.md).
+- **Earlier measurements**, if available. The [Lab 1 stretch](../01-from-chatbot-to-system/lab.md) records PR count and cycle time. This lab can be your first cost measurement.
 - **Access to what you pay for**: plan usage screens, invoices, the API console for any keys, and bills for review services.
 - `gh` signed in (`gh auth status`).
 - **A place to record results** in your knowledge base from [Lab 4](../04-context-is-infrastructure/lab.md), for example `kb/metrics/economics-<YYYY-MM-DD>.md`.
@@ -93,7 +93,7 @@ Measure one real week of agentic work in the units from [the lesson](README.md):
 
    The lesson has a [worked example](README.md#a-worked-example) if you want to check your arithmetic.
 
-   **Checkpoint:** every value is filled in. Next to the table, write one sentence comparing these numbers to your Lab 1 baseline.
+   **Checkpoint:** every value is filled in. Record the dates and method. Compare any earlier cost figure only if it covers a comparable window.
 
 7. **Gather evidence of token sinks.**
    - **Review rounds.** For your five largest merged PRs, run `gh pr view <n> --json reviews --jq '.reviews | length'`.
@@ -130,7 +130,7 @@ Measure one real week of agentic work in the units from [the lesson](README.md):
 - [ ] Cost per merged PR, rework rate, cost per net merged PR and human minutes are computed, with the formulas shown.
 - [ ] Three token sinks are listed, each backed by a number.
 - [ ] Each sink has one change and a metric to check next week.
-- [ ] The results are compared with your Lab 1 baseline.
+- [ ] The results have a dated comparison or are marked as my first cost measurement.
 - [ ] The file is committed to your knowledge base: `git log -1 --stat`.
 - [ ] No spend numbers were committed to a public repository.
 

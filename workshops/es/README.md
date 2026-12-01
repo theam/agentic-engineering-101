@@ -213,7 +213,7 @@ crea el resto.
 
 ### Punto de partida y lectura
 
-- [ ] **Empieza el [laboratorio 1, tu punto de partida](../../content/es/01-from-chatbot-to-system/lab.md),
+- [ ] **Empieza el [registro inicial del taller](https://github.com/theam/agentic-engineering-101/blob/bb4ee65c85067a6c7c05bef90f82ddf3dab50c1b/content/es/01-from-chatbot-to-system/lab.md),
   una semana antes del día 1.** Registra una semana normal de trabajo: sesiones
   en paralelo, PR mergeados, tiempo esperando al agente, uso del plan. El día 1
   solo lo terminas y fijas un objetivo. El seguimiento compara contra este punto
@@ -305,7 +305,7 @@ tarea cuando un laboratorio se alarga. La
 | 10:20 | 15 | Puesta en común: qué hizo el agente sin que se lo pidieras, qué salió mal, qué módulo explica cada paso | — |
 | 10:35 | 15 | Descanso | — |
 | 10:50 | 20 | Del chatbot al sistema: definición, el techo de adopción, qué dice la evidencia | [Lección 01](../../content/es/01-from-chatbot-to-system/README.md) |
-| 11:10 | 20 | **Laboratorio 1 (final):** consolidar el punto de partida que empezaste hace una semana y fijar un objetivo a 30 días | [Laboratorio 1](../../content/es/01-from-chatbot-to-system/lab.md) |
+| 11:10 | 20 | **Medición inicial (cierre):** consolidar el punto de partida que empezaste hace una semana y fijar un objetivo a 30 días | [Medición inicial del taller](https://github.com/theam/agentic-engineering-101/blob/bb4ee65c85067a6c7c05bef90f82ddf3dab50c1b/content/es/01-from-chatbot-to-system/lab.md) |
 | 11:30 | 20 | Un agente, bien usado: demo en directo de discutir → planificar → construir → verificar | [Lección 02](../../content/es/02-one-agent-done-well/README.md) |
 | 11:50 | 55 | **Laboratorio 2:** la issue S3 por el ciclo completo, con un registro de cada corrección | [Laboratorio 2](../../content/es/02-one-agent-done-well/lab.md) |
 | 12:45 | 60 | Comida | — |
@@ -450,7 +450,7 @@ de él.
 
 La promesa de esta guía es más trabajo en paralelo sin perder calidad.
 Comprobamos esa promesa con seis números. Cada participante los mide sobre su
-propio trabajo. El [laboratorio 1](../../content/es/01-from-chatbot-to-system/lab.md)
+propio trabajo. El [registro inicial del taller](https://github.com/theam/agentic-engineering-101/blob/bb4ee65c85067a6c7c05bef90f82ddf3dab50c1b/content/es/01-from-chatbot-to-system/lab.md)
 ya registra sesiones, PR mergeados, tiempo de ciclo, minutos humanos por PR,
 coste por PR mergeado, retrabajo, tiempo de espera y uso del plan. Las cohortes
 del workshop añaden una columna a esa semana de partida, la espera de revisión,
@@ -458,9 +458,9 @@ porque muestra adónde va la atención humana.
 
 | Métrica | Qué significa | Cómo recogerla | Ojo con |
 |---|---|---|---|
-| **Sesiones en paralelo sostenidas** | Sesiones de agente que mantuviste haciendo trabajo útil a la vez en un día típico: la mediana, no tu mejor momento. Apunta también el máximo | La columna `parallel` del registro del laboratorio 1, que rellenas cada vez que arrancas una sesión | Una sesión que lleva una hora esperando tu respuesta no está "trabajando" |
+| **Sesiones en paralelo sostenidas** | Sesiones de agente que mantuviste haciendo trabajo útil a la vez en un día típico: la mediana, no tu mejor momento. Apunta también el máximo | La columna `parallel` del registro del registro inicial del taller, que rellenas cada vez que arrancas una sesión | Una sesión que lleva una hora esperando tu respuesta no está "trabajando" |
 | **PR mergeados por semana** | Pull requests que impulsaste y que llegaron a la rama principal | `gh pr list --author "@me" --state merged --search "merged:>=YYYY-MM-DD"` | Contar no es valor. Partir un PR en tres infla la cifra |
-| **Tiempo de ciclo** | Desde que abres el pull request hasta el merge, mediana de la semana | Los campos `createdAt` y `mergedAt` que el laboratorio 1 guarda con `gh pr list --json`, resumidos por su script | Elige un único evento de inicio y úsalo en las dos mediciones |
+| **Tiempo de ciclo** | Desde que abres el pull request hasta el merge, mediana de la semana | Los campos `createdAt` y `mergedAt` que el registro inicial del taller guarda con `gh pr list --json`, resumidos por su script | Elige un único evento de inicio y úsalo en las dos mediciones |
 | **Espera de revisión** | Cuánto tiempo pasó un PR listo para una decisión humana (checks en verde, revisión automática cerrada) hasta que una persona decidió | Apunta cuándo lo marcas como listo y cuándo alguien decide; la línea temporal del PR ayuda | Suele ser el número más grande. Muestra dónde la atención humana es el cuello de botella |
 | **Coste por PR mergeado** | Gasto en agentes de la semana dividido entre PR mergeados | Cuotas de los planes prorrateadas a la semana, más el gasto en API (revisores automáticos incluidos), entre los PR mergeados | Más bajo no es automáticamente mejor: puede significar PR más pequeños y de menos valor |
 | **Uso del plan** | Lo cerca que trabajas de los límites de tus planes, y cuántas veces los alcanzas | La vista de uso de tu agente al final de cada día (consulta la [referencia de herramientas](../../content/es/reference/tools.md)) | Llegar al límite no es un fracaso. Te dice dónde mirar en el módulo 08 |
@@ -468,14 +468,14 @@ porque muestra adónde va la atención humana.
 Cuatro señales más mantienen honestos los números: el **retrabajo** (PR
 mergeados que necesitaron un arreglo posterior o una reversión en 7 días), los
 **minutos humanos por PR mergeado** (una muestra de cinco), el **tiempo
-esperando a un agente**, los tres del laboratorio 1, y una **autoevaluación de
+esperando a un agente**, los tres del registro inicial del taller, y una **autoevaluación de
 confianza** en las encuestas. No medimos líneas de código. Como dice DHH en el
 [Lex Fridman Podcast](https://lexfridman.com/dhh-2/), «las líneas de código son
 una métrica estúpida en general» (traducción propia).
 
 ### Cómo las recogemos
 
-1. **Antes:** el [laboratorio 1](../../content/es/01-from-chatbot-to-system/lab.md),
+1. **Antes:** el [registro inicial del taller](https://github.com/theam/agentic-engineering-101/blob/bb4ee65c85067a6c7c05bef90f82ddf3dab50c1b/content/es/01-from-chatbot-to-system/lab.md),
    durante una semana normal antes del día 1, sin hábitos del workshop.
 2. **Durante:** el [laboratorio 8](../../content/es/08-token-economics/lab.md), el
    día 2, ensaya el cálculo con números del workshop. Tienen ruido y salen de un
@@ -571,7 +571,7 @@ commits, base de conocimiento) y déjalo escrito en `AGENTS.md`.
 |---|---|
 | 4 semanas antes | Fecha, lugar o plataforma, facilitadores y ayudantes. Formulario de inscripción con las preguntas de itinerario y el consentimiento para métricas anónimas |
 | 2 semanas antes | Enviar la lista de trabajo previo de esta página. Cada participante confirma su plan y los permisos de su política |
-| 1 semana antes | Cada participante empieza el punto de partida del laboratorio 1. Los facilitadores repasan la lista de comprobación previa |
+| 1 semana antes | Cada participante empieza el punto de partida del registro inicial del taller. Los facilitadores repasan la lista de comprobación previa |
 | 3 días antes | Revisar las confirmaciones del trabajo previo; contactar con quien esté atascado |
 | El día anterior | Probar la red en la sala; preparar los materiales |
 | Después del día 2 | Enviar el mensaje de seguimiento, programar las cuatro sesiones, compartir la encuesta |

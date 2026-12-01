@@ -107,10 +107,10 @@ El [laboratorio 0](lab.md) sigue el enfoque del "juego completo" de [fast.ai](ht
 | Si… | Itinerario | No te saltes |
 |---|---|---|
 | empiezas con agentes de programación | Módulos 00 a 10 en orden, con todos los laboratorios | Los laboratorios 2 y 3. No abras sesiones en paralelo hasta que tu agente pueda verificar su propio trabajo. |
-| usas un agente cada día | Laboratorio 0 a buen ritmo, laboratorio 1 (tu punto de partida) y después los módulos 03, 04 y 05–08 | El módulo 04. Es el que más se saltan quienes usan agentes a diario y el que más necesitan. |
-| lideras un equipo o impartes workshops | Módulos 00, 01, 04, 07, 08, 09 y después la carpeta de workshops | El laboratorio 1, para ti, antes de pedir a nadie más que mida. |
+| usas un agente cada día | Laboratorio 0 a buen ritmo, laboratorio 1 (el relevo de una incidencia) y después los módulos 03, 04 y 05–08 | El módulo 04. Es el que más se saltan quienes usan agentes a diario y el que más necesitan. |
+| lideras un equipo o impartes workshops | Módulos 00, 01, 04, 07, 08, 09 y después la carpeta de workshops | Prueba el relevo del laboratorio 1 antes de hacerlo con tu equipo. |
 
-La mayoría de los módulos llevan entre una hora y dos horas y media, con su laboratorio. El laboratorio 1 te pide registrar una semana normal de trabajo, así que empiézalo pronto y sigue con el módulo 02 mientras pasa la semana.
+La mayoría de los módulos llevan entre una hora y dos horas y media, con su laboratorio. Puedes completar el relevo del laboratorio 1 en una sesión.
 
 ## Requisitos previos
 

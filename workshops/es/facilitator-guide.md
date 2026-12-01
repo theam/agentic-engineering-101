@@ -207,7 +207,7 @@ antes del descanso.
   1. La puesta en común después del laboratorio 0 baja a 5 minutos.
   2. El laboratorio 8 pasa a ser tarea, hecha en la semana 4 del seguimiento con
      datos reales.
-  3. El laboratorio 1 se termina en casa (casi todo el punto de partida es
+  3. La medición inicial del taller se termina en casa (casi todo el punto de partida es
      trabajo previo).
   4. El sprint se reduce a 60 minutos.
 - **Nunca recortes** el laboratorio 3 (barreras de seguridad), el laboratorio 5
@@ -328,7 +328,7 @@ todavía no hacía falta.*
 
 **Bloque:** día 1, 10:50–11:30 (charla de 20 minutos, laboratorio de 20
 minutos). Los participantes registraron su semana en casa, así que los 20
-minutos cubren solo la última parte del laboratorio 1: calcular los números,
+minutos cubren solo la última parte de la medición inicial del taller: calcular los números,
 escribir el punto de partida y fijar objetivos.
 
 **Demo:** sin código. Repite la encuesta del formulario de inscripción con notas

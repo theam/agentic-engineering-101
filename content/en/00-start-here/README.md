@@ -107,10 +107,10 @@ The labs share one **practice project**, [`shelf`](../../../practice/shelf/): a 
 | If you… | Path | Don't skip |
 |---|---|---|
 | are new to coding agents | Modules 00 to 10 in order, every lab | Labs 2 and 3. Don't run sessions in parallel until your agent can verify its own work. |
-| use one agent every day | Lab 0 at speed, lab 1 (your baseline), then modules 03, 04 and 05–08 | Module 04. Daily users skip it most often and need it most. |
-| lead a team or run workshops | Modules 00, 01, 04, 07, 08, 09, then the workshops folder | Lab 1 for yourself, before you ask anyone else to measure. |
+| use one agent every day | Lab 0 at speed, lab 1 (hand off an issue), then modules 03, 04 and 05–08 | Module 04. Daily users skip it most often and need it most. |
+| lead a team or run workshops | Modules 00, 01, 04, 07, 08, 09, then the workshops folder | Try the handoff in Lab 1 before running it with your team. |
 
-Most modules take one to two and a half hours, including the lab. Lab 1 asks you to log a normal week of work, so start it early and keep going with module 02 while the week runs.
+Most modules take one to two and a half hours, including the lab. You can finish the handoff in Lab 1 in one sitting.
 
 ## Prerequisites
 

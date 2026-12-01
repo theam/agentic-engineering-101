@@ -1,197 +1,79 @@
 ---
-title: "Lab 1 — Baseline yourself"
+title: "Lab 1 — Hand off a Shelf issue"
 module: 1
 kind: lab
-minutes: 60
+minutes: 25
 level: foundation
-last_reviewed: 2026-09-17
+last_reviewed: 2026-12-01
 ---
 
-# Lab 1 — Baseline yourself
+# Lab 1 — Hand off a Shelf issue
 
 ## Goal
 
-Measure one normal week of how you work with coding agents today, write down your starting point, and set one target. You will need this baseline in [module 10](../10-your-30-day-plan/README.md), when you compare your own before and after.
-
-Why bother: in [METR's 2025 study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), experienced developers believed AI had made them 20% faster when it had made them 19% slower. Your impression of your own speed is not data. A week of simple logging is.
-
-This lab takes about an hour of active time, spread over a week: 15 minutes to set up, two minutes a few times a day to log, and about 40 minutes at the end to compute and write. The rework count needs one more five-minute check a week later.
+Hand a Shelf issue to someone who has never seen your chat. Find out what they can recover from the code, what you have to explain again, and what lets them carry on when you leave a short note.
 
 ## Before you start
 
-- **Pick a normal week.** Not a holiday week, not an incident week, not the week you change tools. Measure how you work *now*, before applying anything from later modules.
-- **Know where your usage shows up.** Each agent reports plan usage or spend in its own way, through a usage view in the tool or the vendor's account page. The [tools reference](../reference/tools.md) lists where to look for common agents; for Claude Code, see [managing costs](https://code.claude.com/docs/en/costs).
-- **Check the GitHub CLI** with `gh auth status`. You'll count pull requests with it.
-- **Choose a private place for your notes**, outside any work repository. Your baseline may include spend, and it is yours, not a performance report.
-
-**With the practice project:** if you don't write much code in a normal week, use [shelf](../../../practice/shelf/) as your "work". Take issues S3 to S6 from the [issue list](../../../practice/issues/en.md), one or two per day, working the way you do today, and log exactly as below. Do it in a second copy of the project, for example `~/code/shelf-baseline` published as its own repository, because labs 2, 3 and 6 implement those issues in your main copy. The numbers will be less realistic, but you'll still see your habits.
-
-**On your own repo:** this is the better option. Log your real work on your real repositories.
+Use your Shelf copy from [Lab 0](../00-start-here/lab.md). **Invite a classmate if one is available.** Give them access to the same project files for each handoff. You can do the whole lab yourself in another terminal. Start a fresh agent session each time, with only the project files for context. Leave shared chat history, memory and session summaries out of both attempts.
 
 ## Steps
 
-### 1. Write your guesses first (5 minutes)
+### 1. Investigate together in your first chat
 
-Before measuring anything, create `baseline.md` and write your honest guesses:
+A reader imports the same book twice. What happens? Ask the agent to reproduce it on a temporary shelf. It can run these commands from the Shelf folder:
 
-```markdown
-## Guesses (written before measuring)
-- Pull requests I merge in a typical week:
-- Agent sessions I run at the same time, most of the day:
-- Maximum sessions at the same time:
-- Minutes per day I spend waiting for or watching an agent:
-- Times per day I check something the agent could have checked itself:
-- Times per day I re-explain project context to an agent:
+```sh
+export SHELF_PATH="$(mktemp -d)/books.json"
+python3 -m shelf add Dune "Frank Herbert"
+python3 -m shelf add Dune "Frank Herbert"
+python3 -m shelf list
 ```
 
-**Checkpoint:** six guesses written down, dated.
+Shelf assigns two IDs. Choose what **should** happen for an exact title and author match. An importer might want the existing ID and a successful exit so it can continue. A librarian might want an error so they can review the duplicate. Both are defensible. Tell the agent which you chose, why, and what output would demonstrate it. Keep the decision in this chat for now. Leave the project files untouched.
 
-### 2. Set up a log (10 minutes)
+### 2. Try handing it over
 
-Create `baseline-log.csv` next to it, with this header:
+Have your classmate open a clean session, or open one yourself. Start a timer and send this request:
 
-```text
-date,time,repo,task,kind,parallel,waited_min,i_verified,re_explained
-```
+> Pick up the duplicate-book issue. What behavior did we agree on, where can you find that decision, and how would you check it? Wait before editing.
 
-Add one row each time you start an agent session:
+Let the recipient investigate. If they guess correctly, ask where the agreement is recorded. Supply what is missing until they can explain the decision and the check. Note elapsed time and how many clarifications **you** supplied. Stop before editing. Even with a classmate, keep their first answer out of the next session.
 
-| Column | What to write |
-|---|---|
-| `kind` | `plan`, `implement`, `review`, `question` or `other` |
-| `parallel` | How many other agent sessions were active when you started this one |
-| `waited_min` | Minutes you spent watching or waiting for this session, instead of doing something else (estimate when the session ends) |
-| `i_verified` | How many times you ran tests or checked output the agent could have checked itself |
-| `re_explained` | How many times you explained project context the agent should already have |
+### 3. Leave the next person a note
 
-Example row:
+Return to your original chat. Ask the agent to write a short `handoff.md` in the project: what it reproduced, what you decided and why, and the next check to run. Read it. Record the time this took separately. Make this file available to the next session, including to your classmate if they use another checkout.
 
-```text
-2026-09-21,10:40,billing-api,fix rounding bug,implement,1,12,2,1
-```
+### 4. Try the same handoff again
 
-> [!TIP]
-> Keep the log open in a split pane, or dictate rows at the end of each session. If you forget a session, many tools let you list past sessions (in Claude Code, `/resume` shows them), which helps you fill gaps at the end of the day. A roughly right log beats a perfect log you abandon on Wednesday.
-
-**Checkpoint:** by the end of day one, the log has a row for every session you remember starting.
-
-### 3. Record your plan usage and spend at the start and end of the week (5 minutes total)
-
-On day one and on the last day, write down for each tool: the plan and its monthly fee, the usage or spend shown, any extra usage or API spend, and whether you hit a limit during the week (and when).
-
-**Checkpoint:** two readings per tool, or a note saying the tool doesn't show usage, and a fee or spend figure for every tool you pay for.
-
-### 4. Count your pull requests and your minutes at the end of the week (15 minutes)
-
-In each repository you worked on, save the merged pull requests with their timestamps next to your notes, and list the open ones:
-
-```bash
-gh pr list --author "@me" --state merged --search "merged:>=YYYY-MM-DD" --limit 100 \
-  --json number,title,createdAt,mergedAt > ~/baseline/merged-prs-REPO.json
-gh pr list --author "@me" --state open
-```
-
-Replace `YYYY-MM-DD` with the first day of your week, `REPO` with the repository's name, and `~/baseline` with the private folder where you keep `baseline.md`. If you work across many repositories, GitHub's web search accepts the same filter: `is:pr author:@me is:merged merged:>=YYYY-MM-DD`. The script in step 5 turns the saved files into a count and a median **cycle time**, from opening a pull request to merging it. Keep that start event: module 10 compares against it.
-
-Estimate **human minutes per merged pull request**. Pick five merged pull requests, mixing small and large. For each one, estimate the minutes you spent reading, deciding and unblocking, rounded to 5, using your calendar, notifications and memory. Average the five.
-
-Also count **rework**: merged pull requests from this week that needed a follow-up fix or a revert within 7 days of merging. Pull requests merged late in the week haven't had their 7 days yet, so put a reminder in your calendar and check this number again a week after the week ends.
-
-**Checkpoint:** four numbers: merged, still open, human minutes per merged pull request, and rework, with a reminder to re-check rework.
-
-### 5. Let the agent write the arithmetic, not do it (10 minutes)
-
-Don't paste your log into a chat and ask for totals. A language model can re-type a number wrong and still sound confident. Ask for a script, then run it yourself:
-
-❌ **Weak prompt**
-
-```text
-here's my log, give me the averages
-```
-
-✅ **Better prompt**
-
-```text
-Write a Python script, summarize.py, standard library only, that reads
-baseline-log.csv (columns: date,time,repo,task,kind,parallel,waited_min,
-i_verified,re_explained) and prints: number of sessions, sessions per day,
-maximum and median of (parallel + 1), total and per-day waited_min,
-total i_verified, total re_explained, and a count of sessions by kind.
-It also reads every merged-prs-*.json file in the folder (a JSON list of
-objects with createdAt and mergedAt) and prints the number of merged pull
-requests and the median hours from createdAt to mergedAt.
-Print a warning for any row or entry it can't parse instead of skipping it
-silently. Don't read or print anything else. I'll run it myself.
-```
-
-Run it:
-
-```bash
-python summarize.py baseline-log.csv
-```
-
-Spot-check one number by hand, for example the number of sessions on one day. If it doesn't match, fix the script, not the number.
-
-**Checkpoint:** the script runs, reports no unexplained warnings, and one number matches your manual check.
-
-### 6. Write the baseline (10 minutes)
-
-Add this to `baseline.md`, filling every row or writing "no data":
-
-```markdown
-## Measured: week of YYYY-MM-DD
-| Metric | Guess | Measured | Source |
-|---|---|---|---|
-| Merged pull requests | | | summarize.py |
-| Cycle time, opened → merged (median hours) | — | | summarize.py |
-| Human minutes per merged pull request (sample of five) | — | | my estimate |
-| Cost per merged pull request (week's AI spend ÷ merged) | — | | step 3 fees and spend |
-| Rework (merged PRs that needed a follow-up fix or revert within 7 days) | — | | gh pr list + memory, re-checked a week later |
-| Sessions per day | — | | summarize.py |
-| Typical sessions at the same time (median) | | | summarize.py |
-| Maximum sessions at the same time | | | summarize.py |
-| Minutes per day waiting for or watching an agent | | | summarize.py |
-| Times I verified what the agent could have verified | | | summarize.py |
-| Times I re-explained context | | | summarize.py |
-| Plan usage at end of week, per tool | — | | usage view |
-| Limits hit (when) | — | | usage view |
-
-## Where I am today
-One paragraph: autocomplete, chatbot, a few parallel sessions, or many tracks?
-Which symptom from the module 01 diagnosis table fits me best?
-
-## My target for the 30-day plan
-- One practice number to move (for example: "I verify for the agent 15 times a week → 3"):
-- One outcome number that must not get worse (for example: rework):
-```
-
-For the week's AI spend, prorate each plan's monthly fee to one week (fee × 12 ÷ 52) and add any extra usage or API spend from step 3. [Module 08](../08-token-economics/README.md) explains how to read cost per merged pull request without fooling yourself.
-
-**Checkpoint:** the table is complete, and each target has a number.
-
-### 7. Pick targets that can't be gamed (5 minutes)
-
-Look at your targets again. A target like "run 5 sessions at once" is easy to hit and says nothing about results. Pair every activity target with an outcome that must hold: merged pull requests that didn't need rework, or review time per pull request.
-
-**Checkpoint:** every activity target has an outcome number next to it.
+Open a third, independent session with the updated files. Send **the exact request from step 2**. Give the agent a chance to find the note on its own. Stop timing at the same point and count your clarifications again. Now say **“Continue with that.”** Let it implement the agreed behavior. Repeat the two adds on a fresh temporary shelf. Check what the second add returned and how many books remain. If the note missed something, fix it and say what was missing.
 
 ## Done when
 
-- [ ] `baseline-log.csv` covers five working days, with a row per session.
-- [ ] `python summarize.py baseline-log.csv` runs without unexplained warnings.
-- [ ] `baseline.md` has your guesses, the measured table with every row filled or marked "no data", and a short "Where I am today" paragraph.
-- [ ] The table includes the numbers module 10 compares: merged pull requests, cycle time, human minutes per merged pull request, cost per merged pull request and rework (re-checked a week later).
-- [ ] You wrote one practice target and one outcome target, each with a number.
-- [ ] The files are saved somewhere you'll find them in module 10.
+- [ ] I tried the same handoff in two independent sessions, first with just the project and then with the note.
+- [ ] My note records the decision, its reason and a check the next person can run.
+- [ ] I checked the second add and the final list against our decision.
+
+In **What did you learn?**, give the chosen behavior and observed result, then compare the two handoffs: time, clarifications and what you had to repeat or could simply continue. Include time spent writing the note. If someone took the handoff, you can mention what they asked. A slower second attempt is a valid observation.
 
 ## Reflect
 
-- **Where was the biggest gap between your guesses and the measurements?** Remember it the next time you feel faster.
-- **Where did your time go?** Waiting, verifying for the agent or re-explaining? Each points to a module: [06](../06-run-sessions-in-parallel/README.md), [03](../03-close-the-loop/README.md) and [04](../04-context-is-infrastructure/README.md).
-- **Did measuring change how you worked this week?** It often does. Note it, so you don't count that change as progress later.
-- **Which single symptom would you fix first,** if you could fix only one?
+What made “Continue with that” enough, or what was still missing? Once the next person can find the decision and the check, you can spend your attention on the next change. In [module 04](../04-context-is-infrastructure/README.md) you will give decisions a regular home and teach agents where to look, so each handoff takes less manual preparation.
 
 ## Stretch
 
-- **A team baseline.** Run the lab with your team, and share only aggregates. Agree up front that nobody's numbers are used to judge performance, or people will log what they think you want to see.
-- **Compare with lab 0.** Look at your three lines from [lab 0](../00-start-here/lab.md). Did the week confirm them?
+Take a private baseline **today** from a repository you already work in. Use [GitHub CLI](https://cli.github.com/manual/gh_pr_list) inside it. Set the inclusive dates to the 28 days before you started the course. For example:
+
+```sh
+window=2026-11-03..2026-11-30
+gh pr list --state merged --author '@me' --limit 1000 \
+  --search "merged:$window" --json createdAt,mergedAt --jq '
+  map(((.mergedAt | fromdateiso8601) - (.createdAt | fromdateiso8601)) / 3600) |
+  sort | length as $n |
+  if $n >= 1000 then error("Range too large: use a smaller repository")
+  else {merged: $n, median_hours: (if $n == 0 then null
+    elif $n % 2 == 1 then .[($n/2 | floor)]
+    else ((.[($n/2)-1] + .[$n/2])/2) end)} end'
+```
+
+Save the dates, repository, command, number of your merged PRs and median hours from opening to merge. This is elapsed time, including review waits. With zero PRs the median is unavailable. To include this exercise in your hand-in, add only the dates and the two aggregate results to your reflection. Keep repository and PR details private. As you try later modules at work, note when you apply a practice. In [Lab 10](../10-your-30-day-plan/lab.md), repeat the measurement on the same repo for another 28 days and compare.

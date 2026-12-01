@@ -16,7 +16,7 @@ Mide una semana real de trabajo con agentes en las unidades de [la lección](REA
 ## Antes de empezar
 
 - **Una semana de trabajo real con agentes.** Tu propio repositorio es el que da los números más útiles. En el [proyecto de práctica](../../../practice/shelf/), usa la semana en la que hiciste los laboratorios 5 a 7. Los números serán pequeños, pero el método es el mismo.
-- **Tu punto de partida** del [laboratorio 1](../01-from-chatbot-to-system/lab.md).
+- **Medidas anteriores**, si las tienes. La [ampliación del laboratorio 1](../01-from-chatbot-to-system/lab.md) recoge cantidad de PR y tiempo de ciclo. Aquí puedes tomar tu primera medida de coste.
 - **Acceso a lo que pagas**: pantallas de uso de los planes, facturas, la consola de la API si tienes claves y las facturas de los servicios de revisión.
 - `gh` con la sesión iniciada (`gh auth status`).
 - **Un sitio donde apuntar los resultados** en la base de conocimiento (knowledge base) del [laboratorio 4](../04-context-is-infrastructure/lab.md), por ejemplo `kb/metrics/economics-<AAAA-MM-DD>.md`.
@@ -93,7 +93,7 @@ Mide una semana real de trabajo con agentes en las unidades de [la lección](REA
 
    La lección tiene un [ejemplo resuelto](README.md#un-ejemplo-resuelto) si quieres comprobar tus cuentas.
 
-   **Punto de control:** todos los valores están rellenos. Junto a la tabla, escribe una frase que compare estos números con tu punto de partida del laboratorio 1.
+   **Punto de control:** todos los valores están rellenos. Anota las fechas y el método. Compara con una medida de coste anterior si cubre un periodo comparable.
 
 7. **Reúne evidencia de los sumideros de tokens.**
    - **Rondas de revisión.** En tus cinco PR mergeados más grandes, ejecuta `gh pr view <n> --json reviews --jq '.reviews | length'`.
@@ -132,7 +132,7 @@ Mide una semana real de trabajo con agentes en las unidades de [la lección](REA
 - [ ] El coste por PR mergeado, la tasa de retrabajo, el coste por PR mergeado neto y los minutos humanos están calculados, con las fórmulas a la vista.
 - [ ] Hay tres sumideros de tokens, cada uno respaldado por un número.
 - [ ] Cada sumidero tiene un cambio y una métrica para comprobar la semana que viene.
-- [ ] Los resultados están comparados con tu punto de partida del laboratorio 1.
+- [ ] Los resultados tienen una comparación fechada o constan como mi primera medida de coste.
 - [ ] El archivo tiene commit en tu base de conocimiento: `git log -1 --stat`.
 - [ ] No hay cifras de gasto en ningún repositorio público.
 
