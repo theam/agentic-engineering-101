@@ -73,7 +73,7 @@ A good AGENTS.md holds what the agent can't work out from the code, and points t
 - **A map:** where things live, one line per folder.
 - **Commands:** install, run every check, run one test.
 - **Rules that fail the build.**
-- **Working agreements,** such as "fix the change, not the check", or never reading secret files.
+- **Working agreements,** such as "fix the change, not the check".
 - **What done means:** the checks pass and their output is pasted, a change in behavior has a test that fails when the change is reverted, and the index of work in flight shows the new state.
 
 ### What stays out
@@ -89,14 +89,13 @@ For each line, the Claude Code best practices suggest one test: "Would removing 
 
 In Claude Code, a file imported with @ loads into context at launch. Split a 600-line CLAUDE.md into five imported files and every session still loads the same 600 lines. Imports organize your instructions. They don't make them cheaper. Claude Code's documentation suggests keeping each CLAUDE.md under about 200 lines.
 
-Codex has a harder limit: past 32 KiB of AGENTS.md files, by default, the rest isn't loaded at all.
+Codex has a strict limit: past 32 KiB of AGENTS.md files, by default, the rest isn't loaded at all.
 
 What we do: keep the always-loaded part small, an AGENTS.md that works as a map plus the index of part 3. Everything else loads on demand, one link away.
 
 ### Key points
 
 - One AGENTS.md for every agent. CLAUDE.md imports it.
-- Only what the agent can't work out from the code.
 - Imports don't make it cheaper. Keep the always-loaded part a map.
 
 ## Part 3 · What we are doing now
@@ -125,7 +124,7 @@ A line budget doesn't stop one row from growing. Even with a check enforcing the
 
 ### Load it every time
 
-A pointer in AGENTS.md that says "read it first" is what lab 4 starts with. To make sure it loads, import it from CLAUDE.md with @kb/ACTIVE.md, or add a SessionStart hook, which works in Claude Code and Codex: it prints the file when a session starts and again after the conversation is compacted, summarized to free space. The hook is a stretch goal of the lab.
+Lab 4 puts a pointer in AGENTS.md: read ACTIVE.md first. To make sure it loads, import it from CLAUDE.md with @kb/ACTIVE.md, or add a SessionStart hook, which works in Claude Code and Codex: it prints the file when a session starts, and again after compaction, when the conversation is summarized to free space. The hook is a stretch goal of the lab.
 
 ### Starting cold
 
@@ -141,7 +140,7 @@ Read kb/ACTIVE.md and everything linked from the CSV export row. In five lines, 
 
 The better prompt is a short routine for that:
 
-- **It starts from the index,** and only the row that matters.
+- **It reads the index,** and only what one row links to.
 - **It asks for disagreements with the code** before any work.
 - **It waits,** so the next step is your decision.
 
@@ -169,7 +168,7 @@ Keep its files small and on one topic each, so a session loads only what it need
 
 A decision record is a short file in the knowledge base: what was decided, why, the options considered and its status.
 
-Decisions change. When one does, don't edit or delete its record. Mark it superseded, with the date and a link to the record that replaces it, and keep it. A note under its title says why it stays, for example that it explains why old exports lack a field.
+Decisions change. When one does, don't edit or delete its record. Mark it superseded, with the date and a link to the record that replaces it, and keep it. A note under its title says why it stays.
 
 Why keep dead decisions?
 
@@ -194,7 +193,7 @@ What matters is that the knowledge base exists. Where it lives depends on your s
 
 ### Key points
 
-- Agents write the knowledge base. You correct it, and live systems win.
+- Agents write the knowledge base, and you correct it.
 - Supersede decisions, never delete them.
 - If it isn't committed, the next session doesn't have it.
 
@@ -236,7 +235,7 @@ A check that runs every time, as in module 03. When the rule can be checked mech
 
 ### A retro at the end of each session
 
-Don't depend on remembering to say "remember this". End each session with a short retro: ask the agent to list every correction you had to give it, and to propose where each one belongs, as a memory entry, an AGENTS.md line, a check, or a change to a skill, a packaged workflow the agent loads when it's relevant. You decide what stays.
+Don't depend on remembering to say "remember this". End each session with a short retro: ask the agent to list every correction you had to give it, and to propose where each one belongs, as a memory entry, an AGENTS.md line, a check, or a change to a skill. A skill is a packaged workflow the agent loads when it's relevant. You decide what stays.
 
 ### Meetings feed the knowledge base, then the backlog
 
@@ -251,7 +250,7 @@ You read three lists instead of five hundred issues. Transcripts are sensitive: 
 
 Much of what a task needs lives outside your repositories: the chat thread where someone asked for it, the email with the deadline, the document with the spec, the logs where it fails. When the agent can't reach those, you become the bridge. You read, summarize and retype, and the agent gets your summary instead of the source.
 
-So connect the agent to where the work lives, through a command-line tool or an MCP server, a standard way to plug tools and data into an agent. Prefer a command-line tool when a good one exists: the agent usually knows it already, and it adds no tool descriptions to the context. Then give the agent the link, not the story.
+So connect the agent to where the work lives, through a command-line tool or an MCP server. MCP is a standard way to plug tools and data into an agent. Prefer a command-line tool when a good one exists: the agent usually knows it already, and it adds no tool descriptions to the context. Then give the agent the link, not the story.
 
 ```prompt-weak
 The product lead wants the export to include tags because customers keep asking for it. Add tags to the CSV export.
@@ -275,10 +274,10 @@ Lab 4 builds parts 2 to 4 for shelf, the practice project, and tests part 1. You
 
 - **Questions before any context.** A fresh session answers three questions about the project. Without context it can only guess, and you note which answers have no source. That is your baseline.
 - **What only you know.** The objective, the work in flight, what done means, and the order of two issues that both change how books are stored. None of it is in the code. Labs 5 and 6 reuse your decision, so you make it once.
-- **The contract, the index and the decision record.** Part 2, part 3 and part 4, written by the agent from your notes and corrected by you in one sentence, not by editing the files.
-- **Commit before testing,** so the next session sees it. Part 4.
+- **The contract, the index and the decision record.** The agent writes them from your notes (parts 2 to 4). You correct them in one sentence, not by editing the files.
+- **Commit before testing,** so the next session sees it.
 - **The same questions in a new session.** Now the answers should cite your files, and come faster.
-- **A false fact.** You add an uncommitted row saying a CSV export shipped. A good session checks the code and tells you they disagree. That is part 1's rule: live systems win. If it trusts the row, you add that rule to AGENTS.md and ask again.
+- **A false fact.** You add an uncommitted row saying a CSV export shipped. A good session checks the code and tells you the row and the code disagree. That is part 1's rule: live systems win. If it trusts the row, you add that rule to AGENTS.md and ask again.
 
 It's done when AGENTS.md stays under 60 lines and ACTIVE.md under 100, everything is committed in a pull request, your notes have the before and after answers, and a fresh session flagged the false row. The lab ends by asking what you corrected more than once in labs 0 to 3, and where each correction belongs on the promotion path.
 

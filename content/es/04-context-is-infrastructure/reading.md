@@ -73,7 +73,7 @@ Un buen AGENTS.md guarda lo que el agente no puede deducir del código, y apunta
 - **Un mapa:** dónde está cada cosa, una línea por carpeta.
 - **Comandos:** instalar, ejecutar todas las comprobaciones, ejecutar un test.
 - **Reglas que rompen el build.**
-- **Acuerdos de trabajo,** como "arregla el cambio, no la comprobación" (traducción propia), o no leer nunca archivos con secretos.
+- **Acuerdos de trabajo,** como "arregla el cambio, no la comprobación" (traducción propia).
 - **Qué significa terminado:** las comprobaciones pasan y su salida está pegada, un cambio de comportamiento tiene un test que falla si se quita el cambio, y el índice del trabajo en marcha muestra el estado nuevo.
 
 ### Qué se queda fuera
@@ -89,14 +89,13 @@ Para cada línea, las buenas prácticas de Claude Code proponen una prueba: "¿Q
 
 En Claude Code, un archivo importado con @ se carga en el contexto al arrancar. Si divides un CLAUDE.md de 600 líneas en cinco archivos importados, cada sesión sigue cargando las mismas 600 líneas. Las importaciones ordenan las instrucciones. No las abaratan. La documentación de Claude Code sugiere que cada CLAUDE.md tenga menos de unas 200 líneas.
 
-Codex tiene un límite más duro: pasados 32 KiB de archivos AGENTS.md, por defecto, el resto no se carga.
+Codex tiene un límite estricto: pasados 32 KiB de archivos AGENTS.md, por defecto, el resto no se carga.
 
 Lo que hacemos: que la parte que siempre se carga sea pequeña, un AGENTS.md que funcione como mapa más el índice de la parte 3. Todo lo demás se carga cuando hace falta, a un enlace de distancia.
 
 ### Ideas clave
 
 - Un AGENTS.md para todos los agentes. CLAUDE.md lo importa.
-- Solo lo que el agente no puede deducir del código.
 - Importar no lo abarata. Que la parte que siempre se carga sea un mapa.
 
 ## Parte 3 · Qué estamos haciendo ahora
@@ -125,7 +124,7 @@ Un presupuesto de líneas no impide que una fila crezca. Incluso con una comprob
 
 ### Que se cargue siempre
 
-El lab 4 empieza con una indicación en AGENTS.md que dice "léelo primero". Para asegurarte de que se carga, impórtalo desde CLAUDE.md con @kb/ACTIVE.md, o añade un hook SessionStart, que funciona en Claude Code y en Codex: imprime el archivo cuando empieza una sesión y otra vez después de compactar la conversación, es decir, de resumirla para liberar espacio. El hook es un extra del lab.
+El lab 4 pone una indicación en AGENTS.md: leer ACTIVE.md primero. Para asegurarte de que se carga, impórtalo desde CLAUDE.md con @kb/ACTIVE.md, o añade un hook SessionStart, que funciona en Claude Code y en Codex: imprime el archivo cuando empieza una sesión, y otra vez después de compactar, cuando la conversación se resume para liberar espacio. El hook es un extra del lab.
 
 ### Empezar en frío
 
@@ -141,7 +140,7 @@ Lee kb/ACTIVE.md y todo lo enlazado desde la fila de la exportación a CSV. En c
 
 El prompt mejor es una rutina corta para eso:
 
-- **Empieza por el índice,** y solo por la fila que importa.
+- **Lee el índice,** y solo lo que enlaza una fila.
 - **Pide las discrepancias con el código** antes de trabajar.
 - **Espera,** para que el siguiente paso lo decidas tú.
 
@@ -169,7 +168,7 @@ Que sus archivos sean pequeños y de un solo tema, para que una sesión cargue s
 
 Un registro de decisión es un archivo corto en la base de conocimiento: qué se decidió, por qué, las opciones que se valoraron y su estado.
 
-Las decisiones cambian. Cuando una cambia, no edites ni borres su registro. Márcalo como sustituido, con la fecha y un enlace al registro que lo reemplaza, y consérvalo. Una nota bajo su título dice por qué se queda, por ejemplo que explica por qué a las exportaciones antiguas les falta un campo.
+Las decisiones cambian. Cuando una cambia, no edites ni borres su registro. Márcalo como sustituido, con la fecha y un enlace al registro que lo reemplaza, y consérvalo. Una nota bajo su título dice por qué se queda.
 
 ¿Por qué guardar decisiones muertas?
 
@@ -194,7 +193,7 @@ Lo que importa es que la base de conocimiento exista. Dónde vive depende de tu 
 
 ### Ideas clave
 
-- La base de conocimiento la escriben los agentes. La corriges tú, y los sistemas vivos ganan.
+- La base de conocimiento la escriben los agentes, y la corriges tú.
 - Sustituye las decisiones, nunca las borres.
 - Si no tiene commit, la siguiente sesión no lo tiene.
 
@@ -236,7 +235,7 @@ Una comprobación que se ejecuta siempre, como en el módulo 03. Cuando la regla
 
 ### Una retro al final de cada sesión
 
-No dependas de acordarte de decir "recuerda esto". Termina cada sesión con una retro corta: pide al agente que enumere cada corrección que tuviste que hacerle, y que proponga dónde va cada una: una entrada de memoria, una línea en AGENTS.md, una comprobación, o un cambio en una skill, un flujo de trabajo empaquetado que el agente carga cuando hace falta. Tú decides qué se queda.
+No dependas de acordarte de decir "recuerda esto". Termina cada sesión con una retro corta: pide al agente que enumere cada corrección que tuviste que hacerle, y que proponga dónde va cada una: una entrada de memoria, una línea en AGENTS.md, una comprobación, o un cambio en una skill. Una skill es un flujo de trabajo empaquetado que el agente carga cuando hace falta. Tú decides qué se queda.
 
 ### Las reuniones alimentan la base de conocimiento, y después el backlog
 
@@ -251,7 +250,7 @@ Lees tres listas en vez de quinientas issues. Las transcripciones son sensibles:
 
 Mucho de lo que necesita una tarea vive fuera de tus repositorios: el hilo de chat donde alguien la pidió, el correo con la fecha límite, el documento con la especificación, los logs donde falla. Si el agente no llega a ellos, el puente eres tú. Lees, resumes y lo vuelves a escribir, y el agente recibe tu resumen en vez de la fuente.
 
-Así que conecta al agente a donde vive el trabajo, con una herramienta de línea de comandos o un servidor MCP, una forma estándar de conectar herramientas y datos a un agente. Prefiere la línea de comandos cuando hay una buena herramienta: el agente normalmente ya la conoce, y no añade descripciones de herramientas al contexto. Después dale al agente el enlace, no la historia.
+Así que conecta al agente a donde vive el trabajo, con una herramienta de línea de comandos o un servidor MCP. MCP es una forma estándar de conectar herramientas y datos a un agente. Prefiere la línea de comandos cuando hay una buena herramienta: el agente normalmente ya la conoce, y no añade descripciones de herramientas al contexto. Después dale al agente el enlace, no la historia.
 
 ```prompt-weak
 La responsable de producto quiere que la exportación incluya etiquetas porque los clientes no paran de pedirlo. Añade etiquetas a la exportación CSV.
@@ -275,10 +274,10 @@ El lab 4 construye las partes 2 a 4 para shelf, el proyecto de práctica, y pone
 
 - **Preguntas antes de tener contexto.** Una sesión nueva responde tres preguntas sobre el proyecto. Sin contexto solo puede adivinar, y apuntas qué respuestas no tienen fuente. Es tu punto de partida.
 - **Lo que solo sabes tú.** El objetivo, el trabajo en marcha, qué significa terminado, y el orden de dos issues que cambian las dos cómo se guardan los libros. Nada de eso está en el código. Los labs 5 y 6 reutilizan tu decisión, así que la tomas una sola vez.
-- **El contrato, el índice y el registro de decisión.** Las partes 2, 3 y 4, escritos por el agente a partir de tus notas y corregidos por ti con una frase, sin editar tú los archivos.
-- **Commit antes de probar,** para que la siguiente sesión lo vea. Parte 4.
+- **El contrato, el índice y el registro de decisión.** Los escribe el agente a partir de tus notas (partes 2 a 4). Tú los corriges con una frase, sin editar los archivos.
+- **Commit antes de probar,** para que la siguiente sesión lo vea.
 - **Las mismas preguntas en una sesión nueva.** Ahora las respuestas deberían citar tus archivos, y llegar antes.
-- **Un dato falso.** Añades sin commit una fila que dice que la exportación a CSV ya salió. Una buena sesión mira el código y te dice que no coinciden. Es la regla de la parte 1: los sistemas vivos ganan. Si se fía de la fila, añades esa regla a AGENTS.md y preguntas otra vez.
+- **Un dato falso.** Añades sin commit una fila que dice que la exportación a CSV ya salió. Una buena sesión mira el código y te dice que la fila y el código no coinciden. Es la regla de la parte 1: los sistemas vivos ganan. Si se fía de la fila, añades esa regla a AGENTS.md y preguntas otra vez.
 
 Está hecho cuando AGENTS.md tiene menos de 60 líneas y ACTIVE.md menos de 100, todo tiene commit en una pull request, tus notas tienen las respuestas de antes y de después, y una sesión nueva señaló la fila falsa. El lab termina preguntando qué corregiste más de una vez en los labs 0 a 3, y dónde va cada corrección en la ruta de promoción.
 
