@@ -240,3 +240,11 @@ Spanish labels: `❌ **Prompt débil**` / `✅ **Prompt mejor**`.
 - [ ] Quotes are verbatim, ≤ 25 words and linked. New sources are in `sources.md`.
 - [ ] No employee names, client names or confidential details.
 - [ ] AI assistance disclosed in the pull request and commit trailers.
+
+## Writing a lab students can pick up today
+
+- Open the goal with something the learner wants to accomplish. Name what they will do and what they will learn to do more easily. Let them measure any improvement for themselves.
+- Keep prerequisites to the materials needed to start. Introduce a tool, a choice or an optional collaborator in the step where it matters. Make the solo route complete.
+- Carry the learner’s project and practice data forward. Explain when to merge a finished change, and use isolated data when a check needs it.
+- For a handoff, pause at a real implementation boundary. Give both attempts the same code, request and stopping point. Put the decision in the project between attempts and compare what the next session can recover.
+- When learners change code, ask for a reviewable PR, a runnable check and a brief reflection. Keep personal data and private chat histories out of the evidence.

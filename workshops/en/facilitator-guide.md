@@ -586,9 +586,7 @@ always deciding, and your attention, not the agents, sets the ceiling.*
   flip between passing and failing. Stop all three, run `git status`, discard
   anything nobody can explain, create the worktrees and restart from the kickoff
   prompts. Starting over is cheaper than untangling.
-- **Sessions see each other's books.** The tests use a temporary file, but when
-  an agent tries the command by hand it uses the default data file
-  (`~/.shelf.json`), shared by every worktree. Set `SHELF_PATH` to a different
+- **Sessions see each other's books.** The tests use a temporary file, but sessions may still point at the same library during manual checks. Set `SHELF_PATH` to a different
   file in each worktree. It's the small version of the shared databases and
   ports you'll meet on real projects.
 - **Git refuses to create a worktree because the branch is already checked out

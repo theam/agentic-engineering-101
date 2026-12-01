@@ -13,7 +13,6 @@ It is the practice project for the labs of Agentic Engineering 101. It is small 
 Run these from this folder (`practice/shelf`). Use `python3` instead of `python` if that is how Python 3 is called on your machine.
 
 ```sh
-export SHELF_PATH=/tmp/practice-shelf.json   # keep practice data out of your real shelf
 python -m shelf add "Dune" "Frank Herbert"
 python -m shelf add "Kindred" "Octavia E. Butler" --status reading
 python -m shelf start 1
@@ -21,7 +20,7 @@ python -m shelf finish 1
 python -m shelf list
 ```
 
-The last command prints:
+On an empty library, the last command prints the following. On an existing library, use the ID returned by `add` for `start` and `finish`.
 
 ```text
 #1 [done] Dune by Frank Herbert
@@ -39,7 +38,7 @@ The help comes from the code, so it is always current. That is why this README d
 
 ### Where your shelf is stored
 
-In `~/.shelf.json`, unless the `SHELF_PATH` environment variable names another file.
+From the root of the practice project, Shelf saves your books in `books.json`. Git ignores it. The installed CLI uses `~/.shelf.json` outside the project. Set `SHELF_PATH` to choose another file in either case.
 
 ### Exit codes
 
@@ -97,7 +96,7 @@ Follow [Lab 0’s setup and checks](../../content/en/00-start-here/lab.md#before
 `shelf` es una lista de lectura mínima para la línea de comandos y el proyecto de práctica de los laboratorios de Agentic Engineering 101. Solo necesita Python 3.10 o superior, sin dependencias.
 
 - Pruébalo desde esta carpeta con `python -m shelf --help`.
-- Tus libros se guardan en `~/.shelf.json`. Para usar otro archivo, define la variable de entorno `SHELF_PATH`.
+- Desde la raíz del proyecto, tus libros se guardan en `books.json`, que Git ignora. Fuera del proyecto, la CLI instalada usa `~/.shelf.json`. Para usar otro archivo, define la variable de entorno `SHELF_PATH`.
 - Ejecuta los tests desde esta carpeta con `python -m unittest`. Nunca tocan tu `~/.shelf.json` real.
 - Para los laboratorios, sigue la [preparación y las comprobaciones del laboratorio 0](../../content/es/00-start-here/lab.md#antes-de-empezar). Si lees este archivo en tu repositorio independiente de Shelf, continúa en el [laboratorio 0 del curso](https://github.com/theam/agentic-engineering-101/blob/main/content/es/00-start-here/lab.md).
 - Las issues de práctica, en español, están en el [catálogo de issues](../issues/es.md).

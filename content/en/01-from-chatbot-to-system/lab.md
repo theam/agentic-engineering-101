@@ -2,7 +2,7 @@
 title: "Lab 1 — Hand off a Shelf issue"
 module: 1
 kind: lab
-minutes: 25
+minutes: 35
 level: foundation
 last_reviewed: 2026-12-01
 ---
@@ -11,58 +11,59 @@ last_reviewed: 2026-12-01
 
 ## Goal
 
-Hand a Shelf issue to someone who has never seen your chat. Find out what they can recover from the code, what you have to explain again, and what lets them carry on when you leave a short note.
-
-You can finish and hand this in today. The optional stretch uses PR history you already have.
+Pick up yesterday’s work with one sentence: “Continue the book import.” You’ll build half a feature, hand it over, and see how much explaining you can save by keeping one product decision with the code. You’ll finish with a working importer and your own measurement of what helped.
 
 ## Before you start
 
-Use your Shelf copy from [Lab 0](../00-start-here/lab.md). **Invite a classmate if one is available.** Give them access to the same project files for each handoff. You can do the whole lab yourself in another terminal. Start a fresh agent session each time, with only the project files for context. Leave shared chat history, memory and session summaries out of both attempts.
+Have your Shelf copy from [Lab 0](../00-start-here/lab.md) handy.
 
 ## Steps
 
-### 1. Investigate together in your first chat
+### 1. Plan the import and build the first half
 
-A reader imports the same book twice. What happens? Ask the agent to reproduce it on a temporary shelf. It can run these commands from the Shelf folder:
+Open a new agent chat or terminal in your Shelf folder. Start a branch for this lab from your Lab 0 changes. Run `python3 -m shelf list` to see the books you already have.
+
+You want to import a reading list from a text file. Ask the agent to propose a two-step plan for `shelf import FILE`. Each line contains a title and an author separated by a tab. First, import a new book. Then handle a row whose title **and** author already exist. Decide together what a repeat should do. For example, skip the row, print the existing ID and succeed so the import can continue, or stop with an error so the reader can check the file. Tell the agent which you want and why.
+
+Ask it to implement and test **only the new-book case** and commit that first slice. Keep the plan and the duplicate decision in this chat until step 3. Try the new command on a book missing from your list. For example, from the project root:
 
 ```sh
-export SHELF_PATH="$(mktemp -d)/books.json"
-python3 -m shelf add Dune "Frank Herbert"
-python3 -m shelf add Dune "Frank Herbert"
+printf 'A Wizard of Earthsea\tUrsula K. Le Guin\n' > import-example.tsv
+python3 -m shelf import import-example.tsv
 python3 -m shelf list
 ```
 
-Shelf assigns two IDs. Choose what **should** happen for an exact title and author match. An importer might want the existing ID and a successful exit so it can continue. A librarian might want an error so they can review the duplicate. Both are defensible. Tell the agent which you chose, why, and what output would demonstrate it. Keep the decision in this chat for now. Leave the project files untouched.
+Check that the book appeared once. Keep the file: importing that very same row again will give you a real duplicate to check later.
 
-### 2. Try handing it over
+### 2. Hand over the unfinished feature
 
-Have your classmate open a clean session, or open one yourself. Start a timer and send this request:
+Invite someone you study or work with to take over, or play the role of tomorrow’s you in a new agent session. Give them the branch with the first commit. Someone using a separate copy can pull the branch after you push it. Give the new session just the project and this request:
 
-> Pick up the duplicate-book issue. What behavior did we agree on, where can you find that decision, and how would you check it? Wait before editing.
+> Continue the book import. Show me your next step before editing.
 
-Let the recipient investigate. If they guess correctly, ask where the agreement is recorded. Supply what is missing until they can explain the decision and the check. Note elapsed time and how many clarifications **you** supplied. Stop before editing. Even with a classmate, keep their first answer out of the next session.
+Start timing when you send the request. Can the agent tell what remains and which behavior you agreed on? If it guesses right, ask where it found the decision. Supply what it needs. Stop when it can describe the agreed behavior and how to check it. Record the time and how many clarifications you gave. Leave the code at the first commit.
 
-### 3. Leave the next person a note
+### 3. Save the original plan with the code
 
-Return to your original chat. Ask the agent to write a short `handoff.md` in the project: what it reproduced, what you decided and why, and the next check to run. Read it. Record the time this took separately. Make this file available to the next session, including to your classmate if they use another checkout.
+Return to your first chat. Ask the agent to save the plan at `issues/import-books/plan.md`. A few lines are enough: what already works, which duplicate policy you chose and why, and what the next test should observe. Read it, commit it on the same branch and record how long that took. Push the commit if someone is using a separate copy.
 
-### 4. Try the same handoff again
+### 4. Resume and finish the import
 
-Open a third, independent session with the updated files. Send **the exact request from step 2**. Give the agent a chance to find the note on its own. Stop timing at the same point and count your clarifications again. Now say **“Continue with that.”** Let it implement the agreed behavior. Repeat the two adds on a fresh temporary shelf. Check what the second add returned and how many books remain. If the note missed something, fix it and say what was missing.
+Open another fresh session on that branch, with the plan commit available. Send the **same request** from step 2 without pointing out the plan. Time it to the same stopping point and count your clarifications. Then say **“Continue.”** Let it finish the duplicate case and add a regression test.
+
+From the copy with your books, import the same example file again. Check the message, exit code (`echo $?` immediately after the import) and list: the original book should still appear exactly once. Run `python3 -m unittest`, review the diff, and open a PR in your Shelf repository with the plan, code and tests. If the Lab 0 PR is still open, target its branch so the new PR shows only this lab’s changes.
 
 ## Done when
 
-- [ ] I tried the same handoff in two independent sessions, first with just the project and then with the note.
-- [ ] My note records the decision, its reason and a check the next person can run.
-- [ ] I checked the second add and the final list against our decision.
+- [ ] I tried the same request before and after saving the plan and recorded both handoffs.
+- [ ] My PR includes the plan, the working import and tests for a new book and a duplicate.
+- [ ] I tried a repeat import and checked the result against the policy we chose.
 
-In **What did you learn?**, give the chosen behavior and observed result, then compare the two handoffs: time, clarifications and what you had to repeat or could simply continue. Include time spent writing the note. If someone took the handoff, you can mention what they asked. A slower second attempt is a valid observation.
-
-A compact format: *Decision and result …. Without note … min / … clarifications. With note … / …. Writing … min. The difference was ….*
+Paste the PR URL in **Link to your work**. In **What did you learn?**, compare both attempts: time, clarifications, and what you had to repeat or could simply continue. Include time spent saving the plan and what happened on the second import. If someone helped, you can mention what they asked. A slower second handoff is a valid result.
 
 ## Reflect
 
-What made “Continue with that” enough, or what was still missing? Once the next person can find the decision and the check, you can spend your attention on the next change. In [module 04](../04-context-is-infrastructure/README.md) you will give decisions a regular home and teach agents where to look, so each handoff takes less manual preparation.
+What did the next session find in the plan that it could only guess from the code? That’s a decision you won’t have to reconstruct next time. In [module 04](../04-context-is-infrastructure/README.md) you’ll give decisions a regular home so agents know where to look.
 
 ## Stretch
 

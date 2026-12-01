@@ -4,7 +4,7 @@ module: 0
 kind: lab
 minutes: 15
 level: foundation
-last_reviewed: 2026-11-27
+last_reviewed: 2026-12-01
 ---
 
 # Laboratorio 0 — El juego completo
@@ -70,10 +70,9 @@ pruebas manuales. Enséñame los cambios y el resultado antes de hacer commit.
 
 ### 2. Prueba tú el cambio
 
-En otra terminal, abre la **misma carpeta de Shelf**, en la rama del agente. Crea una lista temporal y compara la salida de los dos comandos `shelf list`.
+En otra terminal, abre la **misma carpeta de Shelf**, en la rama del agente. Ejecuta primero `python3 -m shelf list`. Añade los libros del ejemplo que te falten. Si ya tienes Kindred, usa `python3 -m shelf start ID` con su ID para marcarlo como en lectura. Tus libros se conservan en `books.json`, en la raíz del proyecto, para los siguientes labs. Git ignora ese archivo.
 
 ```sh
-export SHELF_PATH="$(mktemp -d)/books.json"
 python3 -m shelf add "Dune" "Frank Herbert"
 python3 -m shelf add "Kindred" "Octavia E. Butler" --status reading
 python3 -m shelf list
@@ -81,7 +80,9 @@ python3 -m shelf list --status reading
 python3 -m unittest
 ```
 
-La lista completa muestra los dos libros. El filtro debería mostrar solo `#2 [reading] Kindred by Octavia E. Butler` y los tests deberían terminar en `OK`. Si falla una comprobación, pásale la salida al agente y repítela después de la corrección.
+La lista completa muestra los dos libros. El filtro debería mostrar Kindred y los demás libros marcados como en lectura y los tests deberían terminar en `OK`. Si falla una comprobación, pásale la salida al agente y repítela después de la corrección.
+
+Si tu copia es anterior al guardado en el proyecto, puedes seguir con la biblioteca que ya utiliza. El siguiente lab funciona en ambos casos.
 
 ### 3. Abre tu pull request
 
@@ -89,10 +90,10 @@ Lee el diff. Cuando el resultado sea el esperado, pídele al agente que haga com
 
 ## Cómo saber que has terminado
 
-- [ ] El filtro muestra solo el libro que marcaste como `reading` y pasan todos los tests.
+- [ ] El filtro muestra solo los libros marcados como `reading` y pasan todos los tests.
 - [ ] Puedes abrir el pull request de S1 en tu repositorio de Shelf.
 
-**Con esto has terminado el laboratorio 00.** Si estás en Academy, pega la URL del pull request en **Link to your work** y envía la entrega. Conserva el repositorio para los siguientes laboratorios.
+**Con esto has terminado el laboratorio 00.** Si estás en Academy, pega la URL del pull request en **Link to your work** y envía la entrega. Cuando hayas revisado el diff y pasen los tests, puedes integrar el PR y empezar el próximo lab desde tu `main` actualizada. La misma URL del PR sigue mostrando tu entrega.
 
 ## Reflexiona
 

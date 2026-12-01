@@ -642,8 +642,8 @@ agentes.*
   vuelve a empezar desde los prompts de arranque. Empezar de nuevo es más barato
   que desenredar.
 - **Las sesiones ven los libros de las demás.** Los tests usan un archivo
-  temporal, pero cuando un agente prueba el comando a mano usa el archivo de
-  datos por defecto (`~/.shelf.json`), compartido por todos los worktrees. Define
+  temporal, pero varias sesiones pueden apuntar al mismo archivo durante las
+  comprobaciones manuales. Define
   `SHELF_PATH` con un archivo distinto en cada worktree. Es la versión pequeña de
   las bases de datos y los puertos compartidos que te encontrarás en proyectos
   reales.

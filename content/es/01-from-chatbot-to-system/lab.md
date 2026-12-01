@@ -2,7 +2,7 @@
 title: "Laboratorio 1 — Pasa el relevo de una incidencia de Shelf"
 module: 1
 kind: lab
-minutes: 25
+minutes: 35
 level: foundation
 last_reviewed: 2026-12-01
 ---
@@ -11,58 +11,59 @@ last_reviewed: 2026-12-01
 
 ## Objetivo
 
-Pasa una incidencia de Shelf a alguien que no ha visto tu chat. Comprueba qué puede recuperar leyendo el código, qué tienes que volver a explicar y qué le permite continuar cuando dejas una nota breve.
-
-Puedes terminar y entregar hoy. La ampliación opcional usa el historial de PR que ya tienes.
+Retoma el trabajo de ayer con una frase: «Continúa con la importación de libros». Vas a construir media funcionalidad, pasar el relevo y comprobar cuántas explicaciones te ahorras al guardar una decisión junto al código. Al acabar tendrás un importador que funciona y habrás medido qué te ayudó a continuar.
 
 ## Antes de empezar
 
-Usa tu copia de Shelf del [laboratorio 0](../00-start-here/lab.md). **Si puedes, invita a alguien del curso** y dale acceso a los mismos archivos en cada relevo. También puedes hacerlo entero por tu cuenta en otra terminal. En cada intento abre una sesión nueva con los archivos del proyecto como único contexto, sin importar el historial, la memoria ni los resúmenes de otros chats.
+Ten a mano tu copia de Shelf del [laboratorio 0](../00-start-here/lab.md).
 
 ## Pasos
 
-### 1. Investiga el caso en el primer chat
+### 1. Planifica la importación y construye la primera parte
 
-Un lector importa dos veces el mismo libro. ¿Qué pasa? Pide al agente que lo reproduzca en una estantería temporal. Desde la carpeta de Shelf puede ejecutar:
+Abre un chat o una terminal nueva de tu agente en la carpeta de Shelf. Crea una rama para este laboratorio a partir de tus cambios del lab 0. Ejecuta `python3 -m shelf list` para ver qué libros conservas.
+
+Quieres importar una lista de lectura desde un archivo de texto. Pídele al agente un plan en dos pasos para `shelf import FILE`. Cada línea lleva un título y un autor separados por un tabulador. Primero hay que importar un libro nuevo. Después hay que resolver qué ocurre si ya existe una fila con **el mismo título y autor**. Decide qué te conviene. Por ejemplo, puedes saltarte el duplicado, mostrar el ID existente y seguir con la importación, o parar con un error para que el lector revise el archivo. Cuéntale al agente qué eliges y por qué.
+
+Pídele que implemente y pruebe **solo la importación de un libro nuevo** y haga un primer commit. De momento, deja el plan y la decisión sobre duplicados en ese chat. Prueba el comando con un libro que falte en tu lista. Por ejemplo, desde la raíz del proyecto:
 
 ```sh
-export SHELF_PATH="$(mktemp -d)/books.json"
-python3 -m shelf add Dune "Frank Herbert"
-python3 -m shelf add Dune "Frank Herbert"
+printf 'A Wizard of Earthsea\tUrsula K. Le Guin\n' > import-example.tsv
+python3 -m shelf import import-example.tsv
 python3 -m shelf list
 ```
 
-Shelf asigna dos identificadores. Decide qué **debería** pasar si coinciden exactamente el título y el autor. Para continuar una importación puede convenir devolver el identificador existente y terminar con éxito. Para revisar los duplicados puede convenir devolver un error. Dile al agente qué prefieres, por qué y qué salida demostraría que funciona. Por ahora deja la decisión en este chat y el proyecto tal como está.
+Comprueba que el libro aparece una vez. Conserva el archivo. Al importarlo otra vez tendrás un duplicado real con el que probar tu decisión.
 
-### 2. Pasa el relevo
+### 2. Pasa el relevo a mitad de la tarea
 
-Pide a tu compañero que abra una sesión limpia o ábrela tú. Pon un cronómetro y envía esta petición:
+Puedes invitar a alguien de tu equipo o del curso, o hacer tú mismo de «yo del mañana» en una sesión nueva del agente. Dale acceso a la rama con el primer commit. Si usa otra copia, sube la rama para que pueda descargarla. Dale a la nueva sesión solo el proyecto y esta petición:
 
-> Retoma la incidencia de los libros duplicados. ¿Qué comportamiento acordamos, dónde consta esa decisión y cómo lo comprobarías? Espera antes de editar.
+> Continúa con la importación de libros. Antes de editar, dime por dónde vas a seguir.
 
-Deja que investigue. Si acierta por casualidad, pregúntale dónde encontró el acuerdo. Aclara lo que falte hasta que pueda explicar la decisión y la comprobación. Anota el tiempo y cuántas aclaraciones **tuyas** hicieron falta. Para antes de editar. Aunque participéis dos personas, deja la respuesta de este intento fuera de la siguiente sesión.
+Empieza a medir cuando envíes la petición. ¿Sabe qué queda pendiente y qué comportamiento habíais acordado? Si acierta, pregúntale dónde ha encontrado la decisión. Aclárale lo que necesite. Para cuando pueda explicar el comportamiento acordado y cómo comprobarlo. Apunta cuánto tardaste y cuántas aclaraciones diste. Deja el código en el primer commit.
 
-### 3. Deja una nota para quien continúe
+### 3. Guarda el plan original junto al código
 
-Vuelve al chat original. Pídele al agente que escriba un `handoff.md` breve en el proyecto con lo que reprodujo, la decisión y su motivo, y la siguiente comprobación. Léelo y anota aparte cuánto costó prepararlo. Asegúrate de que la siguiente sesión pueda leer el archivo, también si tu compañero usa otra copia del repo.
+Vuelve al primer chat. Pídele al agente que guarde el plan en `issues/import-books/plan.md`. Bastan unas líneas sobre qué funciona ya, qué decidiste para los duplicados y por qué, y qué debería observar el siguiente test. Léelo, haz commit en la misma rama y apunta cuánto tardaste. Si la otra persona usa otra copia, sube el commit.
 
-### 4. Repite el relevo
+### 4. Retoma y termina la importación
 
-Abre una tercera sesión independiente con los archivos actualizados. Envía **la misma petición del paso 2**. Deja que encuentre la nota por su cuenta. Para el cronómetro en el mismo punto y vuelve a contar tus aclaraciones. Ahora dile **«Continúa con eso»**. Deja que implemente lo acordado. Repite las dos altas en otra estantería temporal vacía. Comprueba qué devuelve la segunda y cuántos libros quedan. Si faltaba algo en la nota, corrígelo y cuenta qué era.
+Abre otra sesión nueva en la rama que ya tiene el plan. Envía **la misma petición** del paso 2, sin darle la ruta del plan. Mide hasta el mismo punto y cuenta las aclaraciones. Ahora dile **«Continúa»**. Deja que termine el caso del duplicado y añada un test de regresión.
+
+Desde la copia donde tienes tus libros, vuelve a importar el mismo archivo. Comprueba el mensaje, el código de salida (`echo $?` justo después de importar) y la lista: el libro original debería seguir apareciendo una sola vez. Ejecuta `python3 -m unittest`, revisa el diff y abre un PR en tu repositorio de Shelf con el plan, el código y los tests. Si el PR del lab 0 sigue abierto, usa su rama como destino para que el nuevo PR muestre solo los cambios de este laboratorio.
 
 ## Cómo saber que has terminado
 
-- [ ] He probado el mismo relevo en dos sesiones independientes, primero con los archivos iniciales y después con la nota.
-- [ ] Mi nota recoge la decisión, el motivo y una comprobación que puede ejecutar la siguiente persona.
-- [ ] He contrastado la segunda alta y la lista final con lo acordado.
+- [ ] He probado la misma petición antes y después de guardar el plan y he registrado ambos relevos.
+- [ ] Mi PR incluye el plan, el importador y los tests para un libro nuevo y uno duplicado.
+- [ ] He repetido la importación y comprobado el resultado frente a la decisión que tomamos.
 
-En **What did you learn?**, indica qué comportamiento elegiste y qué ocurrió. Compara los tiempos y las aclaraciones de ambos relevos y cuenta qué tuviste que repetir o por qué bastó con pedir que continuara. Incluye el tiempo de preparar la nota. Si participó un compañero, puedes mencionar qué te preguntó. Si el segundo intento tardó más, también cuenta lo que observaste.
-
-Un formato breve: *Decisión y resultado …. Sin nota … min / … aclaraciones. Con nota … / …. Escribirla llevó … min. La diferencia fue ….*
+Pega la URL del PR en **Link to your work**. En **What did you learn?**, compara los dos intentos: tiempos, aclaraciones y qué tuviste que repetir o pudiste continuar directamente. Incluye cuánto tardaste en guardar el plan y qué ocurrió en la segunda importación. Si participó otra persona, puedes contar qué preguntó. Que el segundo intento tarde más también es un resultado válido.
 
 ## Reflexiona
 
-¿Qué hizo que bastara con decir «Continúa con eso»? ¿Qué faltaba si no fue suficiente? Cuando la siguiente persona puede encontrar la decisión y la comprobación, tú ya puedes dedicarte al siguiente cambio. En el [módulo 04](../04-context-is-infrastructure/README.md) darás a las decisiones un lugar estable y enseñarás al agente a consultarlas para preparar cada relevo con menos trabajo manual.
+¿Qué encontró la siguiente sesión en el plan que solo podía adivinar leyendo el código? Esa es una decisión que podrás ahorrarte reconstruir la próxima vez. En el [módulo 04](../04-context-is-infrastructure/README.md) darás a estas decisiones un lugar habitual para que los agentes sepan dónde buscarlas.
 
 ## Para ir más allá
 
