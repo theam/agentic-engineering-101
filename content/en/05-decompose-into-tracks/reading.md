@@ -27,16 +27,15 @@ Forty minutes later:
 
 ### Not the agents' fault
 
-None of that is the agents' fault. With one agent on one task, you catch a misunderstanding while it happens. With five, you catch five of them at review time, all at once.
+With one agent on one task, you catch a misunderstanding while it happens. With five, you catch five of them at review time, all at once.
 
-When agents write the code, the scarce resources are your review attention and the coherence of the system. How you split the work decides how both get spent. Addy Osmani, an engineer at Google who writes about coding agents, puts it simply: "Don't run more agents than you can meaningfully review."
+When agents write the code, the scarce resources are your review attention and the coherence of the system. How you split the work decides how both get spent. Addy Osmani, who writes about coding agents, puts it simply: "Don't run more agents than you can meaningfully review."
 
-This module is about the split. The unit of the split is the track: an independent stream of work, usually one issue, one branch and one pull request (PR), that can run in parallel with others because it touches different files. Module 06 covers running the sessions.
+This module is about the split. The unit of the split is the track: work that one session can do without editing files another track owns, while other tracks run alongside it. Usually a track is one issue, one branch and one pull request (PR). Module 06 covers running the sessions.
 
 ### Key points
 
 - Parallel sessions multiply your split, good or bad.
-- Your review attention and the system's coherence are the limit. Don't run more tracks than you can review.
 
 ## Part 2 · An issue is a prompt
 
@@ -71,9 +70,9 @@ A stand-alone issue body has six sections:
 - **Fix sketch:** the intended approach, just enough that the agent doesn't pick a different architecture.
 - **Acceptance criteria:** observable and testable. They become the "done when" of the kickoff prompt, in part 5.
 - **Out of scope:** what not to do. Agents are eager, and this is where scope creep stops.
-- **Coordination:** which issues touch the same files or data, the merge order, and any decision with its date and reason, so no session re-opens it.
+- **Coordination:** which issues touch the same files or the same contract (what other code relies on, such as a data format or a function's behavior), the merge order, and any decision with its date and reason, so no session re-opens it.
 
-The labs use nine practice issues for Shelf, the practice project: S1 to S7, C1 and C2. Their catalog is written for people starting out, with four sections: problem, acceptance criteria, likely files and out of scope. Lab 5 adds Coordination.
+The labs use nine practice issues for Shelf, the practice project: S1 to S7, C1 and C2. Their catalog is written for people starting out, with four sections: problem, acceptance criteria, likely files and out of scope.
 
 ### Two habits
 
@@ -106,7 +105,7 @@ Peter Steinberger, an engineer who runs five to ten agents on one project, think
 
 ### Two kinds of overlap
 
-A contract is what other code relies on, such as a data format, a function's behavior or output another program parses.
+Two tracks can overlap in two ways.
 
 | | Textual | Semantic |
 |---|---|---|
@@ -116,7 +115,7 @@ A contract is what other code relies on, such as a data format, a function's beh
 
 People usually check only the first kind.
 
-The practice project has a clean example. C1 adds tags to books. C2 adds a version number to the shelf file. Both change what a stored book looks like. When we built both on separate branches and merged them, git merged the code without complaint and stopped only on one test file. Whichever side of that test you keep, a test fails, until someone decides whether version 2 of the file contains tags. The real conflict is a design decision.
+The practice project has a clean example. C1 adds tags to books. C2 adds a version number to the shelf file. Both change what a stored book looks like. When we built both on separate branches and merged them, git merged the model and storage files without complaint and stopped only on one test file. Whichever side of that test you keep, a test fails, until someone decides whether version 2 of the file contains tags. The real conflict is a design decision.
 
 S4, the export command, is the quieter case. It shares no lines with C1, but export code written before tags existed leaves them out, and nothing fails. That is no reason to tie the two tracks together. It's a reason for a one-line follow-up issue, "export includes tags", that waits for both.
 
@@ -152,7 +151,6 @@ So our default is one issue, one PR, end to end: model, storage, command, tests 
 ### Key points
 
 - Check both kinds of overlap. Git catches textual ones, not semantic ones.
-- Independent means no shared files and no shared contract.
 - One issue, one PR. If it's too big, make the issue smaller.
 
 ## Part 4 · Sequence the merges, not the work
@@ -204,7 +202,6 @@ The agent proposes the scores, with one sentence justifying each. You correct th
 
 ### Key points
 
-- Start every track at once. Sequence only the merges.
 - When two tracks change the same contract, the merge order is a design decision. Make it before they start.
 - Order tracks by value, not by how many you can run.
 
@@ -225,11 +222,11 @@ The kickoff prompt is the first message of a track's session. It's the differenc
 - **Repo rules that will fail the build.** The agent can't guess them.
 - **Environment notes that will cost you an hour.** Ports, data files, slow tests, variables that must be set.
 - **Coordination.** Who merges first, and which files belong to another track.
-- **If you find yourself making design decisions, stop and report.** Anything the prompt and the issue don't settle that another engineer could reasonably decide differently, such as a data format, a public name or a new dependency. Otherwise you get silent architecture.
+- **If you find yourself making design decisions, stop and report.** A design decision is anything the prompt and the issue don't settle that another engineer could reasonably decide differently, such as a data format, a public name or a new dependency. Otherwise you get silent architecture.
 - **Done when.** Otherwise "done" means "I wrote some code".
 - **Report back.** The pull request link, what was run, and the decisions the session made.
 
-A one-line fix needs a goal and a "done when". But a section you skip should be empty because there is nothing to say, not because you didn't think about it.
+Not every task needs every section: a one-line fix needs a goal and a "done when". But a section you skip should be empty because there is nothing to say, not because you didn't think about it.
 
 ### A kickoff that settles things
 
@@ -267,14 +264,14 @@ The agent writes the pack, because it has the context. You read two sections: Op
 Lab 5 turns Shelf's nine practice issues into GitHub issues, tracks and kickoff prompts for three tracks that lab 6 runs at the same time. You start from your copy of Shelf on GitHub, with a clean main. Lab 4 is recommended, because it recorded your C1/C2 decision. Without it, you make the decision during this lab.
 
 - **Create the issues.** The agent waits for your OK before creating anything, because creating issues is an outward action and you are the gate, as in module 03.
-- **Find the overlaps before planning.** The agent lists files, contracts, sizes and every overlapping pair, without changing anything. You check one of its claims against the code. Part 3.
+- **Find the overlaps before planning.** The agent reads the code and the issues and finds the overlaps, including the one between C1 and C2. You check one of its claims against the code. Part 3.
 - **Apply the decision you already made.** The agent adds a Coordination section to C1 and C2, then reads both back, because a write isn't done until you've read it back. Parts 2 and 4.
-- **Group into tracks and plan the merges.** A tracks file with the files each track owns, the merge order and priority scores you would defend. One issue, one PR, and S7 left out. Parts 3 and 4.
-- **Write kickoff prompts for three tracks:** S4 and S5, one after the other with a PR each, then C1, then C2. Each session of lab 6 must start without asking you anything. Part 5.
+- **Group into tracks and plan the merges.** A tracks file with the files each track owns, the merge order and priority scores you would defend. Parts 3 and 4.
+- **Write kickoff prompts for three tracks:** one for S4 and S5, done one after the other with a PR each, one for C1 and one for C2. Each session of lab 6 must start without asking you anything. Part 5.
 - **Test one cold.** A new session reads the prompt of the track that merges second and lists what it would still need to ask. Each question is a gap in your prompt. Part 5.
 - **Commit the plan,** so the sessions of lab 6 find it.
 
-It's done when every catalog entry has one issue, C1 and C2 have a Coordination section with the dated decision, S7 has no implementation plan, the tracks file and the three kickoff prompts are committed and pushed, and the prompt of the track that merges second passed the cold test.
+It's done when every catalog entry has exactly one issue, S7 has no implementation plan, everything is pushed, and the prompt of the track that merges second passed the cold test.
 
 ### Key points
 

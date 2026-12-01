@@ -27,16 +27,15 @@ Cuarenta minutos después:
 
 ### No es culpa de los agentes
 
-Nada de eso es culpa de los agentes. Con un agente en una tarea, ves un malentendido mientras ocurre. Con cinco, ves cinco a la vez, al revisar.
+Con un agente en una tarea, ves un malentendido mientras ocurre. Con cinco, ves cinco a la vez, al revisar.
 
-Cuando los agentes escriben el código, lo escaso es tu atención para revisar y la coherencia del sistema. Cómo repartes el trabajo decide cómo se gastan las dos. Addy Osmani, ingeniero de Google que escribe sobre agentes de código, lo dice así: "No ejecutes más agentes de los que puedas revisar con sentido" (traducción propia).
+Cuando los agentes escriben el código, lo escaso es tu atención para revisar y la coherencia del sistema. Cómo repartes el trabajo decide cómo se gastan las dos. Addy Osmani, que escribe sobre agentes de código, lo dice así: "No ejecutes más agentes de los que puedas revisar con sentido" (traducción propia).
 
-Este módulo trata del reparto. Su unidad es la pista de trabajo (track): una línea de trabajo independiente, normalmente una issue, una rama y un pull request (PR), que puede ir en paralelo con otras porque toca archivos distintos. El módulo 06 explica cómo ejecutar las sesiones.
+Este módulo trata del reparto. Su unidad es la pista de trabajo (track): trabajo que una sesión puede hacer sin editar archivos que son de otra pista, mientras otras pistas avanzan a la vez. Normalmente una pista es una issue, una rama y un pull request (PR). El módulo 06 explica cómo ejecutar las sesiones.
 
 ### Ideas clave
 
 - Las sesiones en paralelo multiplican tu reparto, sea bueno o malo.
-- Tu atención para revisar y la coherencia del sistema son el límite. No lances más pistas de las que puedas revisar.
 
 ## Parte 2 · Una issue es un prompt
 
@@ -71,9 +70,9 @@ Una issue autosuficiente tiene seis secciones:
 - **Esbozo de la solución:** el enfoque previsto, lo justo para que el agente no elija otra arquitectura.
 - **Criterios de aceptación:** observables y comprobables. Se convierten en el "terminado cuando" del prompt de arranque, en la parte 5.
 - **Fuera de alcance:** lo que no hay que hacer. Los agentes van con ganas, y aquí se para el crecimiento del alcance.
-- **Coordinación:** qué issues tocan los mismos archivos o datos, el orden de merge, y cualquier decisión con su fecha y su motivo, para que ninguna sesión la reabra.
+- **Coordinación:** qué issues tocan los mismos archivos o el mismo contrato (aquello de lo que depende otro código, como un formato de datos o el comportamiento de una función), el orden de merge, y cualquier decisión con su fecha y su motivo, para que ninguna sesión la reabra.
 
-Los labs usan nueve issues de práctica de Shelf, el proyecto de práctica: de S1 a S7, C1 y C2. Su catálogo está escrito para quien empieza, con cuatro secciones: problema, criterios de aceptación, archivos probables y fuera de alcance. El lab 5 añade Coordinación.
+Los labs usan nueve issues de práctica de Shelf, el proyecto de práctica: de S1 a S7, C1 y C2. Su catálogo está escrito para quien empieza, con cuatro secciones: problema, criterios de aceptación, archivos probables y fuera de alcance.
 
 ### Dos costumbres
 
@@ -106,7 +105,7 @@ Peter Steinberger, un ingeniero que lleva de cinco a diez agentes en un mismo pr
 
 ### Dos tipos de solapamiento
 
-Un contrato es aquello de lo que depende otro código, como un formato de datos, el comportamiento de una función o la salida que lee otro programa.
+Dos pistas pueden solaparse de dos maneras.
 
 | | Textual | Semántico |
 |---|---|---|
@@ -116,7 +115,7 @@ Un contrato es aquello de lo que depende otro código, como un formato de datos,
 
 La gente suele mirar solo el primer tipo.
 
-El proyecto de práctica tiene un ejemplo claro. C1 añade etiquetas a los libros. C2 añade un número de versión al archivo de shelf. Los dos cambian cómo se guarda un libro. Cuando hicimos los dos en ramas separadas y los unimos, git unió el código sin quejarse y solo se paró en un archivo de tests. Te quedes con el lado que te quedes, falla un test, hasta que alguien decide si la versión 2 del archivo lleva etiquetas. El conflicto real es una decisión de diseño.
+El proyecto de práctica tiene un ejemplo claro. C1 añade etiquetas a los libros. C2 añade un número de versión al archivo de shelf. Los dos cambian cómo se guarda un libro. Cuando hicimos los dos en ramas separadas y los unimos, git unió los archivos del modelo y del almacenamiento sin quejarse y solo se paró en un archivo de tests. Te quedes con el lado que te quedes, falla un test, hasta que alguien decide si la versión 2 del archivo lleva etiquetas. El conflicto real es una decisión de diseño.
 
 S4, el comando de exportar, es el caso más silencioso. No comparte líneas con C1, pero el código de exportación escrito antes de que existieran las etiquetas las deja fuera, y nada falla. Eso no es motivo para atar las dos pistas. Es motivo para una issue de seguimiento de una línea, "la exportación incluye las etiquetas", que espera a las dos.
 
@@ -152,7 +151,6 @@ Así que lo normal para nosotros es una issue, un PR, de principio a fin: modelo
 ### Ideas clave
 
 - Mira los dos tipos de solapamiento. Git detecta los textuales, no los semánticos.
-- Independiente significa ningún archivo compartido y ningún contrato compartido.
 - Una issue, un PR. Si es demasiado grande, haz la issue más pequeña.
 
 ## Parte 4 · Ordena los merges, no el trabajo
@@ -204,7 +202,6 @@ El agente propone las puntuaciones, con una frase que justifica cada una. Tú co
 
 ### Ideas clave
 
-- Arranca todas las pistas a la vez. Ordena solo los merges.
 - Cuando dos pistas cambian el mismo contrato, el orden de merge es una decisión de diseño. Tómala antes de que empiecen.
 - Ordena las pistas por valor, no por cuántas puedes llevar.
 
@@ -225,11 +222,11 @@ El prompt de arranque es el primer mensaje de la sesión de una pista. Es la dif
 - **Reglas del repo que romperán el build.** El agente no las puede adivinar.
 - **Notas del entorno que te costarán una hora.** Puertos, archivos de datos, tests lentos, variables que hay que definir.
 - **Coordinación.** Quién hace merge primero y qué archivos son de otra pista.
-- **Si te ves tomando decisiones de diseño, para e informa.** Cualquier cosa que el prompt y la issue no resuelvan y que otro ingeniero podría decidir razonablemente de otra manera, como un formato de datos, un nombre público o una dependencia nueva. Si no, tienes arquitectura en silencio.
+- **Si te ves tomando decisiones de diseño, para e informa.** Una decisión de diseño es cualquier cosa que el prompt y la issue no resuelvan y que otro ingeniero podría decidir razonablemente de otra manera, como un formato de datos, un nombre público o una dependencia nueva. Si no, tienes arquitectura en silencio.
 - **Terminado cuando.** Si no, "terminado" significa "he escrito algo de código".
 - **Informe final.** El enlace al pull request, qué se ejecutó y las decisiones que tomó la sesión.
 
-Un arreglo de una línea necesita un objetivo y un "terminado cuando". Pero una sección que te saltas debería estar vacía porque no hay nada que decir, no porque no lo pensaste.
+No todas las tareas necesitan todas las secciones: un arreglo de una línea necesita un objetivo y un "terminado cuando". Pero una sección que te saltas debería estar vacía porque no hay nada que decir, no porque no lo pensaste.
 
 ### Un arranque que deja las cosas cerradas
 
@@ -267,14 +264,14 @@ El paquete lo escribe el agente, porque tiene el contexto. Tú lees dos seccione
 El lab 5 convierte las nueve issues de práctica de Shelf en issues de GitHub, pistas y prompts de arranque para tres pistas que el lab 6 ejecuta a la vez. Partes de tu copia de Shelf en GitHub, con main limpio. Se recomienda el lab 4, porque apuntó tu decisión sobre C1 y C2. Sin él, tomas la decisión durante este lab.
 
 - **Crea las issues.** El agente espera tu OK antes de crear nada, porque crear issues es una acción hacia fuera y la puerta eres tú, como en el módulo 03.
-- **Encuentra los solapamientos antes de planificar.** El agente enumera archivos, contratos, tamaños y cada pareja que se solapa, sin cambiar nada. Tú compruebas una de sus afirmaciones contra el código. Parte 3.
+- **Encuentra los solapamientos antes de planificar.** El agente lee el código y las issues y encuentra los solapamientos, también el de C1 y C2. Tú compruebas una de sus afirmaciones contra el código. Parte 3.
 - **Aplica la decisión que ya tomaste.** El agente añade una sección de Coordinación a C1 y C2, y después vuelve a leer las dos, porque una escritura no está hecha hasta que la has vuelto a leer. Partes 2 y 4.
-- **Agrupa en pistas y planifica los merges.** Un archivo de pistas con los archivos de cada pista, el orden de merge y puntuaciones de prioridad que defenderías. Una issue, un PR, y S7 fuera. Partes 3 y 4.
-- **Escribe prompts de arranque para tres pistas:** S4 y S5, una detrás de otra con un PR cada una, luego C1 y luego C2. Cada sesión del lab 6 tiene que poder arrancar sin preguntarte nada. Parte 5.
+- **Agrupa en pistas y planifica los merges.** Un archivo de pistas con los archivos de cada pista, el orden de merge y puntuaciones de prioridad que defenderías. Partes 3 y 4.
+- **Escribe prompts de arranque para tres pistas:** una para S4 y S5, hechas una detrás de otra con un PR cada una, otra para C1 y otra para C2. Cada sesión del lab 6 tiene que poder arrancar sin preguntarte nada. Parte 5.
 - **Prueba uno en frío.** Una sesión nueva lee el prompt de la pista que hace merge en segundo lugar y enumera lo que todavía necesitaría preguntar. Cada pregunta es un hueco en tu prompt. Parte 5.
 - **Haz commit del plan,** para que lo encuentren las sesiones del lab 6.
 
-Está terminado cuando cada entrada del catálogo tiene una issue, C1 y C2 tienen una sección de Coordinación con la decisión fechada, S7 no tiene plan de implementación, el archivo de pistas y los tres prompts de arranque tienen commit y push, y el prompt de la pista que hace merge en segundo lugar pasó la prueba en frío.
+Está terminado cuando cada entrada del catálogo tiene exactamente una issue, S7 no tiene plan de implementación, todo tiene push, y el prompt de la pista que hace merge en segundo lugar pasó la prueba en frío.
 
 ### Ideas clave
 
