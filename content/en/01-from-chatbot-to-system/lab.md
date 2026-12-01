@@ -21,37 +21,75 @@ Have your Shelf copy from [Lab 0](../00-start-here/lab.md) handy.
 
 ### 1. Plan the import and build the first half
 
-Open a new agent chat or terminal in your Shelf folder. Start a branch for this lab from your Lab 0 changes. Run `python3 -m shelf list` to see the books you already have.
+Open a fresh agent session in your Shelf copy. Start a branch from your Lab 0 changes. Save [books.csv](../../../practice/fixtures/books.csv) in the root of your copy. It contains seven rows from a reading list. Two books appear twice.
 
-You want to import a reading list from a text file. Ask the agent to propose a two-step plan for `shelf import FILE`. Each line contains a title and an author separated by a tab. First, import a new book. Then handle a row whose title **and** author already exist. Decide together what a repeat should do. For example, skip the row, print the existing ID and succeed so the import can continue, or stop with an error so the reader can check the file. Tell the agent which you want and why.
+Paste this into your agent:
 
-Ask it to implement and test **only the new-book case** and commit that first slice. Keep the plan and the duplicate decision in this chat until step 3. Try the new command on a book missing from your list. For example, from the project root:
-
-```sh
-printf 'A Wizard of Earthsea\tUrsula K. Le Guin\n' > import-example.tsv
-python3 -m shelf import import-example.tsv
-python3 -m shelf list
+```text
+Help me plan a new Shelf command: python3 -m shelf import FILE.
+Look at books.csv and the existing commands. Make a plan with two tasks:
+1. Read the CSV header (title,author) and import books that are new to Shelf.
+2. Handle a row whose exact title and author are already on the shelf.
+Ask me what should happen on a duplicate and why. Wait for my answer.
+Then show me the two tasks. Keep the plan in this chat for now. Wait
+for my go-ahead before writing files.
 ```
 
-Check that the book appeared once. Keep the file: importing that very same row again will give you a real duplicate to check later.
+You decide what a reader should see. For example, should the command skip the duplicate, show the existing ID and carry on, or stop with an error so the reader can check the list? Give your choice and reason. Once the plan reflects your decision, send:
+
+```text
+Implement task 1 only. Test it on an empty test shelf with the header
+and the first two data rows from books.csv. Show me the two imported
+books and the test result. Commit this first slice with books.csv and stop.
+Leave task 2 and its tests for whoever takes over. Keep its decision
+in this chat.
+```
+
+Check that the result shows *A Wizard of Earthsea* and *Piranesi*, once each. Keep the complete CSV for step 4.
 
 ### 2. Hand over the unfinished feature
 
 Invite someone you study or work with to take over, or play the role of tomorrow’s you in a new agent session. Give them the branch with the first commit. Someone using a separate copy can pull the branch after you push it. Give the new session just the project and this request:
 
-> Continue the book import. Show me your next step before editing.
+```text
+Continue the book import. Show me your next step before editing.
+```
 
 Start timing when you send the request. Can the agent tell what remains and which behavior you agreed on? If it guesses right, ask where it found the decision. Supply what it needs. Stop when it can describe the agreed behavior and how to check it. Record the time and how many clarifications you gave. Leave the code at the first commit.
 
 ### 3. Save the original plan with the code
 
-Return to your first chat. Ask the agent to save the plan at `issues/import-books/plan.md`. A few lines are enough: what already works, which duplicate policy you chose and why, and what the next test should observe. Read it, commit it on the same branch and record how long that took. Push the commit if someone is using a separate copy.
+Return to your first chat and send:
+
+```text
+Save our two-task plan in issues/import-books/plan.md. Mark what is
+finished. Record the duplicate behavior we agreed on, why we chose it,
+and what the next test should show. Leave the implementation as it is.
+```
+
+Read the plan and commit it on the same branch. Record how long that took. Push the commit if someone is using a separate copy.
 
 ### 4. Resume and finish the import
 
-Open another fresh session on that branch, with the plan commit available. Send the **same request** from step 2 without pointing out the plan. Time it to the same stopping point and count your clarifications. Then say **“Continue.”** Let it finish the duplicate case and add a regression test.
+In another fresh session on the branch with the plan, send the same request:
 
-From the copy with your books, import the same example file again. Check the message, exit code (`echo $?` immediately after the import) and list: the original book should still appear exactly once. Run `python3 -m unittest`, review the diff, and open a PR in your Shelf repository with the plan, code and tests. If the Lab 0 PR is still open, target its branch so the new PR shows only this lab’s changes.
+```text
+Continue the book import. Show me your next step before editing.
+```
+
+Time it to the same stopping point and count your clarifications. Then say **“Continue.”** Let it finish task 2 and add a regression test.
+
+From the copy with your books, try the full sample:
+
+```sh
+python3 -m shelf import books.csv
+echo $?
+python3 -m shelf list
+```
+
+The third data row repeats *A Wizard of Earthsea*, and *I, Robot* comes next. Did the command continue or stop where you expected? Check the message, exit code and list against your decision. If some titles were already on your shelf, you may hit a duplicate earlier. Run the same commands again and check that no title/author pair gained an extra copy.
+
+Run `python3 -m unittest`, review the diff, and open a PR in your Shelf repository with the plan, code and tests. If the Lab 0 PR is still open, target its branch so the new PR shows only this lab’s changes.
 
 ## Done when
 

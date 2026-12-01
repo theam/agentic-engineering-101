@@ -248,3 +248,4 @@ Spanish labels: `❌ **Prompt débil**` / `✅ **Prompt mejor**`.
 - Carry the learner’s project and practice data forward. Explain when to merge a finished change, and use isolated data when a check needs it.
 - For a handoff, pause at a real implementation boundary. Give both attempts the same code, request and stopping point. Put the decision in the project between attempts and compare what the next session can recover.
 - When learners change code, ask for a reviewable PR, a runnable check and a brief reflection. Keep personal data and private chat histories out of the evidence.
+- For a guided experiment, supply the sample data and copyable prompts. Leave the product decision to the learner and say exactly when the agent should pause.

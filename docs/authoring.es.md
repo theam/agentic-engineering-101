@@ -256,3 +256,4 @@ que falle y después arréglalo. No cambies el formato del CSV.
 - Conserva el proyecto y los datos de práctica entre módulos. Explica cuándo integrar un cambio terminado y usa datos aislados cuando la comprobación lo requiera.
 - Para un relevo, para entre dos pasos reales de implementación. Mantén el código, la petición y el punto de parada en ambos intentos. Guarda la decisión en el proyecto entre intentos y compara qué puede recuperar la siguiente sesión.
 - Si se modifica código, pide un PR revisable, una comprobación reproducible y una reflexión breve. Deja los datos personales y los chats privados fuera de la entrega.
+- En un experimento guiado, proporciona los datos de ejemplo y prompts que se puedan copiar. Deja la decisión de producto al alumno e indica en qué punto debe parar el agente.

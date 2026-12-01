@@ -21,37 +21,75 @@ Ten a mano tu copia de Shelf del [laboratorio 0](../00-start-here/lab.md).
 
 ### 1. Planifica la importación y construye la primera parte
 
-Abre un chat o una terminal nueva de tu agente en la carpeta de Shelf. Crea una rama para este laboratorio a partir de tus cambios del lab 0. Ejecuta `python3 -m shelf list` para ver qué libros conservas.
+Abre una sesión nueva del agente en tu copia de Shelf. Crea una rama a partir de tus cambios del lab 0. Guarda [books.csv](../../../practice/fixtures/books.csv) en la raíz de tu copia. Contiene siete filas de una lista de lectura. Dos libros aparecen dos veces.
 
-Quieres importar una lista de lectura desde un archivo de texto. Pídele al agente un plan en dos pasos para `shelf import FILE`. Cada línea lleva un título y un autor separados por un tabulador. Primero hay que importar un libro nuevo. Después hay que resolver qué ocurre si ya existe una fila con **el mismo título y autor**. Decide qué te conviene. Por ejemplo, puedes saltarte el duplicado, mostrar el ID existente y seguir con la importación, o parar con un error para que el lector revise el archivo. Cuéntale al agente qué eliges y por qué.
+Pega este mensaje en el chat:
 
-Pídele que implemente y pruebe **solo la importación de un libro nuevo** y haga un primer commit. De momento, deja el plan y la decisión sobre duplicados en ese chat. Prueba el comando con un libro que falte en tu lista. Por ejemplo, desde la raíz del proyecto:
-
-```sh
-printf 'A Wizard of Earthsea\tUrsula K. Le Guin\n' > import-example.tsv
-python3 -m shelf import import-example.tsv
-python3 -m shelf list
+```text
+Ayúdame a planificar un comando de Shelf: python3 -m shelf import FILE.
+Mira books.csv y los comandos que ya existen. Prepara un plan con dos tareas:
+1. Leer el CSV con cabecera title,author e importar libros nuevos en Shelf.
+2. Tratar una fila cuyo título y autor ya coinciden con un libro guardado.
+Pregúntame qué debe pasar con un duplicado y por qué. Espera mi respuesta.
+Después enséñame las dos tareas. De momento, deja el plan en este chat.
+Espera mi confirmación antes de escribir archivos.
 ```
 
-Comprueba que el libro aparece una vez. Conserva el archivo. Al importarlo otra vez tendrás un duplicado real con el que probar tu decisión.
+Tú decides qué debería ver el lector. Por ejemplo, ¿prefieres saltarte el duplicado, mostrar el ID existente y seguir, o parar con un error para poder revisar la lista? Cuéntale tu decisión y el motivo. Cuando el plan recoja lo acordado, envía:
+
+```text
+Implementa solo la tarea 1. Pruébala en una biblioteca de prueba vacía
+con la cabecera y las dos primeras filas de datos de books.csv. Enséñame
+los dos libros y el resultado del test. Incluye books.csv en el commit y para.
+Deja la tarea 2 y sus tests para quien tome el relevo. Guarda la decisión
+sobre duplicados solo en este chat.
+```
+
+Comprueba que aparecen *A Wizard of Earthsea* y *Piranesi*, una vez cada uno. Conserva el CSV completo para el paso 4.
 
 ### 2. Pasa el relevo a mitad de la tarea
 
 Puedes invitar a alguien de tu equipo o del curso, o hacer tú mismo de «yo del mañana» en una sesión nueva del agente. Dale acceso a la rama con el primer commit. Si usa otra copia, sube la rama para que pueda descargarla. Dale a la nueva sesión solo el proyecto y esta petición:
 
-> Continúa con la importación de libros. Antes de editar, dime por dónde vas a seguir.
+```text
+Continúa con la importación de libros. Antes de editar, dime por dónde vas a seguir.
+```
 
 Empieza a medir cuando envíes la petición. ¿Sabe qué queda pendiente y qué comportamiento habíais acordado? Si acierta, pregúntale dónde ha encontrado la decisión. Aclárale lo que necesite. Para cuando pueda explicar el comportamiento acordado y cómo comprobarlo. Apunta cuánto tardaste y cuántas aclaraciones diste. Deja el código en el primer commit.
 
 ### 3. Guarda el plan original junto al código
 
-Vuelve al primer chat. Pídele al agente que guarde el plan en `issues/import-books/plan.md`. Bastan unas líneas sobre qué funciona ya, qué decidiste para los duplicados y por qué, y qué debería observar el siguiente test. Léelo, haz commit en la misma rama y apunta cuánto tardaste. Si la otra persona usa otra copia, sube el commit.
+Vuelve al primer chat y envía:
+
+```text
+Guarda nuestro plan de dos tareas en issues/import-books/plan.md. Marca
+qué está terminado. Anota qué acordamos para los duplicados, por qué lo
+elegimos y qué debería mostrar el próximo test. Deja el código como está.
+```
+
+Lee el plan y haz commit en la misma rama. Apunta cuánto tardaste. Si la otra persona usa otra copia, sube el commit.
 
 ### 4. Retoma y termina la importación
 
-Abre otra sesión nueva en la rama que ya tiene el plan. Envía **la misma petición** del paso 2, sin darle la ruta del plan. Mide hasta el mismo punto y cuenta las aclaraciones. Ahora dile **«Continúa»**. Deja que termine el caso del duplicado y añada un test de regresión.
+Abre otra sesión nueva en la rama que ya tiene el plan y envía la misma petición:
 
-Desde la copia donde tienes tus libros, vuelve a importar el mismo archivo. Comprueba el mensaje, el código de salida (`echo $?` justo después de importar) y la lista: el libro original debería seguir apareciendo una sola vez. Ejecuta `python3 -m unittest`, revisa el diff y abre un PR en tu repositorio de Shelf con el plan, el código y los tests. Si el PR del lab 0 sigue abierto, usa su rama como destino para que el nuevo PR muestre solo los cambios de este laboratorio.
+```text
+Continúa con la importación de libros. Antes de editar, dime por dónde vas a seguir.
+```
+
+Mide hasta el mismo punto y cuenta las aclaraciones. Ahora dile **«Continúa»**. Deja que termine la tarea 2 y añada un test de regresión.
+
+Desde la copia donde tienes tus libros, prueba el archivo completo:
+
+```sh
+python3 -m shelf import books.csv
+echo $?
+python3 -m shelf list
+```
+
+La tercera fila de datos repite *A Wizard of Earthsea* y justo después viene *I, Robot*. ¿Ha seguido o ha parado donde esperabas? Contrasta el mensaje, el código de salida y la lista con lo que decidiste. Si ya tenías alguno de esos títulos, es posible que encuentres un duplicado antes. Repite los mismos comandos y comprueba que ningún libro ha ganado una copia más con el mismo título y autor.
+
+Ejecuta `python3 -m unittest`, revisa el diff y abre un PR en tu repositorio de Shelf con el plan, el código y los tests. Si el PR del lab 0 sigue abierto, usa su rama como destino para que el nuevo PR muestre solo los cambios de este laboratorio.
 
 ## Cómo saber que has terminado
 
