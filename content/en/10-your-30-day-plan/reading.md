@@ -35,7 +35,7 @@ Each week builds one layer, and each layer is a module you already know:
 - **Week 3 · Parallel tracks:** modules 05 and 06.
 - **Week 4 · Review and economics:** modules 07 and 08.
 
-Module 09 doesn't get a week of its own. Apply its security rules before week 3, when your agents start running with more autonomy: no permission-bypass mode outside a sandbox, and no team automation on a personal token.
+Module 09 doesn't get a week of its own. Apply its security rules before week 3, when your agents start running with more autonomy: no permission-bypass mode outside a sandbox (module 03), and no team automation on a personal token.
 
 ### Why context comes first
 

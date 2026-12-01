@@ -35,7 +35,7 @@ Cada semana construye una capa, y cada capa es un módulo que ya conoces:
 - **Semana 3 · Pistas en paralelo:** módulos 05 y 06.
 - **Semana 4 · Revisión y economía:** módulos 07 y 08.
 
-El módulo 09 no tiene semana propia. Aplica sus reglas de seguridad antes de la semana 3, cuando tus agentes empiezan a trabajar con más autonomía: ningún modo que se salte los permisos fuera de un sandbox, y ninguna automatización del equipo con un token personal.
+El módulo 09 no tiene semana propia. Aplica sus reglas de seguridad antes de la semana 3, cuando tus agentes empiezan a trabajar con más autonomía: ningún modo que se salte los permisos fuera de un sandbox (módulo 03), y ninguna automatización del equipo con un token personal.
 
 ### Por qué el contexto va primero
 
