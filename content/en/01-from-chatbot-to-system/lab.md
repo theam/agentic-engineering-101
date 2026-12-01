@@ -13,6 +13,8 @@ last_reviewed: 2026-12-01
 
 Hand a Shelf issue to someone who has never seen your chat. Find out what they can recover from the code, what you have to explain again, and what lets them carry on when you leave a short note.
 
+You can finish and hand this in today. The optional stretch uses PR history you already have.
+
 ## Before you start
 
 Use your Shelf copy from [Lab 0](../00-start-here/lab.md). **Invite a classmate if one is available.** Give them access to the same project files for each handoff. You can do the whole lab yourself in another terminal. Start a fresh agent session each time, with only the project files for context. Leave shared chat history, memory and session summaries out of both attempts.
@@ -55,6 +57,8 @@ Open a third, independent session with the updated files. Send **the exact reque
 - [ ] I checked the second add and the final list against our decision.
 
 In **What did you learn?**, give the chosen behavior and observed result, then compare the two handoffs: time, clarifications and what you had to repeat or could simply continue. Include time spent writing the note. If someone took the handoff, you can mention what they asked. A slower second attempt is a valid observation.
+
+A compact format: *Decision and result …. Without note … min / … clarifications. With note … / …. Writing … min. The difference was ….*
 
 ## Reflect
 

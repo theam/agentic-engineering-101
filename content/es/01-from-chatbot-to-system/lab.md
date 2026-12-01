@@ -13,6 +13,8 @@ last_reviewed: 2026-12-01
 
 Pasa una incidencia de Shelf a alguien que no ha visto tu chat. Comprueba qué puede recuperar leyendo el código, qué tienes que volver a explicar y qué le permite continuar cuando dejas una nota breve.
 
+Puedes terminar y entregar hoy. La ampliación opcional usa el historial de PR que ya tienes.
+
 ## Antes de empezar
 
 Usa tu copia de Shelf del [laboratorio 0](../00-start-here/lab.md). **Si puedes, invita a alguien del curso** y dale acceso a los mismos archivos en cada relevo. También puedes hacerlo entero por tu cuenta en otra terminal. En cada intento abre una sesión nueva con los archivos del proyecto como único contexto, sin importar el historial, la memoria ni los resúmenes de otros chats.
@@ -55,6 +57,8 @@ Abre una tercera sesión independiente con los archivos actualizados. Envía **l
 - [ ] He contrastado la segunda alta y la lista final con lo acordado.
 
 En **What did you learn?**, indica qué comportamiento elegiste y qué ocurrió. Compara los tiempos y las aclaraciones de ambos relevos y cuenta qué tuviste que repetir o por qué bastó con pedir que continuara. Incluye el tiempo de preparar la nota. Si participó un compañero, puedes mencionar qué te preguntó. Si el segundo intento tardó más, también cuenta lo que observaste.
+
+Un formato breve: *Decisión y resultado …. Sin nota … min / … aclaraciones. Con nota … / …. Escribirla llevó … min. La diferencia fue ….*
 
 ## Reflexiona
 
