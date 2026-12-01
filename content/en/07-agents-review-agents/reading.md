@@ -21,7 +21,7 @@ After module 06 you have five sessions running and, by the afternoon, five pull 
 Automated review helps, but it fails in two opposite ways:
 
 - **Nobody independent looks.** The agent that wrote the code also grades it, so it doesn't question its own choices.
-- **Review never ends.** A reviewer asked to find problems always finds some. An agent told to "address the comments" accepts them all. Each fix adds code, the new code gets reviewed, and the PR grows every round.
+- **Review never ends.** An agent told to "address the comments" accepts them all. Each fix adds code, the new code gets reviewed, and the PR grows every round.
 
 This module is the system we built against both: independent reviewers, a ruler for what belongs in the PR, a ledger for decisions, and a clear point where a human stops the loop.
 
@@ -36,12 +36,12 @@ Addy Osmani, an engineer who writes about agentic code review, says the same: tw
 
 ### Specialists for risky areas
 
-A general reviewer spreads its attention thin. Where mistakes are expensive, such as security or privacy, add a narrow specialist. It works when it has one question ("can any user read or change data they shouldn't?"), runs only when the diff touches its area, and works as a subagent (module 06), with its own context.
+A general reviewer spreads its attention thin. Where mistakes are expensive, such as security or privacy, add a narrow specialist. It needs one question ("can any user read or change data they shouldn't?"), runs only when the diff touches its area, reports in the ledger's format, and runs as a subagent (module 06), with its own context.
 
 ### Key points
 
 - Review in a fresh session and, where you can, with another vendor's model. They find different problems.
-- Add specialists only where mistakes are expensive, each with one question.
+- Add specialists where mistakes are expensive, each with one question.
 
 ## Part 2 · A ruler for every finding
 
@@ -54,6 +54,7 @@ A general reviewer spreads its attention thin. Where mistakes are expensive, suc
 The first version of our agent for sorting review comments was an optimist. For each comment from a review bot it could apply it, file it or discard it, and in practice it applied almost everything. It worked all night, and phones buzzed with GitHub notifications until morning.
 
 A PR of about 5,000 changed lines grew to between 20,000 and 40,000. The reviewer kept raising things like "if a user types some unusual character, it could be SQL injection". That had nothing to do with the PR's goal, and the product was an internal tool reachable only from inside the company.
+
 Every comment looked plausible on its own. What was missing was a ruler. If nothing written says what belongs in the PR, the most confident reviewer wins. The fix:
 
 - **Reviewers and the agent that sorts their comments always get the PR's goal and the project context:** internal or internet-facing, who uses it, what data it touches.
@@ -72,13 +73,11 @@ The ruler is the PR intent statement. Write it before the first review, put it a
 - **Verified with:** the commands run and their results.
 - **Look hardest at:** the risky files or functions.
 
-For S5 of Shelf, the practice project, "Remove a book, with confirmation", the goal is that "shelf remove ID --yes" removes exactly one book, and without --yes nothing is removed. Out of scope: id reuse after removing the newest book. The context: a local single-user CLI, where the data file belongs to the person running it, with no network. A decision already made: no "Are you sure?" prompt.
+In Shelf, the practice project, issue S5 is "Remove a book, with confirmation". Its goal is that "shelf remove ID --yes" removes exactly one book, and without --yes nothing is removed. Out of scope, among others: id reuse after removing the newest book. The context: a local single-user CLI, where the data file belongs to the person running it, with no network. A decision already made: no "Are you sure?" prompt.
 
 People skip the context line. For us, it was the line that stopped the PR from growing. The project context lowers the bar for some threats, not all: internal tools still leak data and still have authorization bugs.
 
 ### A reviewer prompt that keeps the goal in mind
-
-The intent statement only works if the reviewer's prompt puts it first.
 
 ```prompt-weak
 Review this PR and fix everything you find.
@@ -109,7 +108,7 @@ The weak prompt has no goal, no context and no bar, and it lets the reviewer edi
 
 ### The triage loop
 
-Every round follows the same loop. Findings arrive as review comments and as review threads, the conversations that start on a line of the PR, from bots and humans.
+Every round follows the same loop. Findings arrive as review comments and as review threads, the conversations that start on a line of the PR.
 
 - **Collect** every finding: the review comments and every unresolved thread.
 - **Read** each one in full before deciding. Bulk-resolving hides what you didn't read: we found a hidden high-priority finding only because the agent read every thread first.
@@ -152,9 +151,9 @@ These get fixed in the PR however the intent is worded, because they cost little
 
 Also read rewritten tests closely. Osmani warns that agents sometimes change a test's checks to match newly broken behavior.
 
-### Plumbing traps
+### Tooling traps
 
-Our loop broke on plumbing more often than on judgment:
+Our loop broke on tooling more often than on judgment:
 
 - **Pagination.** GitHub returns at most 100 review threads per request. One of our PRs had more than 100, and an agent that read only the first page said everything was resolved. Loop until there are no more pages.
 - **Silent failures.** A command to edit a PR description once failed with no error. After an agent writes to GitHub, have it fetch the result again and check.
@@ -163,14 +162,14 @@ Our loop broke on plumbing more often than on judgment:
 ### Key points
 
 - One verdict per finding, tied to the intent, and ASK when the agent can't tell.
-- Always-fix categories get fixed whatever the intent says. Security is never discarded.
+- Always-fix categories get fixed whatever the intent says.
 - One push per round, and a reply on every thread.
 
 ## Part 4 · Close by decision
 
 <!-- minutes: 3 -->
 
-> Review rounds should converge. When they stop, more rounds won't help: stop and decide.
+> Review rounds should converge. When high-priority findings stop falling, more rounds won't help: stop and decide.
 
 ### Count high-priority findings per round
 
@@ -192,7 +191,7 @@ Derivative findings come from the review loop itself, not from the original chan
 
 ### How to close
 
-Stop the fix loop. Instead of another ledger, ask for a demanding go/no-go assessment against the intent statement: what would break for a user if you merged now? Then:
+Stop the fix loop. Ask for a demanding go/no-go assessment against the intent statement: what would break for a user if you merged now? Then:
 
 - **One final ledger** that classifies every open thread.
 - **A reply with the decision on every thread,** then resolve it.
@@ -206,7 +205,7 @@ A rule of thumb to start with: if high-priority findings didn't fall over the la
 ### Key points
 
 - Count high-priority findings per round. When they stop falling, or most new ones are derivative, stop.
-- Close with a go/no-go assessment, one final ledger and one follow-up issue. A human decides on the merge.
+- Close with a go/no-go assessment, one final ledger and one follow-up issue.
 
 ## Part 5 · What the human keeps
 
@@ -216,7 +215,7 @@ A rule of thumb to start with: if high-priority findings didn't fall over the la
 
 ### Read by risk
 
-Practitioners disagree on how much of a PR a human must read. Osmani sorts review by risk, not by who wrote the code: "A model cannot be paged and cannot be held responsible for what it shipped, so whoever clicks merge owns it."
+Osmani sorts review by risk, not by who wrote the code: "A model cannot be paged and cannot be held responsible for what it shipped, so whoever clicks merge owns it."
 
 What we do is read in tiers:
 
@@ -242,16 +241,16 @@ Some of our repositories use our own agent as the PR reviewer. Once a week a job
 Three cautions:
 
 - **"Out of scope for this PR" isn't "never report this".** DEFER_TO_ISSUE verdicts don't become rules to stop reporting something, and security findings never do.
-- **The instructions are a team rule.** They change through a reviewed PR (module 09), and count once it's merged.
+- **The instructions are a team rule.** They change through a reviewed PR (module 09).
 - **Prune them.** Remove a rule once the reviewer stops making that mistake, as you would with AGENTS.md.
 
 ### What lab 7 asks
 
-Lab 7 takes one PR from lab 6 that isn't merged yet through the whole loop. C1 or C2 give reviewers the most to find. S5's PR is good too: its issue puts id reuse out of scope, so watch whether your reviewers respect that. If you have no open PR left, the lab says how to get one. In a log file outside the repository you write down two numbers per round, high-priority findings and diff size, starting with round 0 before any review, to see whether the loop converges.
+Lab 7 takes one PR that isn't merged yet through the whole loop: one from lab 6, or an agent-written PR of 200 to 1,000 changed lines from your own repo. In the practice project, C1 (tags) or C2 (file format version) give reviewers the most to find. S5's PR is good too: watch whether your reviewers respect its out-of-scope list. If you have no open PR left, the lab says how to get one. In a log file outside the repository you write down two numbers per round, high-priority findings and diff size, starting with the diff size at round 0, before any review. They show whether the loop converges.
 
 - **Write the intent statement.** An agent drafts it, and you rewrite the goal and the context yourself. Copy the issue's out-of-scope list into it, because reviewers can't respect a boundary they can't see. The agent puts it at the top of the PR body, then fetches the PR again to confirm it's there. Parts 2 and 3.
-- **Run two reviewers,** each in a new session in the PR's worktree, never the writer's. The first has a fresh context, and the same vendor as the writer is fine. The second is the other vendor's agent, with the same prompt. Each posts its review as one PR comment. With only one vendor, the second is another fresh session focused on tests and error handling, a weaker setup you note in your reflection. Parts 1 and 2.
-- **Build the ledger** in a new triage session, with every finding from both reviews and every unresolved thread. You decide each ASK yourself, including any fix that would add a feature or a dependency or noticeably grow the diff. Part 3.
+- **Run two reviewers,** each in a new session in the PR's worktree, never the writer's session or the one that drafted the intent statement. The first has a fresh context, and the same vendor as the writer is fine. The second is the other vendor's agent, with the same prompt. Each posts its review as one PR comment. With only one vendor, the second is another fresh session focused on tests and error handling, a weaker setup you note in your reflection. Parts 1 and 2.
+- **Build the ledger** in a new triage session, with every finding from both reviews and every unresolved thread. The agent marks as ASK anything it's unsure about and any fix that would add a feature or a dependency or noticeably grow the diff. You decide each ASK yourself. Part 3.
 - **Fix round 1 in one batch:** one push, one follow-up issue with every deferral, the ledger posted on the PR, and a reply on every thread before resolving it. Part 3.
 - **Run round 2:** both reviews and a new ledger. The reviewers don't raise again what the ledger decided, unless they have new evidence, and you label each finding as new or derivative. Part 4.
 - **Close by decision.** If high-priority findings didn't fall, or most round 2 findings are derivative, stop even if findings remain. If they fell and real FIX_NOW items remain, do one more batch first. Part 4.
@@ -262,5 +261,5 @@ It's done when the PR shows the intent statement, the two reviews, a ledger per 
 ### Key points
 
 - Read by risk: always the shape, line by line for critical code, and plumbing unread only where checks cover it.
-- Push back on complexity: ask for the same behavior with fewer moving parts.
-- Turn verdicts that repeat into review instructions, changed through a reviewed PR.
+- Push back on complexity: ask for the same behavior with less code.
+- Feed repeated verdicts back to the reviewer, through a reviewed PR.
