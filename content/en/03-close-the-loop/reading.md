@@ -311,7 +311,7 @@ Remove at least one. A container without secrets, for example, removes the priva
 
 ## Part 5 · Checks that don't lie
 
-<!-- minutes: 4 -->
+<!-- minutes: 5 -->
 
 > A test can pass and still be wrong. Use data that varies like production, check in a real environment, let code handle structured data, and read results back.
 
@@ -383,6 +383,20 @@ The better prompt moves the numbers into code:
 ### Read it back
 
 Tools fail silently. We've seen a command that edits a pull request's description say it worked and change nothing. When an agent writes through a tool, it should read the result back and confirm the change is there.
+
+### What lab 3 asks
+
+In lab 3 you add a gate to your copy of shelf: a Stop hook that won't let the agent end its turn while the tests fail. Then you give the agent a task, tell it not to run the tests, and watch the gate send it back to fix the code.
+
+You're done when:
+
+- **The tests pass,** with more tests than when you started.
+- **The branch has three commits:** the red tests, the gate, the code.
+- **The agent never changed the tests.**
+- **You saw the gate block,** by hand and at least once with the agent, unless it got it right the first time.
+- **Without the new code, the tests fail.**
+
+Part 2 prepares the tests. Part 3 prepares the gate.
 
 ### Key points
 
