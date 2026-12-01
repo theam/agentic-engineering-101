@@ -311,7 +311,7 @@ Quita al menos una. Un contenedor sin secretos, por ejemplo, quita los datos pri
 
 ## Parte 5 · Comprobaciones que no engañan
 
-<!-- minutes: 4 -->
+<!-- minutes: 5 -->
 
 > Un test puede pasar y aun así estar mal. Usa datos que varíen como en producción, comprueba en un entorno real, deja los datos estructurados al código y vuelve a leer los resultados.
 
@@ -385,6 +385,20 @@ El prompt mejor pasa los números al código:
 ### Vuelve a leerlo
 
 Las herramientas fallan en silencio. Hemos visto un comando que edita la descripción de un pull request decir que había funcionado y no cambiar nada. Cuando un agente escribe a través de una herramienta, tiene que volver a leer el resultado y confirmar que el cambio está ahí.
+
+### Qué pide el lab 3
+
+En el lab 3 añades una puerta a tu copia de shelf: un hook de Stop que no deja al agente terminar su turno mientras los tests fallen. Después le das una tarea al agente, le dices que no ejecute los tests y ves cómo la puerta lo hace volver a arreglar el código.
+
+Has terminado cuando:
+
+- **Los tests pasan,** y hay más que al empezar.
+- **La rama tiene tres commits:** los tests en rojo, la puerta y el código.
+- **El agente nunca cambió los tests.**
+- **Viste la puerta bloquear,** a mano y al menos una vez con el agente, salvo que acertara a la primera.
+- **Sin el código nuevo, los tests fallan.**
+
+La parte 2 prepara los tests. La parte 3, la puerta.
 
 ### Ideas clave
 
