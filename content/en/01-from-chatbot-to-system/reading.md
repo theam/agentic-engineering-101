@@ -214,7 +214,7 @@ Don't measure lines of code or how many agents you run. Measure results:
 - **Your minutes per merged pull request:** time you spend reading, deciding and unblocking.
 - **Cost per merged pull request:** what you spent on AI, divided by what you merged.
 
-In Lab 1 you measure two handoffs. The optional stretch uses your existing PR history to establish a baseline today.
+In Lab 1 you time the first handoff and compare what the next session can pick up from a saved plan. The optional stretch uses your existing PR history to establish a baseline today.
 
 ### Key points
 
