@@ -108,7 +108,7 @@ Package before-plan.txt and with-plan.txt into agent-conversations.zip.
 Include just those two files, exactly as I saved them.
 ```
 
-Upload the ZIP next to your PR link. The evaluator can read the original exchanges alongside your reflection.
+Upload the ZIP next to your PR link.
 
 ## Reflect
 

@@ -108,7 +108,7 @@ Crea agent-conversations.zip con before-plan.txt y with-plan.txt.
 Incluye solo esos dos archivos, tal como los he guardado.
 ```
 
-Adjunta el ZIP en el formulario donde pegas el enlace al PR. El evaluador podrá leer los intercambios originales junto con tu reflexión.
+Adjunta el ZIP en el formulario donde pegas el enlace al PR.
 
 ## Reflexiona
 
