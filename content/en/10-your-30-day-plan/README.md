@@ -55,7 +55,7 @@ Module 09 isn't a week of its own. Apply its security baseline before week 3, wh
 
 ## Before day 1: prepare the ground
 
-1. **Find your baseline.** Open the notes from [Lab 1](../01-from-chatbot-to-system/lab.md): sessions in parallel, PRs merged, cycle time, human minutes per PR, cost per merged PR, rework, time waiting on the agent and plan usage. If you skipped it, spend the first three to five working days taking it now. Without a baseline, week 4 is an opinion.
+1. **Find your baseline.** Use the [Lab 1 stretch](../01-from-chatbot-to-system/lab.md) or run it today for the 28 days before your plan. Keep PR count, median cycle time, dates and method. Add human time, cost or rework only where you have a source.
 2. **Pick one repository** you'll work in every day for the month. For the first weeks, choose one where a bad PR is an inconvenience, not an incident. If other people work in it, tell them what you're doing: you'll be adding files they'll see.
 3. **Protect time.** About 30 minutes a day of deliberate practice on top of normal work, plus 15 minutes for a weekly check-in. If you can, find a buddy doing the same plan and hold the check-ins together.
 4. **Create a plan file** where your agent can read it, for example `kb/30-day-plan.md` in a personal knowledge base or in the repository. [Lab 10](lab.md) gives you the template.

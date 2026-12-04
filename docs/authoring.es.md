@@ -248,3 +248,12 @@ que falle y después arréglalo. No cambies el formato del CSV.
 - [ ] Las citas son literales, de ≤ 25 palabras y enlazadas. Las fuentes nuevas están en `sources.md`.
 - [ ] Ni nombres de empleados, ni de clientes, ni detalles confidenciales.
 - [ ] La asistencia de IA declarada en el pull request y en los trailers de los commits.
+
+## Cómo redactar un laboratorio que se pueda empezar hoy
+
+- Abre el objetivo con algo que el alumno quiera conseguir. Cuenta qué va a hacer y qué aprenderá a hacer con menos esfuerzo. Deja que mida la mejora por sí mismo.
+- Limita los requisitos a lo que necesita para empezar. Presenta cada herramienta, decisión o colaboración opcional en el paso donde se usa. Todo el recorrido debe poder hacerse en solitario.
+- Conserva el proyecto y los datos de práctica entre módulos. Explica cuándo integrar un cambio terminado y usa datos aislados cuando la comprobación lo requiera.
+- Para un relevo, para entre dos pasos reales de implementación. Mantén el código, la petición y el punto de parada en ambos intentos. Guarda la decisión en el proyecto entre intentos y compara qué puede recuperar la siguiente sesión.
+- Si se modifica código, pide un PR revisable, una comprobación reproducible y una reflexión breve. Deja los datos personales y los chats privados fuera de la entrega.
+- En un experimento guiado, proporciona los datos de ejemplo y prompts que se puedan copiar. Deja la decisión de producto al alumno e indica en qué punto debe parar el agente.

@@ -17,7 +17,7 @@ Los 90 minutos del front matter son el tiempo del propio laboratorio: unos 30 mi
 
 ## Antes de empezar
 
-- **Tu punto de partida** del [laboratorio 1](../01-from-chatbot-to-system/lab.md). Si no lo tienes, mide primero una semana laborable, antes de la semana 1.
+- **Tu punto de partida.** Recupera la [ampliación del laboratorio 1](../01-from-chatbot-to-system/lab.md) o ejecuta ahora su comando para los 28 días anteriores al plan. Guarda repositorio, fechas, PR integradas y mediana de tiempo de ciclo. Añade otras métricas si tienes registros.
 - **Un repositorio:**
   - **En tu propio repositorio** (recomendado): uno en el que vayas a trabajar todos los días durante el mes. Para las primeras semanas, elige uno en el que un PR malo sea una molestia, no un incidente.
   - **Proyecto de prácticas:** si todavía no puedes usar código real, condensa el plan en cuatro sesiones de 1–2 horas sobre tu copia de [`practice/shelf`](../../../practice/shelf/). La sesión 1 es el laboratorio 4, la sesión 2 es el laboratorio 3, la sesión 3 es el laboratorio 6 (tres pistas: S4 con S5, C1 y C2, incluido el conflicto entre C1 y C2) y la sesión 4 son los laboratorios 7 y 8. Los números serán diminutos. Lo que buscas es el hábito y las plantillas.
@@ -134,7 +134,7 @@ Los 90 minutos del front matter son el tiempo del propio laboratorio: unos 30 mi
    Métrica | Punto de partida | Semana 4 | Cambio | Fuente | Factores de confusión.
    Usa el mismo método que el punto de partida de kb/30-day-plan.md. Para los PR
    mergeados ejecuta
-   gh pr list --state merged --author "@me" --search "merged:>=AAAA-MM-DD"
+   el comando de la ampliación del laboratorio 1 en el mismo repo para los últimos 28 días
    y enséñame la salida. Saca cada número de una fuente que me puedas enseñar.
    Deja la celda vacía si no hay fuente. No estimes.
    ```

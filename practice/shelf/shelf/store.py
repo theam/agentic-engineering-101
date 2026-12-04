@@ -1,7 +1,6 @@
 """Reading and writing the shelf file.
 
-The shelf is one JSON file: ``~/.shelf.json``, or the file named by the
-``SHELF_PATH`` environment variable. The file is a JSON list with one object
+The shelf is one JSON file. The file is a JSON list with one object
 per book (see ``Book.to_dict``).
 """
 
@@ -26,9 +25,14 @@ class BookNotFound(ShelfError):
 
 
 def default_path() -> Path:
-    """``$SHELF_PATH`` if it is set, otherwise ``~/.shelf.json``."""
+    """Use the override, the practice checkout, or the installed CLI library."""
     configured = os.environ.get(PATH_VARIABLE)
-    return Path(configured).expanduser() if configured else Path.home() / ".shelf.json"
+    if configured:
+        return Path(configured).expanduser()
+    checkout = Path.cwd()
+    if (checkout / "shelf" / "store.py").resolve() == Path(__file__).resolve():
+        return checkout / "books.json"
+    return Path.home() / ".shelf.json"
 
 
 class Store:

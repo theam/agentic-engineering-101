@@ -107,10 +107,10 @@ El [laboratorio 0](lab.md) sigue el enfoque del "juego completo" de [fast.ai](ht
 | Si… | Itinerario | No te saltes |
 |---|---|---|
 | empiezas con agentes de programación | Módulos 00 a 10 en orden, con todos los laboratorios | Los laboratorios 2 y 3. No abras sesiones en paralelo hasta que tu agente pueda verificar su propio trabajo. |
-| usas un agente cada día | Laboratorio 0 a buen ritmo, laboratorio 1 (tu punto de partida) y después los módulos 03, 04 y 05–08 | El módulo 04. Es el que más se saltan quienes usan agentes a diario y el que más necesitan. |
-| lideras un equipo o impartes workshops | Módulos 00, 01, 04, 07, 08, 09 y después la carpeta de workshops | El laboratorio 1, para ti, antes de pedir a nadie más que mida. |
+| usas un agente cada día | Laboratorio 0 a buen ritmo, laboratorio 1 (el relevo de una incidencia) y después los módulos 03, 04 y 05–08 | El módulo 04. Es el que más se saltan quienes usan agentes a diario y el que más necesitan. |
+| lideras un equipo o impartes workshops | Módulos 00, 01, 04, 07, 08, 09 y después la carpeta de workshops | Prueba el relevo del laboratorio 1 antes de hacerlo con tu equipo. |
 
-La mayoría de los módulos llevan entre una hora y dos horas y media, con su laboratorio. El laboratorio 1 te pide registrar una semana normal de trabajo, así que empiézalo pronto y sigue con el módulo 02 mientras pasa la semana.
+La mayoría de los módulos llevan entre una hora y dos horas y media, con su laboratorio. Puedes completar el relevo del laboratorio 1 en una sesión.
 
 ## Requisitos previos
 
@@ -175,7 +175,7 @@ El segundo prompt dirige al agente a las fuentes, acota la respuesta, define qu�
 
 ## Otras formas de verlo
 
-**¿Primero el juego completo o primero los fundamentos?** En el laboratorio 0 empiezas con un agente y un pull request. Si quieres probar una segunda sesión y una revisión independiente, vuelve al ejercicio opcional después del módulo 03.
+**¿Primero el juego completo o primero los fundamentos?** En el laboratorio 0 empiezas con un agente y un pull request.
 
 **¿Hasta dónde llegar?** No todo el mundo quiere veinte sesiones. [Mitchell Hashimoto](https://mitchellh.com/writing/my-ai-adoption-journey) cuenta que obtiene un valor real con un único agente en segundo plano y las notificaciones desactivadas, y escribe: «No estoy ejecutando [¿todavía?] varios agentes, y ahora mismo no quiero hacerlo» (traducción propia). [Simon Willison](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) explica que solo puede centrarse en revisar e integrar un cambio importante a la vez. Son ingenieros serios, y el paralelismo no es una virtud en sí mismo.
 

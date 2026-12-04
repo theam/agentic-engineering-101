@@ -192,7 +192,7 @@ with the link posted five minutes before the break.
 - When you run late, cut in this order:
   1. The debrief after Lab 0 goes down to 5 minutes.
   2. Lab 8 becomes homework, done in follow-up week 4 with real data.
-  3. Lab 1 is finished at home (most of the baseline is pre-work anyway).
+  3. The workshop baseline is finished at home (most of the baseline is pre-work anyway).
   4. The sprint shrinks to 60 minutes.
 - **Never cut** Lab 3 (guards), Lab 5 (Day 2 depends on it) or Lab 7 (review).
 
@@ -299,7 +299,7 @@ didn't need to yet.*
 ### Module 01 — From chatbot to system
 
 **Slot:** Day 1, 10:50–11:30 (20-minute talk, 20-minute lab). Participants
-logged their week at home, so the 20 minutes cover only the last part of Lab 1:
+logged their week at home, so the 20 minutes cover only the last part of the workshop baseline:
 computing the numbers, writing the baseline and setting targets.
 
 **Demo:** no code. Run the poll from the registration form again with sticky
@@ -586,9 +586,7 @@ always deciding, and your attention, not the agents, sets the ceiling.*
   flip between passing and failing. Stop all three, run `git status`, discard
   anything nobody can explain, create the worktrees and restart from the kickoff
   prompts. Starting over is cheaper than untangling.
-- **Sessions see each other's books.** The tests use a temporary file, but when
-  an agent tries the command by hand it uses the default data file
-  (`~/.shelf.json`), shared by every worktree. Set `SHELF_PATH` to a different
+- **Sessions see each other's books.** The tests use a temporary file, but sessions may still point at the same library during manual checks. Set `SHELF_PATH` to a different
   file in each worktree. It's the small version of the shared databases and
   ports you'll meet on real projects.
 - **Git refuses to create a worktree because the branch is already checked out

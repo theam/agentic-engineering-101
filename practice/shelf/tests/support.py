@@ -29,13 +29,14 @@ class ShelfTestCase(unittest.TestCase):
         """
         env = dict(
             os.environ,
+            PYTHONPATH=str(PROJECT_ROOT),
             SHELF_PATH=str(self.shelf_path),
             HOME=str(self.home),
             USERPROFILE=str(self.home),
         )
         return subprocess.run(
             [sys.executable, "-m", "shelf", *args],
-            cwd=PROJECT_ROOT,
+            cwd=self.home,
             env=env,
             capture_output=True,
             text=True,

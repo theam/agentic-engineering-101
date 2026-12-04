@@ -107,10 +107,10 @@ The labs share one **practice project**, [`shelf`](../../../practice/shelf/): a 
 | If you… | Path | Don't skip |
 |---|---|---|
 | are new to coding agents | Modules 00 to 10 in order, every lab | Labs 2 and 3. Don't run sessions in parallel until your agent can verify its own work. |
-| use one agent every day | Lab 0 at speed, lab 1 (your baseline), then modules 03, 04 and 05–08 | Module 04. Daily users skip it most often and need it most. |
-| lead a team or run workshops | Modules 00, 01, 04, 07, 08, 09, then the workshops folder | Lab 1 for yourself, before you ask anyone else to measure. |
+| use one agent every day | Lab 0 at speed, lab 1 (hand off an issue), then modules 03, 04 and 05–08 | Module 04. Daily users skip it most often and need it most. |
+| lead a team or run workshops | Modules 00, 01, 04, 07, 08, 09, then the workshops folder | Try the handoff in Lab 1 before running it with your team. |
 
-Most modules take one to two and a half hours, including the lab. Lab 1 asks you to log a normal week of work, so start it early and keep going with module 02 while the week runs.
+Most modules take one to two and a half hours, including the lab. You can finish the handoff in Lab 1 in one sitting.
 
 ## Prerequisites
 
@@ -175,7 +175,7 @@ The second prompt points the agent at sources, bounds the answer, defines what "
 
 ## Other ways to see it
 
-**Whole game first, or foundations first?** Lab 0 starts with one agent and one pull request. If you want to try a second session and an independent review, return to the optional exercise after module 03.
+**Whole game first, or foundations first?** Lab 0 starts with one agent and one pull request.
 
 **How far should you go?** Not everyone wants twenty sessions. [Mitchell Hashimoto](https://mitchellh.com/writing/my-ai-adoption-journey) describes getting real value from a single background agent with notifications off, and writes: "I'm not [yet?] running multiple agents, and currently don't really want to." [Simon Willison](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) notes that he can only review and land one significant change at a time. These are serious engineers, and parallelism is not a virtue in itself.
 

@@ -214,7 +214,7 @@ No midas líneas de código ni cuántos agentes usas. Mide resultados:
 - **Tus minutos por pull request mergeado:** el tiempo que dedicas a leer, decidir y desbloquear.
 - **Coste por pull request mergeado:** lo que gastaste en IA, dividido entre lo que mergeaste.
 
-El laboratorio 1 te pide registrar una semana normal y apuntar estas cifras. No cambies tu forma de trabajar hasta tener la semana registrada.
+En el laboratorio 1 mides el tiempo del primer relevo y compruebas qué puede retomar la siguiente sesión con el plan guardado. La ampliación opcional usa el historial de tus PR para calcular hoy tu punto de partida.
 
 ### Ideas clave
 

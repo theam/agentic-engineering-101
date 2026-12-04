@@ -4,7 +4,7 @@ module: 0
 kind: lab
 minutes: 15
 level: foundation
-last_reviewed: 2026-11-27
+last_reviewed: 2026-12-01
 ---
 
 # Lab 0 — The whole game
@@ -70,10 +70,9 @@ Show me your changes and test results before committing.
 
 ### 2. Try the change yourself
 
-In another terminal, open the **same Shelf folder**, on the agent’s branch. Create a temporary reading list and compare the output of the two `shelf list` commands.
+In another terminal, open the **same Shelf folder**, on the agent’s branch. Run `python3 -m shelf list` first. Add whichever of the two books below are missing. If Kindred is already on your shelf, use `python3 -m shelf start ID` with its displayed ID to mark it as reading. Your books stay in the local `books.json` in the project root for later labs. Git ignores that file.
 
 ```sh
-export SHELF_PATH="$(mktemp -d)/books.json"
 python3 -m shelf add "Dune" "Frank Herbert"
 python3 -m shelf add "Kindred" "Octavia E. Butler" --status reading
 python3 -m shelf list
@@ -81,7 +80,9 @@ python3 -m shelf list --status reading
 python3 -m unittest
 ```
 
-The full list shows both books. The filter should print just `#2 [reading] Kindred by Octavia E. Butler`, and the tests should end in `OK`. If a check fails, give the agent the output and try again after its fix.
+The full list shows both books. The filtered list should include Kindred and any other books marked as reading, and the tests should end in `OK`. If a check fails, give the agent the output and try again after its fix.
+
+If your copy predates project-local storage, keep using its existing library. The next lab works with either location.
 
 ### 3. Open your pull request
 
@@ -89,25 +90,11 @@ Read the diff. Once the result matches what you expected, ask the agent to commi
 
 ## Done when
 
-- [ ] The filter shows just the book you marked as reading, and all tests pass.
+- [ ] The filter shows only books marked as reading, and all tests pass.
 - [ ] You can open the pull request for S1 in your own Shelf repository.
 
-**That completes Lab 00.** If you’re in Academy, paste the pull request URL into **Link to your work** and submit it. Keep your repository for later labs.
+**That completes Lab 00.** If you’re in Academy, paste the pull request URL into **Link to your work** and submit it. Once you’ve reviewed the diff and the tests pass, you can merge your PR and start the next lab from your updated `main`. The same PR URL still shows what you handed in.
 
 ## Reflect
 
 Save three lines for [Lab 1](../01-from-chatbot-to-system/lab.md): what you asked the agent to do, what you checked yourself, and where you spent time waiting.
-
-## Stretch
-
-**Optional, after module 03.** Try a second task, S2 (search by title or author), from the [issue catalog](../../../practice/issues/en.md). Open S2 as an issue in your practice repository. Give it to a second session in its own [Git worktree](../06-run-sessions-in-parallel/README.md). Ask a fresh session to [review a pull request](../07-agents-review-agents/README.md) against its issue and run the tests. Decide which findings to fix, merge the changes you accept, and remove the finished worktrees.
-
-Start S2 from your Shelf folder. The second command opens a separate working folder on a new branch.
-
-```sh
-git fetch origin
-git worktree add --no-track -b s2-search ../shelf-s2 origin/main
-cd ../shelf-s2
-```
-
-Give the new session the actual S2 issue number. Ask it to show a test where searching for `GARCÍA` finds `García`, run the full suite and open its own pull request. Give the fresh reviewer the URL and ask: “Which acceptance criterion could still fail? Run the tests and show me the evidence.” For each finding, fix it, open a follow-up issue or record why you disagree. Once you’ve merged S2 and saved any work you want to keep, return to your main Shelf folder and run `git worktree remove ../shelf-s2`.

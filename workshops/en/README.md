@@ -198,7 +198,7 @@ rest.
 
 ### Baseline and reading
 
-- [ ] **Start [Lab 1, your baseline](../../content/en/01-from-chatbot-to-system/lab.md),
+- [ ] **Start [the workshop baseline](https://github.com/theam/agentic-engineering-101/blob/bb4ee65c85067a6c7c05bef90f82ddf3dab50c1b/content/en/01-from-chatbot-to-system/lab.md),
   one week before Day 1.** Record a normal working week: sessions in parallel,
   PRs merged, time spent waiting on the agent, plan usage. On Day 1 you only
   finish it and set a target. This baseline is what the follow-up compares
@@ -286,7 +286,7 @@ point to the steps that can become homework when a lab runs long. The
 | 10:20 | 15 | Debrief: what the agent did without being asked, what went wrong, which module explains each step | — |
 | 10:35 | 15 | Break | — |
 | 10:50 | 20 | From chatbot to system: definition, the adoption ceiling, what the evidence says | [Lesson 01](../../content/en/01-from-chatbot-to-system/README.md) |
-| 11:10 | 20 | **Lab 1 (finish):** consolidate the baseline you started a week ago and set a 30-day target | [Lab 1](../../content/en/01-from-chatbot-to-system/lab.md) |
+| 11:10 | 20 | **Workshop baseline (finish):** consolidate the baseline you started a week ago and set a 30-day target | [Workshop baseline](https://github.com/theam/agentic-engineering-101/blob/bb4ee65c85067a6c7c05bef90f82ddf3dab50c1b/content/en/01-from-chatbot-to-system/lab.md) |
 | 11:30 | 20 | One agent, done well: live demo of discuss → plan → build → verify | [Lesson 02](../../content/en/02-one-agent-done-well/README.md) |
 | 11:50 | 55 | **Lab 2:** issue S3 through the full cycle, keeping a log of every correction | [Lab 2](../../content/en/02-one-agent-done-well/lab.md) |
 | 12:45 | 60 | Lunch | — |
@@ -425,23 +425,23 @@ not instead of it.
 
 The promise of this guide is more parallel work without losing quality. We check
 that promise with six numbers. Each participant measures them on their own work.
-[Lab 1](../../content/en/01-from-chatbot-to-system/lab.md) already logs sessions,
+[Workshop baseline](https://github.com/theam/agentic-engineering-101/blob/bb4ee65c85067a6c7c05bef90f82ddf3dab50c1b/content/en/01-from-chatbot-to-system/lab.md) already logs sessions,
 merged PRs, cycle time, human minutes per PR, cost per merged PR, rework,
 waiting time and plan usage. Workshop cohorts add one column to that baseline
 week, review wait, because it shows where human attention goes.
 
 | Metric | What it means | How to collect it | Watch out |
 |---|---|---|---|
-| **Parallel sessions sustained** | Agent sessions you kept doing useful work at the same time on a typical day: the median, not your best moment. Record the peak too | The `parallel` column of the Lab 1 log, which you fill in every time you start a session | A session waiting an hour for your answer is not "running" |
+| **Parallel sessions sustained** | Agent sessions you kept doing useful work at the same time on a typical day: the median, not your best moment. Record the peak too | The `parallel` column of the workshop log, which you fill in every time you start a session | A session waiting an hour for your answer is not "running" |
 | **PRs merged per week** | Pull requests you drove that merged into the main branch | `gh pr list --author "@me" --state merged --search "merged:>=YYYY-MM-DD"` | Counts are not value. Splitting a PR in three inflates it |
-| **Cycle time** | From opening the pull request to merging it, median for the week | The `createdAt` and `mergedAt` fields Lab 1 saves with `gh pr list --json`, summarized by its script | Choose one start event and keep it for both measurements |
+| **Cycle time** | From opening the pull request to merging it, median for the week | The `createdAt` and `mergedAt` fields the workshop guide saves with `gh pr list --json`, summarized by its script | Choose one start event and keep it for both measurements |
 | **Review wait** | How long a PR sat ready for a human decision (checks green, automated review closed) before a human decided | Write down when you mark it ready and when someone decides; the PR timeline helps | Often the biggest number. It shows where human attention is the bottleneck |
 | **Cost per merged PR** | Agent spend for the week divided by PRs merged | Plan fees prorated to the week, plus any API spend (automated reviewers included), divided by PRs merged | Lower is not automatically better: it can mean smaller, less valuable PRs |
 | **Plan usage** | How close you run to your plans' limits, and how often you hit them | Your agent's usage view at the end of each day (see the [tools reference](../../content/en/reference/tools.md)) | Hitting a limit is not failure. It tells you where to look in module 08 |
 
 Four extra signals keep the numbers honest: **rework** (merged PRs that needed
 a follow-up fix or revert within 7 days), **human minutes per merged PR** (a
-sample of five), **time spent waiting on an agent**, all three from Lab 1, and a
+sample of five), **time spent waiting on an agent**, all three from the workshop log, and a
 **confidence self-rating** in the surveys.
 We don't measure lines of code. As DHH puts it on the
 [Lex Fridman Podcast](https://lexfridman.com/dhh-2/), "lines of code is a stupid
@@ -449,7 +449,7 @@ metric in general".
 
 ### How we collect them
 
-1. **Before:** [Lab 1](../../content/en/01-from-chatbot-to-system/lab.md), during
+1. **Before:** [Workshop baseline](https://github.com/theam/agentic-engineering-101/blob/bb4ee65c85067a6c7c05bef90f82ddf3dab50c1b/content/en/01-from-chatbot-to-system/lab.md), during
    a normal week before Day 1, before any workshop habits.
 2. **During:** [Lab 8](../../content/en/08-token-economics/lab.md) on Day 2
    rehearses the calculation with workshop numbers. They are noisy and come from
@@ -538,7 +538,7 @@ persisted artifacts (code, issues, commits, knowledge base), and write it into
 |---|---|
 | 4 weeks before | Date, venue or platform, facilitators and helpers. Registration form with the learning-path questions and consent for anonymous metrics |
 | 2 weeks before | Send this page's pre-work checklist. Participants confirm plans and policy permissions |
-| 1 week before | Participants start the Lab 1 baseline. Facilitators run the pre-flight checklist |
+| 1 week before | Participants start the workshop baseline. Facilitators run the pre-flight checklist |
 | 3 days before | Review pre-work confirmations; contact anyone who is stuck |
 | Day before | Test the network in the room; prepare materials |
 | After Day 2 | Send the follow-up message, schedule the four check-ins, share the survey |

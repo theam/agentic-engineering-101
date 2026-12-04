@@ -207,7 +207,7 @@ antes del descanso.
   1. La puesta en común después del laboratorio 0 baja a 5 minutos.
   2. El laboratorio 8 pasa a ser tarea, hecha en la semana 4 del seguimiento con
      datos reales.
-  3. El laboratorio 1 se termina en casa (casi todo el punto de partida es
+  3. La medición inicial del taller se termina en casa (casi todo el punto de partida es
      trabajo previo).
   4. El sprint se reduce a 60 minutos.
 - **Nunca recortes** el laboratorio 3 (barreras de seguridad), el laboratorio 5
@@ -328,7 +328,7 @@ todavía no hacía falta.*
 
 **Bloque:** día 1, 10:50–11:30 (charla de 20 minutos, laboratorio de 20
 minutos). Los participantes registraron su semana en casa, así que los 20
-minutos cubren solo la última parte del laboratorio 1: calcular los números,
+minutos cubren solo la última parte de la medición inicial del taller: calcular los números,
 escribir el punto de partida y fijar objetivos.
 
 **Demo:** sin código. Repite la encuesta del formulario de inscripción con notas
@@ -642,8 +642,8 @@ agentes.*
   vuelve a empezar desde los prompts de arranque. Empezar de nuevo es más barato
   que desenredar.
 - **Las sesiones ven los libros de las demás.** Los tests usan un archivo
-  temporal, pero cuando un agente prueba el comando a mano usa el archivo de
-  datos por defecto (`~/.shelf.json`), compartido por todos los worktrees. Define
+  temporal, pero varias sesiones pueden apuntar al mismo archivo durante las
+  comprobaciones manuales. Define
   `SHELF_PATH` con un archivo distinto en cada worktree. Es la versión pequeña de
   las bases de datos y los puertos compartidos que te encontrarás en proyectos
   reales.

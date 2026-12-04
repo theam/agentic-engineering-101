@@ -1,6 +1,7 @@
 import json
 import os
 from datetime import datetime
+from pathlib import Path
 from unittest import mock
 
 from shelf.store import BookNotFound, Store, default_path
@@ -49,9 +50,13 @@ class StoreTest(ShelfTestCase):
         with self.assertRaises(BookNotFound):
             self.store.move(42, "reading")
 
-    def test_path_comes_from_shelf_path_or_defaults_to_home(self):
+    def test_storage_paths_for_checkout_override_and_installed_cli(self):
         with mock.patch.dict(os.environ, {"SHELF_PATH": str(self.shelf_path)}):
             self.assertEqual(default_path(), self.shelf_path)
         with mock.patch.dict(os.environ, {"HOME": str(self.home), "USERPROFILE": str(self.home)}):
             os.environ.pop("SHELF_PATH", None)
-            self.assertEqual(default_path(), self.home / ".shelf.json")
+            checkout = Path(__file__).resolve().parents[1]
+            with mock.patch.object(Path, "cwd", return_value=checkout):
+                self.assertEqual(default_path(), checkout / "books.json")
+            with mock.patch.object(Path, "cwd", return_value=self.home):
+                self.assertEqual(default_path(), self.home / ".shelf.json")
