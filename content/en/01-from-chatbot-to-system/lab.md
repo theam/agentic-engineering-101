@@ -99,16 +99,12 @@ Run `python3 -m unittest` and review the diff. Before you open the PR in your Sh
 - [ ] My PR includes the plan, the working import and tests for a new book and a duplicate.
 - [ ] I tried a repeat import and checked the result against the policy we chose.
 
-Paste the PR URL in **Link to your work**. In **What did you learn?**, give the first handoff’s time and clarification count. What changed after you saved the plan? A couple of sentences is enough. You can mention what a partner asked or what happened on the repeat import.
+Paste the PR URL in **Link to your work**. You can paste the relevant messages from each handoff into its own box:
 
-You can also attach the two conversations in **Agent conversations (ZIP)**. From each handoff chat, export the messages from this exercise as plain text, or copy the relevant turns into `before-plan.txt` and `with-plan.txt`. Keep both files together outside your Shelf repository. Review them and remove private details. Then give your agent access to those two files and ask:
+- **Handoff 1 — Before saving the plan** (step 2). Include the agent’s first reply and anything you had to explain.
+- **Handoff 2 — With the plan in the repo** (step 4). Include the reply to the same request and what you said next, even if it was just “Continue.”
 
-```text
-Package before-plan.txt and with-plan.txt into agent-conversations.zip.
-Include just those two files, exactly as I saved them.
-```
-
-Upload the ZIP next to your PR link.
+Include only messages from this exercise and remove private details. In **What did you learn?**, give the first handoff’s time and clarification count. What changed after you saved the plan? A couple of sentences is enough.
 
 ## Reflect
 

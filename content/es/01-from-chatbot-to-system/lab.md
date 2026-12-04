@@ -99,16 +99,12 @@ Ejecuta `python3 -m unittest` y revisa el diff. Antes de abrir el PR en tu repos
 - [ ] Mi PR incluye el plan, el importador y los tests para un libro nuevo y uno duplicado.
 - [ ] He repetido la importación y comprobado el resultado frente a la decisión que tomamos.
 
-Pega la URL del PR en **Link to your work**. En **What did you learn?**, indica cuánto duró el primer relevo y cuántas aclaraciones diste. ¿Qué cambió después de guardar el plan? Bastan un par de frases. Puedes mencionar qué preguntó la otra persona o qué ocurrió al repetir la importación.
+Pega la URL del PR en **Link to your work**. Puedes pegar los mensajes relevantes de cada relevo en su propia caja:
 
-También puedes adjuntar las dos conversaciones en **Agent conversations (ZIP)**. Desde cada chat de relevo, exporta los mensajes del ejercicio como texto o copia los turnos relevantes en `before-plan.txt` y `with-plan.txt`. Guarda ambos archivos juntos, fuera del repositorio de Shelf. Revísalos y quita cualquier dato privado. Después, dale acceso al agente a esos dos archivos y pídele:
+- **Handoff 1 — Before saving the plan** (paso 2). Incluye la primera respuesta del agente y lo que tuviste que aclararle.
+- **Handoff 2 — With the plan in the repo** (paso 4). Incluye la respuesta a la misma petición y qué le dijiste después, aunque fuera solo «Continúa».
 
-```text
-Crea agent-conversations.zip con before-plan.txt y with-plan.txt.
-Incluye solo esos dos archivos, tal como los he guardado.
-```
-
-Adjunta el ZIP en el formulario donde pegas el enlace al PR.
+Incluye solo mensajes de este ejercicio y quita cualquier dato privado. En **What did you learn?**, indica cuánto duró el primer relevo y cuántas aclaraciones diste. ¿Qué cambió después de guardar el plan? Bastan un par de frases.
 
 ## Reflexiona
 
