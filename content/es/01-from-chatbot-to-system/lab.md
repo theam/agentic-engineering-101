@@ -36,7 +36,7 @@ Después enséñame las dos tareas. De momento, deja el plan en este chat.
 Espera mi confirmación antes de escribir archivos.
 ```
 
-Tú decides qué debería ver el lector. Por ejemplo, ¿prefieres saltarte el duplicado, mostrar el ID existente y seguir, o parar con un error para poder revisar la lista? Cuéntale tu decisión y el motivo. Cuando el plan recoja lo acordado, envía:
+Decide qué significa para el lector que se repitan el título y el autor. Puedes saltarte la fila, mostrar el ID existente o parar para que el lector revise la lista. Si cada fila representa un ejemplar físico, puedes guardar ambos y dar a cada uno su propio ID. Elige una regla y explícale al agente por qué encaja. Cuando el plan recoja tu decisión, envía:
 
 ```text
 Implementa solo la tarea 1 y haz el commit.
@@ -89,7 +89,7 @@ echo $?
 python3 -m shelf list
 ```
 
-La tercera fila de datos repite *A Wizard of Earthsea* y justo después viene *I, Robot*. ¿Ha seguido o ha parado donde esperabas? Contrasta el mensaje, el código de salida y la lista con lo que decidiste. Si ya tenías alguno de esos títulos, es posible que encuentres un duplicado antes. Repite los mismos comandos y comprueba que ningún libro ha ganado una copia más con el mismo título y autor.
+La tercera fila de datos repite *A Wizard of Earthsea* y justo después viene *I, Robot*. ¿Ha seguido o ha parado donde esperabas? Contrasta el mensaje, el código de salida y la lista con lo que decidiste. Si ya tenías alguno de esos títulos, es posible que encuentres un duplicado antes. Repite los mismos comandos. ¿Coincide el número de ejemplares tras la segunda importación con lo que dice tu regla? Si guardas ejemplares físicos, comprueba que puedes distinguirlos en la lista. Cubre el comportamiento elegido en el test de regresión.
 
 Ejecuta `python3 -m unittest` y revisa el diff. Antes de abrir el PR en tu repositorio de Shelf, comprueba que has hecho commit de todos los cambios, incluido el plan en `issues/import-books/plan.md`, el importador y los tests. Si el PR del lab 0 sigue abierto, usa su rama como destino para que el nuevo PR muestre solo los cambios de este laboratorio.
 

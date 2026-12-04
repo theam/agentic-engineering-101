@@ -36,7 +36,7 @@ Then show me the two tasks. Keep the plan in this chat for now. Wait
 for my go-ahead before writing files.
 ```
 
-You decide what a reader should see. For example, should the command skip the duplicate, show the existing ID and carry on, or stop with an error so the reader can check the list? Give your choice and reason. Once the plan reflects your decision, send:
+Decide what a repeated title and author mean for your reader. You could skip the row, report the existing ID, or stop so the reader can check the list. If each row represents a physical copy, you could keep both and give each copy its own ID. Pick one rule and tell the agent why it fits. Once the plan reflects your decision, send:
 
 ```text
 Implement only task 1 and commit it.
@@ -89,7 +89,7 @@ echo $?
 python3 -m shelf list
 ```
 
-The third data row repeats *A Wizard of Earthsea*, and *I, Robot* comes next. Did the command continue or stop where you expected? Check the message, exit code and list against your decision. If some titles were already on your shelf, you may hit a duplicate earlier. Run the same commands again and check that no title/author pair gained an extra copy.
+The third data row repeats *A Wizard of Earthsea*, and *I, Robot* comes next. Did the command continue or stop where you expected? Check the message, exit code and list against your decision. If some titles were already on your shelf, you may hit a duplicate earlier. Run the same commands again. Does the number of copies match your rule on the second import? If you keep physical copies, check that you can tell them apart in the list. Cover your chosen behavior in the regression test.
 
 Run `python3 -m unittest` and review the diff. Before you open the PR in your Shelf repository, check that you have committed all your changes, including `issues/import-books/plan.md`, the importer and its tests. If the Lab 0 PR is still open, target its branch so the new PR shows only this lab’s changes.
 
