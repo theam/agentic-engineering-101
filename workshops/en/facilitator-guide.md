@@ -373,8 +373,9 @@ the intent (the plan) before you review lines.*
 - **Participants ask the reader about code.** She doesn't program. Have them
   ask about her books and how she reads.
 - **The room doesn't use the Academy.** Play the reader yourself. Before the
-  lab, decide privately three things about her shelf that the request doesn't
-  say, and answer only what participants ask.
+  lab, read the request and her shelf, and privately decide how she would
+  answer whatever the request leaves open. Then answer only what participants
+  ask.
 
 **Ask the room:** "Where did you correct the agent, and could that correction
 have gone into the context instead?"

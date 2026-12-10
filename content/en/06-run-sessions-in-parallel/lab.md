@@ -18,7 +18,7 @@ Along the way, keep an attention log. The code is the practice project's; the lo
 ## Before you start
 
 - **Lab 5 done:** the issues exist, `kb/tracks.md` records your C1/C2 merge order from `D-0001` (the decision you recorded in [Lab 4](../04-context-is-infrastructure/lab.md)), and `kb/kickoffs/` holds `a.md`, `c1.md` and `c2.md`, pushed to `main`. If you skipped Lab 5, use the answer key at the end of the [issue catalog](../../../practice/issues/en.md) and write three short kickoff prompts with at least a goal, the merge order, the decision about version 2 and a "done when". If you skipped Lab 4 too, make that decision now and write it down.
-- **If you skipped earlier labs,** any of S1, S2, S3 or S6 that is still open belongs to Track A, which merges first, as [Lab 5](../05-decompose-into-tracks/lab.md) step 5 explains.
+- **If S1, S2, S3 or S6 is still open,** it belongs to Track A, which merges first, as [Lab 5](../05-decompose-into-tracks/lab.md) step 5 explains.
 - **Your repository** is up to date on `main`: `git fetch origin && git status`. The commands below assume it lives at `~/code/shelf`; adjust if yours is elsewhere.
 - **Screen space for six panes:** one agent and one plain shell per track. Split panes in your terminal, tmux, or an agent-aware terminal all work (see [module 06](README.md#managing-many-sessions)).
 - **Notifications on** in your agent or terminal, so a session that finishes or needs input tells you.

@@ -410,7 +410,7 @@ In lab 2 the restart is optional: you practice it if two corrections on the same
 
 ### What lab 2 asks
 
-In lab 2, a reader who uses shelf and doesn't program asks for a new command in four sentences, and shares her shelf. You turn her request into shelf next with one agent, through the full cycle. What decides the right answer is something only she knows, and she tells you only if you ask. Your agent can't talk to her, so asking is your job.
+In lab 2, a reader who uses shelf and doesn't program asks for a new command in four sentences, and shares her shelf. You turn her request into `shelf next` with one agent, through the full cycle. What decides the right answer is something only she knows, and she tells you only if you ask. Your agent can't talk to her, so asking is your job.
 
 The request looks trivial. It isn't. The agent can't read in the repository what only she knows, so if you don't ask her and tell it, it will guess. Its guesses show in what the command answers with her shelf.
 

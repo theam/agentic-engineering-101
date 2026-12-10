@@ -62,7 +62,7 @@ Neither is wrong. Choosing is a human decision, and making that decision on purp
 | Lab | Issues | What you do with them |
 | --- | --- | --- |
 | [Lab 0: the whole game](../../content/en/00-start-here/lab.md) | S1 | One agent builds a status filter. |
-| [Lab 2: one agent, done well](../../content/en/02-one-agent-done-well/lab.md) | None. A reader's request in the lab, with S3 as an extra exercise | Take a short request through explore → discuss → plan → build → verify, ask the reader what only she knows, and log every correction you make. |
+| [Lab 2: one agent, done well](../../content/en/02-one-agent-done-well/lab.md) | A reader's request (S3 in the stretch) | Take a short request through explore → discuss → plan → build → verify, ask the reader what only she knows, and log every correction you make. |
 | [Lab 3: close the loop](../../content/en/03-close-the-loop/lab.md) | S6 | Write S6's tests first, add a Stop hook that runs the tests, and watch it send an agent back to fix its implementation. |
 | [Lab 4: context is infrastructure](../../content/en/04-context-is-infrastructure/lab.md) | C1, C2 | No code. Decide which of the two merges first and record it as decision `D-0001`. |
 | [Lab 5: decompose into tracks](../../content/en/05-decompose-into-tracks/lab.md) | All | Create the issues that don't exist yet on GitHub, spot the overlaps and the conflicting pair, reuse `D-0001` for the merge order and write kickoff prompts for three tracks: S4 and S5, C1, and C2. |

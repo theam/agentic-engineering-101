@@ -13,7 +13,7 @@ last_reviewed: 2026-12-10
 
 A reader who uses Shelf sends you a four-sentence request and her shelf. You'll turn it into a command, `shelf next`, that she can really use. Writing the code is the easy part: the agent does it in minutes. Your job is to find out what she needs, decide, and lead one agent there through explore → discuss → plan → build → verify → commit. What counts is what the command answers with her shelf, and how you talked to the agent.
 
-The videos and the reading follow S3, the stats command. This lab gives you a different request, so the decisions are yours.
+The videos and the reading follow [S3](../../../practice/issues/en.md), the stats command. This lab gives you a different request, so the decisions are yours.
 
 While you work, keep a **correction log**: one line every time you have to correct the agent. The pull request is the visible result, but the log is the real output of this lab. Each correction tells you something that was missing: context, a check, a decision or a better question. [Lab 4](../04-context-is-infrastructure/lab.md) turns some of those lines into rules.
 
@@ -46,7 +46,7 @@ Save her shelf, [reader-shelf.json](../../../practice/fixtures/reader-shelf.json
 
 ### The reader
 
-The reader is in **Ask the reader**, on this lab's page in the Academy.
+The reader is in **Ask the reader**, on this lab's page in the Academy, just above the hand-in.
 
 - She answers only what you ask. She won't tell you anything on her own.
 - She doesn't program. Ask her about her books and how she reads, not about the code.
@@ -54,7 +54,7 @@ The reader is in **Ask the reader**, on this lab's page in the Academy.
 
 Some things only she knows. The agent can't read them in the repository, so it will guess if you don't tell it. Whatever it guesses shows in what the command answers with her shelf.
 
-If you're following the course without the Academy, ask someone to play the reader. Before you start, they read the request and her shelf, and privately decide three things about that shelf that the request doesn't say. Then they answer only what you ask.
+If you're following the course without the Academy, ask someone to play the reader. Before you start, they read the request and her shelf, and privately decide how she would answer whatever the request leaves open. Then they answer only what you ask.
 
 ### What goes in the pull request
 
@@ -127,7 +127,7 @@ If the agent asks you something the code answers, reply "Read more code to answe
 
 **Checkpoint:** you know how many books she has, the status of each one and what Shelf stores for every book. `git status` shows changes only inside `issues/`.
 
-### 2. Discuss (12 minutes)
+### 2. Discuss (10 minutes)
 
 Whatever depends on her, ask her. You can ask the agent for options and their trade-offs, but the choice is yours.
 
@@ -137,7 +137,7 @@ Then send message 2: tell the agent what you decided. Write your rule and the al
 
 ### 3. Plan (10 minutes)
 
-Before you read any plan, work out by hand what `shelf next` should answer with her shelf three times: today, after she finishes the book it answers, and after she finishes the next one. Step 5 runs exactly that. Write the three answers in section 3 of `plan.md`.
+Before you read any plan, work out by hand the three answers `shelf next` should give with her shelf: today, after she finishes the book it answers, and after she finishes the next one. Step 5 runs exactly that. Write the three answers in section 3 of `plan.md`.
 
 Ask the agent for its plan, short, and read it against your rule. Correct it with one-sentence messages, and log each correction. The one that mattered most is message 3.
 
@@ -150,7 +150,7 @@ Ask the agent for its plan, short, and read it against your rule. Correct it wit
 
 You say when to build. That is message 4. It should get the agent to write the tests first and show you how they fail, then write the code, then run the whole suite with `python3 -m unittest`. Ask for the output as it is, not a summary. For any manual run of the command, the agent sets `SHELF_PATH` to a temporary file.
 
-Don't watch. Come back when it reports. Then check the scope yourself:
+Let it work, and come back when it reports. Then check the scope yourself:
 
 ```sh
 git status
@@ -163,9 +163,9 @@ If you correct the same problem twice and it's still wrong, go to step 8.
 
 **Checkpoint:** you saw the new tests fail, and `python3 -m unittest` ends with `OK`.
 
-### 5. Verify with her shelf (8 minutes)
+### 5. Verify with her shelf (7 minutes)
 
-Work on a copy. Run `shelf next` today. Then finish the book it answers and run it again, twice. Replace `ID` with that book's number each time:
+Work on a copy. Run `shelf next`. Finish the book it answers, then run `shelf next` again. Do that twice. Replace `ID` with that book's number each time:
 
 ```sh
 cp issues/next-book/reader-shelf.json /tmp/next-book.json
@@ -205,7 +205,7 @@ git diff --stat origin/main
 gh pr view
 ```
 
-Leave the pull request open until your hand-in has been reviewed.
+Leave the pull request open until your hand-in has been reviewed. Then merge it. No later lab depends on it.
 
 **Checkpoint:** `gh pr view` shows the pull request, and `git diff --stat origin/main` lists only the five files.
 
