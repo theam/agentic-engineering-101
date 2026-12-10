@@ -121,7 +121,7 @@ The better prompt opens a discussion, not a build:
 - **It asks for the open cases,** with options and a recommendation.
 - **It holds the build** until you say so.
 
-Issue #3 is the stats task of the practice project. In your repository it may have another number. Lab 2 shows how to create it.
+Issue #3 is the stats task of the practice project. In your repository it may have another number. Lab 2 works on a different request, and its extra exercises show how to create this one.
 
 ### Plan
 
@@ -149,7 +149,7 @@ Module 03 is entirely about this step.
 
 ### Commit
 
-Small, with a message that records the decisions, not just the change. In lab 2, the pull request description also states each decision and its trade-offs.
+Small, with a message that records the decisions, not just the change. In lab 2, the pull request also carries a short plan with your rule and the alternative you rejected.
 
 Kent Beck, known for test-driven development, keeps structural and behavioral changes in separate commits: changes that reorganize the code, apart from changes that alter what it does. That habit makes agent work much easier to review.
 
@@ -262,7 +262,7 @@ Answer with one-sentence corrections:
 - "Use the calendar year in UTC, like the stored timestamps."
 - "The tests must not depend on today's date; write the shelf file with fixed timestamps."
 
-The last one is one of the two decisions lab 2 asks you to make: how to test "this year" whatever year the tests run in. Fixed timestamps are one option. Another is a counting function that takes today's date as a parameter, not a command-line option, because choosing a year is out of scope. You can also use both.
+The last one is one of the decisions S3 leaves open: how to test "this year" whatever year the tests run in. Fixed timestamps are one option. Another is a counting function that takes today's date as a parameter, not a command-line option, because choosing a year is out of scope. You can also use both.
 
 ### Let the agent draw the system
 
@@ -410,18 +410,15 @@ In lab 2 the restart is optional: you practice it if two corrections on the same
 
 ### What lab 2 asks
 
-In lab 2 you implement S3, an issue of the shelf practice project, called #3 in the lab's prompts: a stats command that prints four lines of counts. One agent, the full cycle. The issue fixes a lot: the four lines in order, zeros on an empty shelf, UTC, and that only the new command and its test file change. It also leaves things out of scope: statistics by author or tag, charts, and an option to choose a year.
+In lab 2, a reader who uses shelf and doesn't program asks for a new command in four sentences, and shares her shelf. You turn her request into shelf next with one agent, through the full cycle. What decides the right answer is something only she knows, and she tells you only if you ask. Your agent can't talk to her, so asking is your job.
 
-S3 looks trivial. It isn't. It still leaves decisions open that are easy to miss:
+The request looks trivial. It isn't. The agent can't read in the repository what only she knows, so if you don't ask her and tell it, it will guess. Its guesses show in what the command answers with her shelf.
 
-- how to test "this year" without depending on the day the tests run,
-- what to do with data the issue doesn't mention. A book can be added directly as done. And shelf doesn't check statuses yet, so a shelf file can already hold a status that isn't to-read, reading or done.
-
-The point is to find those in the conversation, not in the diff.
+The point is to find those questions in the conversation, not in the diff.
 
 ### Before you start
 
-You start from your own copy of the practice project from lab 0, with its tests passing on main. You work in a new worktree: an extra folder of the same repository, on its own branch. The lab gives you the commands. Open one session there. You can also do the lab on your own repository: pick a small feature that hides a definition question, such as a count, a date range or a time zone.
+You start from your own copy of the practice project from lab 0, with its tests passing on main. You work in a new worktree: an extra folder of the same repository, on its own branch. The lab gives you the commands. Open one session there. You can also do the lab on your own repository: pick a small feature someone asked for, where the right behavior depends on things only that person knows.
 
 Use the strongest model you have access to, for planning, architecture, debugging and review. A weaker model's mistakes cost your attention, the scarcest resource you have. Move a job to a cheaper model only when you have evidence: an evaluation on your own tasks, or cost data showing it does as well.
 

@@ -235,7 +235,7 @@ Use your log to answer:
 
 ## Stretch
 
-- **Try the one-folder model.** Pick two small issues that are still open (S3 and S6 if you skipped labs 2 and 3; otherwise two issues that came out of discussing S7, as in Lab 5's stretch) and implement them in one shared checkout at the same time, with each agent committing only the files it changed. Log every surprise and compare with the worktree tracks.
+- **Try the one-folder model.** Pick two small issues that are still open (S3, which no lab implements unless you did it in Lab 2's stretch, and S6 if you skipped lab 3; otherwise two issues that came out of discussing S7, as in Lab 5's stretch) and implement them in one shared checkout at the same time, with each agent committing only the files it changed. Log every surprise and compare with the worktree tracks.
 - **Use a subagent.** Run Track A as a subagent in its own worktree, launched from a planning session, instead of a window of its own. Compare what you could see and steer.
 - **Hand off mid-track.** Stop the second-to-merge session halfway, have it write a handoff pack ([module 05](../05-decompose-into-tracks/README.md#handoff-packs)), and finish the track from a fresh session given only the bootstrap prompt.
 - **Try the other merge order.** On a scratch branch, land C1 and C2 in the opposite order and compare the amount of code and tests each order produced.

@@ -38,7 +38,7 @@ We checked this table by implementing S1 to S6, C1 and C2 minimally, each on its
 - S1 with C1 stops on `shelf/commands/list_books.py`. S6 with C1 stops on `shelf/commands/add.py`.
 - C1 with C2 stops on `tests/test_store.py`. Git merges `models.py` and `store.py` without complaint. If you resolve the test by taking either side, a stored-format test fails until someone decides what version 2 contains.
 
-We also tested squash merges. S1 (lab 0), S2, S3 (lab 2) and S6 (lab 3) landed on `main` first. Then S4, S5, C1 and C2 each branched from that `main`. S4 and S5 merged cleanly, and so did whichever of C1 and C2 went next. The other one, after merging `origin/main` into its branch, stopped only on `tests/test_store.py`, in either order, with the same stored-format failure until we applied the decision.
+We also tested squash merges. S1 (lab 0), S2, S3 and S6 (lab 3) landed on `main` first. Then S4, S5, C1 and C2 each branched from that `main`. S4 and S5 merged cleanly, and so did whichever of C1 and C2 went next. The other one, after merging `origin/main` into its branch, stopped only on `tests/test_store.py`, in either order, with the same stored-format failure until we applied the decision.
 
 Your agent's implementation will differ from ours, so treat these results as likely, not guaranteed.
 
@@ -62,7 +62,7 @@ Neither is wrong. Choosing is a human decision, and making that decision on purp
 | Lab | Issues | What you do with them |
 | --- | --- | --- |
 | [Lab 0: the whole game](../../content/en/00-start-here/lab.md) | S1 | One agent builds a status filter. |
-| [Lab 2: one agent, done well](../../content/en/02-one-agent-done-well/lab.md) | S3 | Take one issue through discuss → plan → build → verify, and log every correction you make. |
+| [Lab 2: one agent, done well](../../content/en/02-one-agent-done-well/lab.md) | None. A reader's request in the lab, with S3 as an extra exercise | Take a short request through explore → discuss → plan → build → verify, ask the reader what only she knows, and log every correction you make. |
 | [Lab 3: close the loop](../../content/en/03-close-the-loop/lab.md) | S6 | Write S6's tests first, add a Stop hook that runs the tests, and watch it send an agent back to fix its implementation. |
 | [Lab 4: context is infrastructure](../../content/en/04-context-is-infrastructure/lab.md) | C1, C2 | No code. Decide which of the two merges first and record it as decision `D-0001`. |
 | [Lab 5: decompose into tracks](../../content/en/05-decompose-into-tracks/lab.md) | All | Create the issues that don't exist yet on GitHub, spot the overlaps and the conflicting pair, reuse `D-0001` for the merge order and write kickoff prompts for three tracks: S4 and S5, C1, and C2. |

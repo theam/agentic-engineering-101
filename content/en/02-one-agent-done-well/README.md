@@ -348,7 +348,7 @@ Don't write code until I say build.
 
 ## Go further
 
-- [Lab 2 — One agent, done well](lab.md): implement S3 with the full cycle and a correction log.
+- [Lab 2 — One agent, done well](lab.md): turn a reader's short request into a command with the full cycle and a correction log.
 - [Claude Code best practices](https://code.claude.com/docs/en/best-practices): explore, plan, implement, commit; managing context; common failure patterns.
 - [Codex best practices](https://learn.chatgpt.com/guides/best-practices): prompt structure, planning and keeping one chat per unit of work.
 - [Just Talk To It](https://steipete.me/posts/just-talk-to-it) by Peter Steinberger: conversational prompting, short messages and why he stopped over-engineering his setup.

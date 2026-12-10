@@ -335,7 +335,7 @@ working, or that it isn't?"
 **Slot:** Day 1, 11:30–12:45 (20-minute demo, 55-minute lab).
 
 **Demo:** use S7, the deliberately vague request, for the discussion only, so
-you don't solve S3, which is the lab:
+you don't touch the reader's request, which is the lab:
 
 ```text
 Let's discuss issue S7 before building anything: "Make shelf more useful for
@@ -367,10 +367,14 @@ the intent (the plan) before you review lines.*
   test is whether you reviewed the intent before the code existed.
 - **A participant can't judge the Python.** Pair them up, and have them ask the
   agent to explain the diff in plain language and show the test that proves it.
-- **The S3 tests depend on today's date.** "Books finished this year" tests that
-  build their data from the real clock pass today and can fail on January 1st.
-  Ask the room: "Would this test still pass next year?" Then have the agent fix
-  the date in the test instead of reading the clock.
+- **The agent fills the gaps in the reader's request by itself.** Don't tell
+  participants what to ask her. Ask: "Which line of your plan rests on
+  something only the reader knows? Did she tell you, or did the agent guess?"
+- **Participants ask the reader about code.** She doesn't program. Have them
+  ask about her books and how she reads.
+- **The room doesn't use the Academy.** Play the reader yourself. Before the
+  lab, decide privately three things about her shelf that the request doesn't
+  say, and answer only what participants ask.
 
 **Ask the room:** "Where did you correct the agent, and could that correction
 have gone into the context instead?"
