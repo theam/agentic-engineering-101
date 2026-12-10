@@ -18,7 +18,7 @@ Along the way, keep an attention log. The code is the practice project's; the lo
 ## Before you start
 
 - **Lab 5 done:** the issues exist, `kb/tracks.md` records your C1/C2 merge order from `D-0001` (the decision you recorded in [Lab 4](../04-context-is-infrastructure/lab.md)), and `kb/kickoffs/` holds `a.md`, `c1.md` and `c2.md`, pushed to `main`. If you skipped Lab 5, use the answer key at the end of the [issue catalog](../../../practice/issues/en.md) and write three short kickoff prompts with at least a goal, the merge order, the decision about version 2 and a "done when". If you skipped Lab 4 too, make that decision now and write it down.
-- **If you skipped earlier labs,** any of S1, S2, S3 or S6 that is still open belongs to Track A, which merges first, as [Lab 5](../05-decompose-into-tracks/lab.md) step 5 explains.
+- **If S1, S2, S3 or S6 is still open,** it belongs to Track A, which merges first, as [Lab 5](../05-decompose-into-tracks/lab.md) step 5 explains.
 - **Your repository** is up to date on `main`: `git fetch origin && git status`. The commands below assume it lives at `~/code/shelf`; adjust if yours is elsewhere.
 - **Screen space for six panes:** one agent and one plain shell per track. Split panes in your terminal, tmux, or an agent-aware terminal all work (see [module 06](README.md#managing-many-sessions)).
 - **Notifications on** in your agent or terminal, so a session that finishes or needs input tells you.
@@ -235,7 +235,7 @@ Use your log to answer:
 
 ## Stretch
 
-- **Try the one-folder model.** Pick two small issues that are still open (S3 and S6 if you skipped labs 2 and 3; otherwise two issues that came out of discussing S7, as in Lab 5's stretch) and implement them in one shared checkout at the same time, with each agent committing only the files it changed. Log every surprise and compare with the worktree tracks.
+- **Try the one-folder model.** Pick two small issues that are still open (S3, which no lab implements unless you did it in Lab 2's stretch, and S6 if you skipped lab 3; otherwise two issues that came out of discussing S7, as in Lab 5's stretch) and implement them in one shared checkout at the same time, with each agent committing only the files it changed. Log every surprise and compare with the worktree tracks.
 - **Use a subagent.** Run Track A as a subagent in its own worktree, launched from a planning session, instead of a window of its own. Compare what you could see and steer.
 - **Hand off mid-track.** Stop the second-to-merge session halfway, have it write a handoff pack ([module 05](../05-decompose-into-tracks/README.md#handoff-packs)), and finish the track from a fresh session given only the bootstrap prompt.
 - **Try the other merge order.** On a scratch branch, land C1 and C2 in the opposite order and compare the amount of code and tests each order produced.

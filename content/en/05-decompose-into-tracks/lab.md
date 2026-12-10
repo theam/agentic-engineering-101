@@ -116,7 +116,7 @@ Lab 6 runs these three tracks at the same time:
 - **Track B:** C1.
 - **Track C:** C2.
 
-If you skipped earlier labs and S1, S2, S3 or S6 is still open, add it to Track A, which merges first. S2 and S3 only add files, and S1 and S6 have to merge before C1 anyway. If one of them already has an open pull request from its lab, merge that pull request instead of starting the issue again.
+If S1, S2, S3 or S6 is still open, add it to Track A, which merges first. S2 and S3 only add files, and S1 and S6 have to merge before C1 anyway. If one of them already has an open pull request from its lab, merge that pull request instead of starting the issue again.
 
 ```text
 Write kickoff prompts for three tracks that will run at the same time:

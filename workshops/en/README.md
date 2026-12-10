@@ -247,8 +247,9 @@ critiques the plan it produces.
 After **Day 1, "The system, not the prompt"** (modules 00–05), participants can:
 
 - Describe their own starting point with numbers, and set a target (01).
-- Take an issue through discuss → plan → build → verify with one agent, and
-  list the corrections they had to make (02).
+- Take a short user request through discuss → plan → build → verify with one
+  agent, ask the user what only they know, and list the corrections they had
+  to make (02).
 - Make an agent check its own work with a deterministic guard instead of a
   reminder in a prompt (03).
 - Give a fresh session full context through `AGENTS.md`, a knowledge base and an
@@ -288,7 +289,7 @@ point to the steps that can become homework when a lab runs long. The
 | 10:50 | 20 | From chatbot to system: definition, the adoption ceiling, what the evidence says | [Lesson 01](../../content/en/01-from-chatbot-to-system/README.md) |
 | 11:10 | 20 | **Workshop baseline (finish):** consolidate the baseline you started a week ago and set a 30-day target | [Workshop baseline](https://github.com/theam/agentic-engineering-101/blob/bb4ee65c85067a6c7c05bef90f82ddf3dab50c1b/content/en/01-from-chatbot-to-system/lab.md) |
 | 11:30 | 20 | One agent, done well: live demo of discuss → plan → build → verify | [Lesson 02](../../content/en/02-one-agent-done-well/README.md) |
-| 11:50 | 55 | **Lab 2:** issue S3 through the full cycle, keeping a log of every correction | [Lab 2](../../content/en/02-one-agent-done-well/lab.md) |
+| 11:50 | 55 | **Lab 2:** a reader's request through the full cycle, asking her what only she knows and keeping a log of every correction | [Lab 2](../../content/en/02-one-agent-done-well/lab.md) |
 | 12:45 | 60 | Lunch | — |
 | 13:45 | 20 | Close the loop: live demo of an agent claiming "done", then a guard that makes it prove it | [Lesson 03](../../content/en/03-close-the-loop/README.md) |
 | 14:05 | 45 | **Lab 3:** add a deterministic guard that stops the agent from finishing while tests fail | [Lab 3](../../content/en/03-close-the-loop/lab.md) |

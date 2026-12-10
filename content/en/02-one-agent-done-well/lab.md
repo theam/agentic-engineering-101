@@ -4,32 +4,96 @@ module: 2
 kind: lab
 minutes: 60
 level: foundation
-last_reviewed: 2026-09-17
+last_reviewed: 2026-12-10
 ---
 
 # Lab 2 — One agent, done well
 
 ## Goal
 
-Implement issue **S3** of the practice project (`S3: Show reading statistics`) with one agent, going through explore → discuss → plan → build → verify → commit.
+A reader who uses Shelf sends you a four-sentence request and her shelf. You'll turn it into a command, `shelf next`, that she can really use. Writing the code is the easy part: the agent does it in minutes. Your job is to find out what she needs, decide, and lead one agent there through explore → discuss → plan → build → verify → commit. What counts is what the command answers with her shelf, and how you talked to the agent.
+
+The videos and the reading follow [S3](../../../practice/issues/en.md), the stats command. This lab gives you a different request, so the decisions are yours.
 
 While you work, keep a **correction log**: one line every time you have to correct the agent. The pull request is the visible result, but the log is the real output of this lab. Each correction tells you something that was missing: context, a check, a decision or a better question. [Lab 4](../04-context-is-infrastructure/lab.md) turns some of those lines into rules.
 
-S3 looks trivial: print four lines of counts. It isn't. The issue fixes the output and the time zone, but it leaves decisions open that are easy to miss: how to test "this year" without depending on the day the tests run, and what to do with data the issue doesn't mention. The point of this lab is to find those in the conversation, not in the diff.
-
 ## Before you start
 
-- You have your own copy of the practice project from [lab 0](../00-start-here/lab.md), and `python -m unittest` passes on `main`. (Use `python3` wherever this lab says `python` if that is how Python 3 is called on your machine.)
-- Start from an up-to-date `main`, in a new worktree:
+- You have your own copy of the practice project from [Lab 0](../00-start-here/lab.md), and `python3 -m unittest` passes on `main`. If Python 3 is called `python` on your machine, use that throughout.
+- Start from an up-to-date `main`, in a new worktree, with a folder for this request:
 
-  ```bash
+  ```sh
   cd ~/code/shelf
   git fetch origin
-  git worktree add --no-track -b s3-stats ../shelf-s3 origin/main
-  cd ../shelf-s3
+  git worktree add --no-track -b next-book ../shelf-next origin/main
+  cd ../shelf-next
+  mkdir -p issues/next-book
   ```
 
-- If S3 isn't an issue in your repository yet, create it from the [practice issue catalog](../../../practice/issues/en.md): `gh issue create --title "S3: Show reading statistics" --body-file -`, then paste its body without the "Parallel safety" line and finish with Ctrl+D. Note its number; the prompts below use `#3`.
+### The request
+
+A reader who uses Shelf every day, and doesn't program, sends you this:
+
+> When I finish a book, I never know which one is next. Can Shelf tell me what to read now? I guess the one that's been waiting the longest. Here's my shelf.
+
+That is the whole request. Create it as an issue in your Shelf repository with [`gh issue create`](https://cli.github.com/manual/gh_issue_create), so the agent can read it, and note its number:
+
+```sh
+gh issue create --title "What do I read next?" --body "When I finish a book, I never know which one is next. Can Shelf tell me what to read now? I guess the one that's been waiting the longest. Here's my shelf."
+```
+
+Save her shelf, [reader-shelf.json](../../../practice/fixtures/reader-shelf.json), as `issues/next-book/reader-shelf.json` in the worktree. Don't change it.
+
+### The reader
+
+The reader is in **Ask the reader**, on this lab's page in the Academy, just above the hand-in.
+
+- She answers only what you ask. She won't tell you anything on her own.
+- She doesn't program. Ask her about her books and how she reads, not about the code.
+- Your agent can't talk to her. If you need something from her, you ask.
+
+Some things only she knows. The agent can't read them in the repository, so it will guess if you don't tell it. Whatever it guesses shows in what the command answers with her shelf.
+
+If you're following the course without the Academy, ask someone to play the reader. Before you start, they read the request and her shelf, and privately decide how she would answer whatever the request leaves open. Then they answer only what you ask.
+
+### What goes in the pull request
+
+| File | Who writes it | Limit |
+|---|---|---|
+| `issues/next-book/messages.md` | You. Paste, don't rewrite | 2,600 characters |
+| `issues/next-book/plan.md` | You, in your own words | 2,600 characters |
+| `issues/next-book/reader-shelf.json` | Given. Unchanged | |
+| `shelf/commands/next.py` | The agent | |
+| `tests/test_next.py` | The agent | |
+
+Whoever reviews your hand-in reads these files, not the pull request description or the commit messages. They read the start of each file first, so the limits keep what matters in view. Measure them with `wc -m`.
+
+Create your two files now, with these headings. `messages.md` holds your messages to the agent at four moments, pasted exactly as you wrote them, without tidying them up. If you sent several at one moment, paste the one that mattered most. Your repository is public, so remove anything private before you paste.
+
+```markdown
+# Messages
+
+## 1. Getting started
+## 2. Deciding
+## 3. Correcting the plan
+## 4. The order to build
+```
+
+Your questions to the reader and her answers don't go in `messages.md`. The Academy saves that conversation and sends it with your hand-in.
+
+`plan.md` holds your decision and what came out of it:
+
+```markdown
+# next-book
+
+## 1. My rule
+## 2. The alternative I rejected
+## 3. What it should answer (written before building)
+## 4. What came out
+```
+
+### Your correction log and your session
+
 - Create `corrections.md` in your notes (not in the repository):
 
   ```markdown
@@ -41,121 +105,80 @@ S3 looks trivial: print four lines of counts. It isn't. The issue fixes the outp
 
 - Open one session in the worktree (`claude` or `codex`). Use the strongest model you have access to.
 
-**On your own repo:** pick a small feature that touches two to five files and hides a definition question: a count, a date range, an "active" or "recent", a rounding rule, a time zone. Make sure the repository has tests the agent can run. Everything below applies with your names instead of shelf's.
+**On your own repo:** pick a small feature that someone asked for in a few sentences, where the right behavior depends on things only that person knows. Make sure you can ask them questions, and that the repository has tests the agent can run. Everything below applies with your names instead of Shelf's.
 
 ## Steps
 
-### 1. Explore (5 minutes)
+There are no messages to copy in this lab. Writing them is part of the challenge: say little to discover, be precise to deliver. Each step says what your message has to achieve and when the agent has to stop.
 
-```text
-We're going to work on issue #3 (read it with gh issue view 3).
-Don't write code yet. Read shelf/models.py, shelf/store.py, the modules in
-shelf/commands/ and the tests. Then tell me in under 150 words: how a book's
-status changes, when finished_at is set, in which time zone timestamps are
-stored, and what shelf add accepts as a status.
+### 1. Explore (10 minutes)
+
+Look at her shelf first:
+
+```sh
+SHELF_PATH=issues/next-book/reader-shelf.json python3 -m shelf list
 ```
 
-**Look for:** answers that cite files. In the current code, `finished_at` is set whenever a book moves to `done`, which includes `shelf add … --status done`; timestamps are ISO 8601 strings in UTC; and `shelf add` doesn't validate `--status` yet (that is issue S6), so a shelf file can already contain a status like `finished`. If the agent asks you something the code answers, reply "Read more code to answer your own questions." and log it as a correction.
+Open the file too. The dates are there, and `list` doesn't show them.
 
-**Checkpoint:** you can name two kinds of data S3 will meet that the issue doesn't mention.
+Then send message 1. Tell the agent the problem, not the steps. Your message should get it to read the issue and the code it needs, and to tell you what the request leaves open. It must not build anything yet.
+
+If the agent asks you something the code answers, reply "Read more code to answer your own questions." and log it as a correction. If it asks something only the reader knows, that isn't a correction. Take it to step 2.
+
+**Checkpoint:** you know how many books she has, the status of each one and what Shelf stores for every book. `git status` shows changes only inside `issues/`.
 
 ### 2. Discuss (10 minutes)
 
-```text
-Let's discuss before building. The issue fixes the output and says UTC.
-Give me options, with trade-offs, for two open questions:
-1. How to test "finished this year" so the tests pass whatever year they run in.
-2. What stats should do with data the issue doesn't mention, such as a book
-   added directly as done, or a status that isn't to-read, reading or done.
-Recommend one option for each. Don't write code until I say build.
-```
+Whatever depends on her, ask her. You can ask the agent for options and their trade-offs, but the choice is yours.
 
-**Look for:** for question 1, real options, such as tests that write the shelf file with fixed timestamps, a function that takes the current date as a parameter (not a command-line option; choosing a year is out of scope), or both. For question 2, an agent that notices the issue says "every status appears" but says nothing about unknown statuses, and asks instead of deciding silently.
+Then send message 2: tell the agent what you decided. Write your rule and the alternative you rejected in sections 1 and 2 of `plan.md`.
 
-If the agent misses a case you can see, don't hand it the answer yet. Ask: "What data would make these counts wrong?" If it still misses it, tell it, and log a correction.
+**Checkpoint:** sections 1 and 2 of `plan.md` are written, and `git status` still shows changes only inside `issues/`.
 
-Decide in one or two sentences. For example:
+### 3. Plan (10 minutes)
 
-```text
-Tests write the shelf file with fixed finished_at values, and the counting
-function takes today's date as a parameter that defaults to now in UTC.
-A book added as done counts like any other done book, because the issue
-defines it by finished_at. Unknown statuses don't appear in any line; say so
-in the pull request.
-```
+Before you read any plan, work out by hand the three answers `shelf next` should give with her shelf: today, after she finishes the book it answers, and after she finishes the next one. Step 5 runs exactly that. Write the three answers in section 3 of `plan.md`.
 
-**Checkpoint:** your decision is written down, and `git status` shows no changes.
-
-### 3. Plan (5 to 10 minutes)
-
-```text
-Write the plan in under 25 lines: files you'll add or change, the exact output
-for a sample shelf, the tests you'll add and why each would fail without the
-change, how the tests avoid depending on today's date, and what you will not
-do. Then wait.
-```
-
-Review it against this checklist:
-
-- [ ] It adds `shelf/commands/stats.py` and `tests/test_stats.py`, and changes nothing else. The issue says no other file needs to change.
-- [ ] The output is exactly the four lines from the issue, in order, with zeros on an empty shelf.
-- [ ] A test covers the year boundary with fixed timestamps (a book finished last year is not counted), and no test reads the real clock to decide what to expect.
-- [ ] It says how unknown statuses are handled, matching your decision.
-- [ ] It lists what's out of scope: no statistics by author or tag, no charts, no option to choose a year.
-
-Correct the plan with one-sentence messages. Log each correction.
+Ask the agent for its plan, short, and read it against your rule. Correct it with one-sentence messages, and log each correction. The one that mattered most is message 3.
 
 > [!TIP]
 > If your agent has a plan mode (see [permission modes](https://code.claude.com/docs/en/permission-modes) in Claude Code, or plan mode in the [Codex best practices](https://learn.chatgpt.com/guides/best-practices)), try steps 1–3 in it and compare with the conversation approach. Note which one kept *you* reviewing intent instead of code.
 
-**Checkpoint:** you replied "ok" to a plan that passes the checklist.
+**Checkpoint:** the agent's plan does what your rule says and only adds `shelf/commands/next.py` and `tests/test_next.py`.
 
-### 4. Build (10 to 15 minutes)
+### 4. Build (10 minutes)
 
-```text
-Build it. Write the tests first and run them to show they fail. Then
-implement. Then run the whole suite with python -m unittest and paste the
-output. For any manual run of the command, set SHELF_PATH to a temporary file.
-```
+You say when to build. That is message 4. It should get the agent to write the tests first and show you how they fail, then write the code, then run the whole suite with `python3 -m unittest`. Ask for the output as it is, not a summary. For any manual run of the command, the agent sets `SHELF_PATH` to a temporary file.
 
-Don't watch. Come back when it reports.
+Let it work, and come back when it reports. Then check the scope yourself:
 
-**Look for:** a failing run before the implementation, a passing run after, and output pasted rather than summarized. Then check the scope yourself:
-
-```bash
+```sh
 git status
 git diff --stat
 ```
 
-**Checkpoint:** `python -m unittest` ends with `OK`, you saw the new tests fail first, and only the planned files changed.
+New files appear in `git status`, and changes to existing files in `git diff --stat`. Only `issues/` and the two new files from the plan should appear.
 
-### 5. Verify beyond the tests (5 minutes)
+If you correct the same problem twice and it's still wrong, go to step 8.
 
-```text
-Do we have any side effects? Check that stats never writes the shelf file,
-and think about the year boundary in UTC.
+**Checkpoint:** you saw the new tests fail, and `python3 -m unittest` ends with `OK`.
+
+### 5. Verify with her shelf (7 minutes)
+
+Work on a copy. Run `shelf next`. Finish the book it answers, then run `shelf next` again. Do that twice. Replace `ID` with that book's number each time:
+
+```sh
+cp issues/next-book/reader-shelf.json /tmp/next-book.json
+SHELF_PATH=/tmp/next-book.json python3 -m shelf next
+SHELF_PATH=/tmp/next-book.json python3 -m shelf finish ID
+SHELF_PATH=/tmp/next-book.json python3 -m shelf next
+SHELF_PATH=/tmp/next-book.json python3 -m shelf finish ID
+SHELF_PATH=/tmp/next-book.json python3 -m shelf next
 ```
 
-Then ask for real output:
+Compare with section 3 of `plan.md`. If they differ, find out who was wrong: your count, your rule or the code. Paste the commands and their output in section 4. From the tests, the end of each run is enough: the one that failed and the one that passed.
 
-```text
-Set SHELF_PATH to a temporary file. Add three books, start book 1, finish
-book 2, add a fourth book with --status done, then run shelf stats.
-Show me the exact commands and output.
-```
-
-**Look for:** with the example decisions from step 2, exactly this output:
-
-```text
-to-read: 1
-reading: 1
-done: 2
-finished this year: 2
-```
-
-If you decided differently (for example, not counting books added directly as done), work out the expected output yourself *before* you read the agent's. If they differ, ask why before accepting any explanation.
-
-**Checkpoint:** you've seen the command's real output, and it matches.
+**Checkpoint:** you've seen the command's real output with her shelf, and it matches section 3, or section 4 says why not.
 
 ### 6. Ask for hindsight (3 minutes)
 
@@ -169,14 +192,22 @@ Decide for each suggestion: do it now (small and inside the scope), file a follo
 
 ### 7. Commit and open the pull request (5 minutes)
 
-```text
-Commit with a message that explains how "finished this year" is tested and
-how unknown statuses are handled. Push, and open a pull request with
-gh pr create that closes #3. In the description, state both decisions and
-their trade-offs.
+Check that your two files fit:
+
+```sh
+wc -m issues/next-book/messages.md issues/next-book/plan.md
 ```
 
-**Checkpoint:** `gh pr view` shows the pull request, and its description contains both decisions.
+Ask the agent to commit the five files, push the branch and open a pull request against `main` in your Shelf repository that closes the issue. Then check:
+
+```sh
+git diff --stat origin/main
+gh pr view
+```
+
+Leave the pull request open until your hand-in has been reviewed. Then merge it. No later lab depends on it.
+
+**Checkpoint:** `gh pr view` shows the pull request, and `git diff --stat origin/main` lists only the five files.
 
 ### 8. If two corrections failed: restart (optional, 10 minutes)
 
@@ -187,13 +218,16 @@ Stop. List in at most 10 bullets what we learned: constraints we found,
 approaches that failed and why. Don't change any files.
 ```
 
-Copy the bullets. Discard the work and create a clean worktree:
+Copy the bullets. Discard the work and create a clean worktree. The two `mv` commands keep your `issues/` folder, with her shelf and your two files:
 
 ```bash
+mv ../shelf-next/issues ../next-book-issues
 cd ~/code/shelf
-git worktree remove --force ../shelf-s3
-git branch -D s3-stats
-git worktree add --no-track -b s3-stats ../shelf-s3 origin/main
+git worktree remove --force ../shelf-next
+git branch -D next-book
+git worktree add --no-track -b next-book ../shelf-next origin/main
+mv ../next-book-issues ../shelf-next/issues
+cd ../shelf-next
 ```
 
 Open a fresh session there. Start it with the bullets, your decisions from step 2, and "plan first, then wait". Log the restart as a correction. It counts as a success.
@@ -213,11 +247,13 @@ For each row, fill in "What would have prevented it":
 
 ## Done when
 
-- [ ] `python -m unittest` ends with `OK` on the `s3-stats` branch.
-- [ ] You saw the new tests fail before the implementation.
-- [ ] `gh pr view` shows a pull request for S3 whose description states how the year is tested and how unknown statuses are handled.
-- [ ] `git diff --stat origin/main` lists only `shelf/commands/stats.py` and `tests/test_stats.py`, or the description explains why not.
+- [ ] I saw the new tests fail, and then `python3 -m unittest` ends with `OK`.
+- [ ] `messages.md` has my messages at the four moments, pasted as I wrote them, and is no longer than 2,600 characters.
+- [ ] `plan.md` has its four sections, with the real output pasted, and is no longer than 2,600 characters.
+- [ ] `git diff --stat origin/main` lists only the five files of the pull request.
 - [ ] `corrections.md` has one row per correction, each with stage, cause and prevention.
+
+Paste the pull request URL in **Link to your work**. Your conversation with the reader is saved with your hand-in, so you don't need to paste it. In **What did you learn?**, write two or three sentences: what she told you that changed the command, and what it would have answered if you hadn't asked. You have 600 characters.
 
 ## Reflect
 
@@ -228,6 +264,8 @@ For each row, fill in "What would have prevented it":
 
 ## Stretch
 
+- **Do S3 with the same cycle.** Create S3 from the [practice issue catalog](../../../practice/issues/en.md): `gh issue create --title "S3: Show reading statistics" --body-file -`, paste its body and finish with Ctrl+D. Take it through the same steps in its own worktree (`git worktree add --no-track -b s3-stats ../shelf-s3 origin/main`), and compare the two correction logs.
 - **Draw the system.** Ask for `docs/architecture.md` with a Mermaid flowchart of how a command reaches the file and a sequence diagram for `shelf finish`, citing files and lines. Find one thing that's wrong or unclear and correct it in one sentence. Don't edit the document yourself.
-- **Discuss without building.** Take S7 ("Make shelf more useful for book clubs"). Under-prompt: "Give me three very different directions." Pick one, ask the agent to write it as a stand-alone issue like S1–S6, and stop there.
-- **Compare vendors.** Repeat S3 from scratch with a different vendor's agent and compare the two correction logs row by row.
+- **Try it on your own repository.** Take a small request from someone who uses something you maintain. Ask them what only they know, keep the same `messages.md` and `plan.md`, and compare what you built with what you would have built without asking.
+
+To include a stretch in your hand-in, add one sentence about it to **What did you learn?**. For S3, say how the two correction logs compare. For your own repository, say what the person told you and how it changed what you built.
