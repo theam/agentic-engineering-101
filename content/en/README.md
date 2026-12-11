@@ -24,7 +24,7 @@ plus a lab (`lab.md`). Times are for self-paced study.
 
 | # | Lesson | Lab | Time | Level |
 |---|---|---|---|---|
-| 04 | [Context is infrastructure](04-context-is-infrastructure/README.md): instruction files, a knowledge base, memory | [Give the project a memory](04-context-is-infrastructure/lab.md) | 55 + 45 min | intermediate |
+| 04 | [Context is infrastructure](04-context-is-infrastructure/README.md): instruction files, a knowledge base, memory | [Give the project a memory](04-context-is-infrastructure/lab.md) | 55 + 50 min | intermediate |
 
 ## Outer loop: many tracks in parallel
 

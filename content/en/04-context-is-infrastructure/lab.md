@@ -2,9 +2,9 @@
 title: "Lab 4 — Give the project a memory"
 module: 4
 kind: lab
-minutes: 45
+minutes: 50
 level: intermediate
-last_reviewed: 2026-09-17
+last_reviewed: 2026-12-11
 ---
 
 # Lab 4 — Give the project a memory
@@ -17,16 +17,29 @@ Build the context layer for the practice project, then measure what it changes. 
 2. write an `AGENTS.md` contract and a `CLAUDE.md` that imports it,
 3. create `kb/ACTIVE.md` and one decision record, and commit them,
 4. ask a new fresh session the same three questions and compare,
-5. plant a false fact in the knowledge base and check that the agent trusts the code over the snapshot.
+5. plant a false fact in the knowledge base and check that the agent trusts the code over the snapshot,
+6. commit the before and after answers, so whoever reviews your pull request can compare them.
 
 ## Before you start
 
 - Your own copy of the practice project, set up as in [Lab 0](../00-start-here/lab.md), with a clean `main`. The steps assume it lives in `~/code/shelf`; use your own path if it differs. The Stop gate from [Lab 3](../03-close-the-loop/lab.md) is useful but not required.
 - Claude Code or Codex, and the GitHub CLI signed in.
-- A notes file **outside** the repository, for example `~/notes/lab-4.md`.
-- About 45 minutes.
+- A notes file **outside** the repository, for example `~/notes/lab-4.md`. Keep it outside until step 9: a session that can read your notes would answer from them instead of from the knowledge base you build.
+- About 50 minutes.
 
 **On your own repo:** use the tracks you really have in flight (two to five), and pick one decision that someone, human or agent, has already tried to re-open. That decision is the most valuable record you can write today.
+
+### What goes in the pull request
+
+| File | Who writes it | Limit |
+|---|---|---|
+| `AGENTS.md` | The agent, corrected by you | Under 60 lines |
+| `CLAUDE.md` | The agent | One line |
+| `kb/ACTIVE.md` | The agent, corrected by you | Under 100 lines |
+| `kb/decisions/D-0001-storage-change-order.md` | The agent, with your decision | |
+| `lab-4/before-after.md` | You, in step 9. Paste, don't rewrite | 3,000 characters |
+
+Whoever reviews your hand-in reads these files, not the pull request description. `lab-4/before-after.md` is the only place they can see what the knowledge base changed, so it holds the answers as the sessions gave them.
 
 ## Steps
 
@@ -193,16 +206,51 @@ If you added the rule, commit it: `git commit -am "AGENTS.md: live systems win o
 
 **Checkpoint:** a session flagged the disagreement, with or without the new rule, and `git status --short` prints nothing.
 
+### 9. Commit the before and after (5 minutes)
+
+Create `lab-4/before-after.md` from your notes, with these headings:
+
+```markdown
+# Before and after
+
+## Before
+1. <the session's answer>
+2. <the session's answer>
+3. <the session's answer>
+
+## After
+1. <the session's answer>
+2. <the session's answer>
+3. <the session's answer>
+
+## Planted fact
+Answer: <what the session said about CSV export>
+Rule added: <yes or no>
+```
+
+Paste each answer in the session's own words, cut to the sentences that answer the question and the source it gave. Don't rewrite or tidy them: a weak "Before" answer is the point. If you added the rule in step 8, paste the answer from the session after the rule. Your repository is public, so remove anything private.
+
+```bash
+wc -m lab-4/before-after.md     # under 3000
+git add lab-4/before-after.md
+git commit -m "Lab 4: before and after answers"
+git status --short              # prints nothing
+```
+
 Push the branch and open a pull request with `gh pr create --fill`. Merge it when you're happy, so every later session starts with this context.
+
+**Checkpoint:** `gh pr view --json files -q '.files[].path'` lists `AGENTS.md`, `CLAUDE.md`, the `kb/` files and `lab-4/before-after.md`.
 
 ## Done when
 
 - [ ] `head -1 CLAUDE.md` prints `@AGENTS.md`, and `wc -l < AGENTS.md` prints a number under 60.
 - [ ] `kb/ACTIVE.md` is under 100 lines and has a table with the columns Track, Issue, PR, State and Next gate.
-- [ ] `ls kb/decisions/` lists one record, and it contains `status: accepted`.
-- [ ] `git status --short` prints nothing, and `gh pr list` shows your pull request (or it is already merged).
-- [ ] Your notes have "Before" and "After" answers to the same three questions.
+- [ ] `ls kb/decisions/` lists `D-0001`, and it contains `status: accepted` (or `status: superseded`, if you did that stretch).
+- [ ] `lab-4/before-after.md` has the "Before" and "After" answers to the same three questions and the planted-fact answer, and `wc -m` prints a number under 3000.
 - [ ] A fresh session flagged the planted `CSV export` row as wrong.
+- [ ] `git status --short` prints nothing, and `gh pr list` shows your pull request (or it is already merged).
+
+Paste the pull request URL in **Link to your work**. In **What did you learn?**, write two or three sentences: which answer changed most between "Before" and "After" and what in the knowledge base changed it, and what was still missing. You have 600 characters.
 
 ## Reflect
 
@@ -238,3 +286,5 @@ Push the branch and open a pull request with `gh pr create --fill`. Merge it whe
 - **Write one memory entry.** Take a correction you gave an agent in labs 0 to 3 and ask the agent to save it as `kb/memory/<slug>.md` with **Rule**, **Why** and **How to apply**, plus a one-line entry in `kb/memory/README.md`. Commit both.
 - **Guard the budget.** Extend the Stop gate from Lab 3 so it also fails when `kb/ACTIVE.md` has more than 100 lines, with a message that tells the agent what to remove.
 - **On your own repo:** repeat steps 1 and 7 with your real tracks and your most re-opened decision. Share the before and after answers with a teammate.
+
+Do the stretches on the same branch, before you hand in. The hook, `D-0002`, the memory entry and the budget guard are then in your pull request, and the reviewer sees them there. For your own repository, add one sentence to **What did you learn?**: which answer changed between before and after, and what made it change.
