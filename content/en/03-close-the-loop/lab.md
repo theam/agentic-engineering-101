@@ -2,7 +2,7 @@
 title: "Lab 3 — Give the agent a way to check itself"
 module: 3
 kind: lab
-minutes: 45
+minutes: 60
 level: foundation
 last_reviewed: 2026-12-11
 ---
@@ -20,7 +20,7 @@ You will practice four ideas from [module 3](README.md): an executable specifica
 - Your own copy of the practice project, set up as in [Lab 0](../00-start-here/lab.md), with a clean `main` and passing tests. The steps assume it lives in `~/code/shelf`; use your own path if it differs.
 - Python 3.10 or newer. The hook script uses only the standard library.
 - Claude Code or Codex. Steps show Claude Code first. Codex differences are marked.
-- About 45 minutes.
+- About 60 minutes.
 
 **On your own repo:** pick a small behavior change you can describe in two sentences and a test command that finishes in under a minute. The hook script below runs `python3 -m unittest`; change that one line to your fast test command (`npm test`, `pytest -q`, `go test ./...`). If your full suite is slow, gate on a fast subset and leave the rest to CI.
 
@@ -247,7 +247,7 @@ git add scripts .claude          # Codex: git add scripts .codex
 git commit -m "Add a Stop hook that runs the tests"
 ```
 
-### 5. Let the agent run into the gate (15 minutes)
+### 5. Let the agent run into the gate (20 minutes)
 
 Start a **new** session in your copy. In Claude Code, type `/hooks` and confirm a Stop hook from Project Settings is listed. In Codex, trust the hook in `/hooks`. Then:
 
