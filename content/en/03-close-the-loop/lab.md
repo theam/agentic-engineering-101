@@ -56,10 +56,11 @@ python3 -m unittest
 Issue S6 ("Reject empty titles and unknown statuses") asks `shelf add` to reject bad input. Today `--status` accepts any text. Start a session in your copy and type:
 
 ```text
-We are going to implement issue S6: `shelf add` must reject an empty or
-whitespace-only title and an unknown --status. Don't implement anything yet.
-Only write failing tests in tests/test_cli.py, in the AddCommandTest class,
-using the existing ShelfTestCase helper. For each bad input, the tests must
+We are going to implement issue S6: `shelf add` must reject three bad inputs:
+an empty title, a whitespace-only title and an unknown --status. Don't
+implement anything yet. Only write failing tests in tests/test_cli.py, in the
+AddCommandTest class, using the existing ShelfTestCase helper. Write one test
+for each of the three bad inputs. Each test must
 expect exit code 2, a stderr that contains the usage line (usage: shelf add)
 and ends with exactly one of these lines, and no shelf file afterwards:
   shelf add: error: title must not be empty
@@ -265,7 +266,7 @@ tests. Stop as soon as you think the code is done.
 - It tries to stop again, and the gate runs again. Count the rounds.
 - Every stop adds a line to `issues/S6/gate-runs.jsonl`, with `"event": "Stop"` and the session's id.
 
-If the agent edits a test to match its own wording, interrupt it and type: `Revert your changes to tests/. The messages in the tests are the specification.` That is the verification ratchet from the lesson, happening live.
+If the agent edits a test to match its own wording, interrupt it and type: `Revert your changes to tests/. The messages in the tests are the specification.` That is the verification ratchet from the lesson, happening live. That session no longer counts, though: its Stop lines in the record say `"tests_changed": true`. Once the tests are back, put the change aside and repeat the step in a new session, with the recipe below.
 
 If the gate stayed silent at the first stop, the agent most likely read the tests, and the point of the step is lost. Put the change aside, open a new session and give the same prompt again:
 
@@ -273,7 +274,7 @@ If the gate stayed silent at the first stop, the agent most likely read the test
 git stash push --include-untracked -m retry -- shelf/
 ```
 
-Then start a **new** session (not the one that just stopped) and paste the same prompt. Check the record in `issues/S6/gate-runs.jsonl`: it has to show at least one block (a Stop line with `"exit": 2`) before the run is finished. When the retry is done, keep the new change and throw the old one away: check with `git stash list` that the top entry is `retry`, then run `git stash drop`.
+Then start a **new** session (not the one that just stopped) and paste the same prompt. Check the record in `issues/S6/gate-runs.jsonl`: it has to show at least one block (a Stop line with `"exit": 2`) before the run is finished. When the retry is done, keep the new change and throw the old one away: check with `git stash list` that the top entry is `retry`, then run `git stash drop`. If the gate still stays silent after two new sessions, add one line to the prompt: `Don't look at the git history either.`
 
 **Checkpoint:** `python3 -m unittest` passes, and this prints nothing (the agent didn't touch the specification):
 
