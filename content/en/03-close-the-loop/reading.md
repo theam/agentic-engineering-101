@@ -228,7 +228,7 @@ Codex supports the same hook, in its own settings file. It runs a new hook only 
 
 - **You install the gate by hand, not with the agent.** The tests are red on purpose at that point. An agent that created the gate would be blocked by it in the same turn. For the same reason, you close the session that wrote the red tests before you install the gate.
 - **You make the gate fail before you trust it.** You feed the script a fake stop event and read the exit code: 2 on your branch with red tests, 0 on main.
-- **You tell the agent not to run the tests.** It's on purpose, so the gate has something to catch. Count how many times it blocks the agent. If the agent gets it right the first time, the gate stays silent, which is also correct.
+- **You tell the agent not to run the tests.** It's on purpose, so the gate has something to catch. Count how many times it blocks the agent. If the gate stays silent at the first stop, the agent most likely read the tests: you put the change aside and give the same task to a new session, until you see a block.
 - **Three separate commits:** the red tests, the gate, then the code. The history proves the agent never touched the tests. Then you merge the pull request yourself, and every later lab inherits the gate.
 
 ### Key points
@@ -393,8 +393,9 @@ You're done when:
 - **The tests pass,** with more tests than when you started.
 - **The branch has three commits:** the red tests, the gate, the code.
 - **The agent never changed the tests.**
-- **You saw the gate block,** by hand and at least once with the agent, unless it got it right the first time.
+- **You saw the gate block,** by hand and at least once with the agent.
 - **Without the new code, the tests fail.**
+- **The gate's own record is in the pull request,** untouched by hand, with a session it blocked and then let through.
 
 Part 2 prepares the tests. Part 3 prepares the gate.
 
