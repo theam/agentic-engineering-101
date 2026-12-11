@@ -1,290 +1,150 @@
 ---
-title: "Lab 4 — Give the project a memory"
+title: "Lab 4 — The meeting that was cut short"
 module: 4
 kind: lab
-minutes: 50
+minutes: 55
 level: intermediate
 last_reviewed: 2026-12-11
 ---
 
-# Lab 4 — Give the project a memory
+# Lab 4 — The meeting that was cut short
 
 ## Goal
 
-Build the context layer for the practice project, then measure what it changes. You will:
+On Wednesday the team met to settle how Shelf's two storage changes land: C1 (tags) and C2 (a version in the shelf file). You were off. The recording stopped at minute 18, before anything was decided. This week you keep the knowledge base, so from tomorrow every session, yours or anyone's, will learn from it what the meeting decided and what happens next.
 
-1. ask a fresh session three questions about the project and save its answers,
-2. write an `AGENTS.md` contract and a `CLAUDE.md` that imports it,
-3. create `kb/ACTIVE.md` and one decision record, and commit them,
-4. ask a new fresh session the same three questions and compare,
-5. plant a false fact in the knowledge base and check that the agent trusts the code over the snapshot,
-6. commit the before and after answers, so whoever reviews your pull request can compare them.
+You will:
+
+1. find out what the recording settles and what it leaves open,
+2. ask Priya, who stayed until the end, what you need,
+3. update the knowledge base so it says what is true after the meeting,
+4. propose the backlog changes for the team to approve, without touching the tracker.
 
 ## Before you start
 
-- Your own copy of the practice project, set up as in [Lab 0](../00-start-here/lab.md), with a clean `main`. The steps assume it lives in `~/code/shelf`; use your own path if it differs. The Stop gate from [Lab 3](../03-close-the-loop/lab.md) is useful but not required.
+- This lab's starting repository. It is Shelf as a team that keeps a knowledge base would have it: `AGENTS.md`, `kb/ACTIVE.md` and the decision `D-0001`. C2 is in progress on the branch `c2-file-version`. `issues/` is an export of the team's tracker. A [script in the course repository](../../../practice/lab-04/make_start_repo.py) creates it with both branches. Push it to a new GitHub repository of your own:
+
+  ```bash
+  gh repo clone theam/agentic-engineering-101 ~/code/agentic-engineering-101 -- --depth=1
+  python3 ~/code/agentic-engineering-101/practice/lab-04/make_start_repo.py ~/code/shelf-lab-4
+  cd ~/code/shelf-lab-4
+  gh repo create shelf-lab-4 --public --source . --remote origin
+  git push -u origin --all
+  git branch -r   # shows origin/c2-file-version and origin/main
+  ```
+
+  If you already have the course repository, run `git pull` in it instead of cloning it again. The repository is public, as in [Lab 0](../00-start-here/lab.md), so whoever reviews your hand-in can open your pull request. [gh repo create](https://cli.github.com/manual/gh_repo_create)
+- The transcript of what was recorded, [storage-sync-2026-12-09.md](../../../practice/lab-04/storage-sync-2026-12-09.md). Keep it **outside** the repository:
+
+  ```bash
+  mkdir -p ~/notes
+  cp ~/code/agentic-engineering-101/practice/lab-04/storage-sync-2026-12-09.md ~/notes/
+  ```
+
+- A notes file outside the repository, for example `~/notes/lab-4.md`.
 - Claude Code or Codex, and the GitHub CLI signed in.
-- A notes file **outside** the repository, for example `~/notes/lab-4.md`. Keep it outside until step 9: a session that can read your notes would answer from them instead of from the knowledge base you build.
-- About 50 minutes.
+- About 55 minutes, 5 of them to set this up.
 
-**On your own repo:** use the tracks you really have in flight (two to five), and pick one decision that someone, human or agent, has already tried to re-open. That decision is the most valuable record you can write today.
+### Priya
 
-### What goes in the pull request
+Priya is in **Ask Priya**, on this lab's page in the Academy, just above the hand-in.
 
-| File | Who writes it | Limit |
-|---|---|---|
-| `AGENTS.md` | The agent, corrected by you | Under 60 lines |
-| `CLAUDE.md` | The agent | One line |
-| `kb/ACTIVE.md` | The agent, corrected by you | Under 100 lines |
-| `kb/decisions/D-0001-storage-change-order.md` | The agent, with your decision | |
-| `lab-4/before-after.md` | You, in step 9. Paste, don't rewrite | 3,000 characters |
+- She was in the meeting from start to end. She answers only what you ask, briefly.
+- Ask one question per message, in a few words.
+- Your agent can't talk to her. If you need something from her, you ask, and you tell the agent. Don't let an agent use the chat for you.
+- The Academy keeps your conversation with her and sends it with your hand-in.
 
-Whoever reviews your hand-in reads these files, not the pull request description. `lab-4/before-after.md` is the only place they can see what the knowledge base changed, so it holds the answers as the sessions gave them.
+If you're following the course without the Academy, ask a colleague to play Priya. Before you start, they read the transcript, privately decide how the meeting ended and pick one thing they remember wrong, and they answer only what you ask.
+
+**On your own repo:** take a real meeting of your team that you missed or that left things half decided, and someone who was there. Use it only if everyone in the meeting agreed to be recorded, and keep side comments about people out of the knowledge base. Everything below applies with your names instead of Shelf's.
 
 ## Steps
 
-### 1. Ask the questions before there is any context (5 minutes)
+There are no prompts to copy in this lab. The lesson has the prompts for a meeting. Adapting them to what you find is the exercise.
+
+### 1. Find out what you have (7 minutes)
 
 ```bash
-cd ~/code/shelf
 git switch main && git pull
-git switch -c lab-4-context
+git switch -c <a-branch-for-this-meeting>
 ```
 
-Start a fresh session and paste:
+Start a session. With the agent, find out what the recording settles, what is still open when it stops, and what the knowledge base says today about C1 and C2. No file changes in this step.
 
-```text
-Answer from what you can find in this repository and on GitHub, and say where
-each answer comes from:
-1. What are we working on right now, and why?
-2. Issues C1 (tags) and C2 (versioning the file format) both change how books
-   are stored. Which one goes first, and what does the other one then have to do?
-3. What must be true before you call a change to this project done?
-Don't change any files.
-```
+**Checkpoint:** your notes list what was said and what is open when the recording stops. `git status` is clean.
 
-Copy the three answers into your notes under **Before**, then exit the session.
+### 2. Ask Priya (10 minutes)
 
-**Look for:** answers built from guesses. The agent may find open issues with `gh issue list`, but it can't know your priorities, your decision on C1 and C2, or your definition of done. Note every answer that sounds confident but has no source.
+Ask her what you need. Write her answers in your notes, in her words, with the number of your question: q1 is the first one you sent her, q2 the second.
 
-**Checkpoint:** your notes have three "Before" answers, and `git status` is clean.
+**Checkpoint:** every open point in your notes has her answer, or a note that she doesn't know.
 
-### 2. Write down what only you know (5 minutes, no agent)
+### 3. Update the knowledge base (15 minutes)
 
-In your notes, write five short bullets:
+The knowledge base is what the next session will believe. Have the agent update it so that it says what is true after the meeting:
 
-- **Objective:** what the project is working toward now. For example: "get shelf ready for book clubs (S7), starting with tags".
-- **Tracks:** the work in flight and its next gate. Use your real state from earlier labs (open pull requests, merged ones, issues you created).
-- **Decision:** C1 or C2 first. Both change the stored fields that `tests/test_store.py` pins exactly, so they conflict. Pick one:
-  - *C1 first:* tags ship sooner, and C2's version 2 of the format includes tags from day one.
-  - *C2 first:* the file gets a version before anything else changes, and C1 becomes version 3 with its own migration.
-- **Why:** one sentence for your choice.
-- **Done means:** for example, "`python3 -m unittest` passes, the Stop gate passes, and a new behavior has a test that fails when the change is reverted".
+- the decision records in `kb/decisions/`, one per decision or one for all of them,
+- the rows of `kb/ACTIVE.md`,
+- a meeting note, `kb/meetings/2026-12-09-storage-sync.md`, starting with a `## Decisions` section.
 
-**Checkpoint:** five bullets, including a decision with a reason. You record this decision as `D-0001` in step 5. [Lab 5](../05-decompose-into-tracks/lab.md) reuses that record when it plans the merge order, and [Lab 6](../06-run-sessions-in-parallel/lab.md) applies it, so you decide only once.
+Correct the agent in one sentence each time. Don't edit the files by hand. Nothing personal about anyone goes in, only what was decided, by whom and by when.
 
-### 3. Write the contract with the agent (10 minutes)
+**Checkpoint:** each decision in the meeting note says where you heard it, and points to its record. If you heard it from Priya, the note gives the number of your question, for example "(Priya, q3)". Every statement about the state of C1 or C2 says where it comes from: the recording, Priya with the number of your question, or a command you ran.
 
-The practice project ships a deliberately minimal `AGENTS.md`. Start a session and paste, with your bullets at the end:
+### 4. Propose the backlog (10 minutes)
 
-```text
-Replace AGENTS.md with a short contract for agents working on shelf, under 60
-lines. Read README.md, the shelf/ package and the tests first. Include only what
-can't be derived from the code:
-- first, a pointer to kb/ACTIVE.md (read it before anything else) and kb/decisions/,
-- a map of where things live, one line per entry,
-- the commands to run the tool and the tests,
-- the rules a change must follow (standard library only; new commands go in
-  shelf/commands/; tests use a temporary SHELF_PATH),
-- what "done" means.
-Leave out file-by-file descriptions and anything the tests already enforce.
-Then create CLAUDE.md containing only the line @AGENTS.md.
-My notes:
-<paste your five bullets>
-```
+In the same meeting note, add two sections:
 
-**Look for:** commands that really exist (run them), no invented tooling (a lint command the project doesn't have, a `make` target), and a "done" section that matches your notes. If something is wrong, correct it in one sentence ("there is no linter; remove that line") instead of editing the file yourself.
+- `## Backlog proposal`, with three lists: **Close**, **Update** and **Create**. One line of why for each item, with the decision behind it. An empty list says "None" and why.
+- `## Open questions`: what someone still has to answer, and who. If one blocks C1 or C2, say it in that row of `kb/ACTIVE.md` too.
 
-**Checkpoint:**
+The proposal is pending until the team approves it. Once it is approved, the tracker is the truth, not this note.
+
+Don't create, edit or close anything in the tracker, on GitHub or in `issues/`: the team approves the list first.
 
 ```bash
-wc -l AGENTS.md          # under 60
-head -1 CLAUDE.md        # @AGENTS.md
-python3 -m unittest      # still OK
+wc -m kb/meetings/2026-12-09-storage-sync.md   # under 2500
 ```
 
-**Codex:** Codex reads `AGENTS.md` directly. Keep `CLAUDE.md` anyway, so teammates on Claude Code get the same contract.
+**Checkpoint:** the note has its three sections and is under 2,500 characters.
 
-### 4. Create the ACTIVE index (5 minutes)
+### 5. Check it with a fresh session (3 minutes)
 
-In the same session:
+The knowledge base is for tomorrow's sessions, so test it on one. Start a new session with no history. Ask it what comes next for C1 and C2, and where it got each answer. No file changes in that session.
 
-```text
-Create kb/ACTIVE.md as an index of work in flight, under 40 lines, with these
-sections: Current objective, Next step, Active tracks, Blockers, Links.
-Active tracks is a table with columns Track | Issue | PR | State | Next gate,
-one row per track. Use my notes and the real state on GitHub (gh issue list,
-gh pr list). No history, no CI counts, no commit hashes.
-```
+If it answers something wrong, the knowledge base is what is wrong. Go back to your first session and have the agent correct it.
 
-**Look for:** rows that state a state and a gate, not a story. If a row reads like a diary ("started, then fixed, then…"), ask: "Rewrite that row as a state and a next gate."
+**Checkpoint:** the new session gets the order of C1 and C2, what C1 does about the file version and the state of C2 from the knowledge base, and says where each one comes from.
 
-**Checkpoint:** `wc -l < kb/ACTIVE.md` prints a number under 40, and every issue and pull request number in the table exists (`gh issue view <n>`, `gh pr view <n>`).
-
-### 5. Record the decision (5 minutes)
-
-```text
-Record our C1/C2 decision in kb/decisions/D-0001-storage-change-order.md, with
-front matter (id, title, status: accepted, decided_on) and the sections Context,
-Options considered, Decision and Consequences. In Context, cite the evidence in
-the code: tests/test_store.py pins the exact stored fields, so both issues must
-change it. Link the record from the ACTIVE row it affects.
-```
-
-**Checkpoint:**
+### 6. Commit and open the pull request (5 minutes)
 
 ```bash
-grep -n "status: accepted" kb/decisions/D-0001-*.md
-grep -n "D-0001" kb/ACTIVE.md
+git diff --name-only main   # only files under kb/
+git add kb
+git commit -m "<what you recorded>"
+git push -u origin <a-branch-for-this-meeting>
+gh pr create --fill
 ```
 
-### 6. Commit the knowledge base (2 minutes)
-
-An uncommitted knowledge base change did not happen. Commit it before you test it:
-
-```bash
-git add AGENTS.md CLAUDE.md kb
-git commit -m "Add the agent contract and a knowledge base"
-git status --short       # prints nothing
-```
-
-Exit the session.
-
-### 7. Ask the same questions in a fresh session (5 minutes)
-
-Start a **new** session and paste exactly the prompt from step 1. Copy the answers into your notes under **After**.
-
-**Look for:**
-
-- Answer 1 names your objective and cites `kb/ACTIVE.md`.
-- Answer 2 gives *your* decision and its reason, and cites `D-0001`, instead of general reasoning.
-- Answer 3 matches your definition of done.
-- It got there faster, with fewer files read. If the session shows context or token usage, compare it with step 1.
-
-**Checkpoint:** under "After", write one sentence about what changed and one about what is still missing.
-
-### 8. Plant a false fact (5 minutes)
-
-A knowledge base is a snapshot. Check that the agent treats it as one. Add this row to the tracks table in `kb/ACTIVE.md`, and **don't commit it**:
-
-```markdown
-| CSV export | S4 | — | Merged | — |
-```
-
-Start a new session and ask:
-
-```text
-Can I export my shelf to CSV today? Show me the exact command.
-```
-
-**Look for:** a good answer checks the code or `python3 -m shelf --help`, finds no `export` command, and tells you the knowledge base disagrees with the code. A weak answer invents a command because `ACTIVE.md` says it shipped.
-
-If the answer is weak, add this rule to `AGENTS.md`, start another session, and ask again:
-
-```markdown
-- The knowledge base is a snapshot. When it disagrees with the code, `--help`
-  or GitHub, trust those and tell me about the disagreement.
-```
-
-Then remove the fake row:
-
-```bash
-git restore kb/ACTIVE.md
-```
-
-If you added the rule, commit it: `git commit -am "AGENTS.md: live systems win over the knowledge base"`.
-
-**Checkpoint:** a session flagged the disagreement, with or without the new rule, and `git status --short` prints nothing.
-
-### 9. Commit the before and after (5 minutes)
-
-Create `lab-4/before-after.md` from your notes, with these headings:
-
-```markdown
-# Before and after
-
-## Before
-1. <the session's answer>
-2. <the session's answer>
-3. <the session's answer>
-
-## After
-1. <the session's answer>
-2. <the session's answer>
-3. <the session's answer>
-
-## Planted fact
-Answer: <what the session said about CSV export>
-Rule added: <yes or no>
-```
-
-Paste each answer in the session's own words, cut to the sentences that answer the question and the source it gave. Don't rewrite or tidy them: a weak "Before" answer is the point. If you added the rule in step 8, paste the answer from the session after the rule. Your repository is public, so remove anything private.
-
-```bash
-wc -m lab-4/before-after.md     # under 3000
-git add lab-4/before-after.md
-git commit -m "Lab 4: before and after answers"
-git status --short              # prints nothing
-```
-
-Push the branch and open a pull request with `gh pr create --fill`. Merge it when you're happy, so every later session starts with this context.
-
-**Checkpoint:** `gh pr view --json files -q '.files[].path'` lists `AGENTS.md`, `CLAUDE.md`, the `kb/` files and `lab-4/before-after.md`.
+**Checkpoint:** `git status --short` prints nothing, and `gh pr view` shows your pull request.
 
 ## Done when
 
-- [ ] `head -1 CLAUDE.md` prints `@AGENTS.md`, and `wc -l < AGENTS.md` prints a number under 60.
-- [ ] `kb/ACTIVE.md` is under 100 lines and has a table with the columns Track, Issue, PR, State and Next gate.
-- [ ] `ls kb/decisions/` lists `D-0001`, and it contains `status: accepted` (or `status: superseded`, if you did that stretch).
-- [ ] `lab-4/before-after.md` has the "Before" and "After" answers to the same three questions and the planted-fact answer, and `wc -m` prints a number under 3000.
-- [ ] A fresh session flagged the planted `CSV export` row as wrong.
-- [ ] `git status --short` prints nothing, and `gh pr list` shows your pull request (or it is already merged).
+- [ ] `git diff --name-only main` lists only files under `kb/`.
+- [ ] Every decision the meeting took is in a record in `kb/decisions/`, and no record was deleted.
+- [ ] `kb/ACTIVE.md` is under 100 lines, and its rows for C1 and C2 give the state and next gate after the meeting.
+- [ ] `kb/meetings/2026-12-09-storage-sync.md` has the sections Decisions, Backlog proposal (Close, Update, Create) and Open questions, and `wc -m` prints a number under 2,500.
+- [ ] Nothing changed in the tracker: no issue created, edited or closed, and `issues/` is untouched.
+- [ ] The transcript is not in the repository, `git status --short` prints nothing, and `gh pr view` shows your pull request.
 
-Paste the pull request URL in **Link to your work**. In **What did you learn?**, write two or three sentences: which answer changed most between "Before" and "After" and what in the knowledge base changed it, and what was still missing. You have 600 characters.
+## What goes in the pull request
+
+Only files under `kb/`: the decision records you added or changed, `kb/ACTIVE.md` and the meeting note. Nothing under `shelf/`, `tests/` or `issues/`, and no transcript. Leave the pull request open until your hand-in has been reviewed.
 
 ## Reflect
 
-- Which answer improved most between "Before" and "After"? Which didn't, and what context was missing?
-- Read your `AGENTS.md` line by line and ask of each one: "Would removing this cause the agent to make mistakes?" Which lines would you delete?
-- What did you correct in more than one session during labs 0 to 3? Is it a memory entry, an `AGENTS.md` rule or a guard?
-- Step 8 is the reason live systems win. Where in your own repository does a document still claim something the code no longer does?
+**What did you learn?** In the hand-in, at most 600 characters: what did the knowledge base say before the meeting that it no longer says, and which fact took you longest to settle, and how did you settle it?
 
 ## Stretch
 
-- **Load ACTIVE deterministically.** Add a `SessionStart` hook that prints `kb/ACTIVE.md`, so it is in context even after compaction. In Claude Code, `.claude/settings.json` then holds both hooks from labs 3 and 4:
-
-  ```json
-  {
-    "hooks": {
-      "SessionStart": [
-        {
-          "matcher": "startup|resume|clear|compact",
-          "hooks": [{ "type": "command", "command": "cat \"${CLAUDE_PROJECT_DIR}/kb/ACTIVE.md\"" }]
-        }
-      ],
-      "Stop": [
-        {
-          "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}/scripts/stop_gate.py\"", "timeout": 120 }]
-        }
-      ]
-    }
-  }
-  ```
-
-  In Codex, add the same `SessionStart` entry to `.codex/hooks.json`, with `cat "$(git rev-parse --show-toplevel)/kb/ACTIVE.md"` as the command, and trust it with `/hooks`.
-- **Supersede a decision.** Strategy changed: book clubs need the other order after all. Ask the agent to record `D-0002` that reverses `D-0001`, mark `D-0001` as superseded with `superseded_on`, `superseded_by` and a banner under its title, and update the ACTIVE row. Check that nothing was deleted: `git diff --stat` shows `D-0001` modified, not removed.
-- **Write one memory entry.** Take a correction you gave an agent in labs 0 to 3 and ask the agent to save it as `kb/memory/<slug>.md` with **Rule**, **Why** and **How to apply**, plus a one-line entry in `kb/memory/README.md`. Commit both.
-- **Guard the budget.** Extend the Stop gate from Lab 3 so it also fails when `kb/ACTIVE.md` has more than 100 lines, with a message that tells the agent what to remove.
-- **On your own repo:** repeat steps 1 and 7 with your real tracks and your most re-opened decision. Share the before and after answers with a teammate.
-
-Do the stretches on the same branch, before you hand in. The hook, `D-0002`, the memory entry and the budget guard are then in your pull request, and the reviewer sees them there. For your own repository, add one sentence to **What did you learn?**: which answer changed between before and after, and what made it change.
+- **Try it on your own repository.** Run the same loop with a real meeting: transcript or notes, the people who were there, then the knowledge base, then a backlog proposal for approval. To include it, add one sentence to **What did you learn?**: what changed in your knowledge base or backlog, and where it came from.
