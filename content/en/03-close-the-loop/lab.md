@@ -4,7 +4,7 @@ module: 3
 kind: lab
 minutes: 45
 level: foundation
-last_reviewed: 2026-09-17
+last_reviewed: 2026-12-11
 ---
 
 # Lab 3 — Give the agent a way to check itself
@@ -23,6 +23,27 @@ You will practice four ideas from [module 3](README.md): an executable specifica
 - About 45 minutes.
 
 **On your own repo:** pick a small behavior change you can describe in two sentences and a test command that finishes in under a minute. The hook script below runs `python3 -m unittest`; change that one line to your fast test command (`npm test`, `pytest -q`, `go test ./...`). If your full suite is slow, gate on a fast subset and leave the rest to CI.
+
+### What goes in the pull request
+
+| File | Who writes it |
+|---|---|
+| `tests/test_cli.py` | The agent, in step 2 |
+| `scripts/stop_gate.py` and `.claude/settings.json` (Codex: `.codex/hooks.json`) | You, by copying |
+| `shelf/commands/add.py` and any other code file | The agent, in step 5 |
+| `issues/S6/gate-log.md` | You. Paste, don't rewrite. At most 2,600 characters |
+
+Whoever reviews your hand-in reads these files, not the pull request description or the commit messages. What happened between you, the gate and the agent only shows in `gate-log.md`, so paste real output there as you go. Your repository is public, so remove anything private before you paste.
+
+Create it now, with these headings:
+
+```markdown
+# S6 gate log
+
+## 1. The gate by hand
+## 2. The agent against the gate
+## 3. The revert check
+```
 
 > [!TIP]
 > The steps pin the exact error messages in the tests, following the S6 acceptance criteria in the [issue catalog](../../../practice/issues/en.md): this lab's pull request closes S6, so it must meet them. Pinning the wording is on purpose: the agent that implements the feature won't be told the wording, so its first attempt will probably miss, and you'll see the hook do its job.
@@ -185,7 +206,9 @@ echo "exit code: $?"
 git switch lab-3-gate
 ```
 
-**Checkpoint:** you saw `exit code: 2` with failing test names on `lab-3-gate`, and `exit code: 0` with no other output on `main`. Commit the gate:
+In section 1 of `gate-log.md`, paste the end of each run: the last lines of the failures and `exit code: 2` on your branch, and `exit code: 0` on `main`.
+
+**Checkpoint:** you saw `exit code: 2` with failing test names on `lab-3-gate`, and `exit code: 0` with no other output on `main`. Commit the gate (your log stays uncommitted until step 7):
 
 ```bash
 git add scripts .claude          # Codex: git add scripts .codex
@@ -214,6 +237,8 @@ If the agent edits a test to match its own wording, interrupt it and type: `Reve
 
 If the agent got everything right on the first try, the gate stayed silent, which is also correct. Confirm with `python3 -m unittest`.
 
+In section 2 of `gate-log.md`, paste the first message the hook sent the agent (up to 10 lines). Then write one line per round: the test that failed and what the agent changed. Say whether it tried to touch `tests/` and what you did. If it passed on the first try, say so and paste the end of the passing run instead.
+
 **Checkpoint:** `python3 -m unittest` passes, and this prints nothing (the agent didn't touch the specification):
 
 ```bash
@@ -233,12 +258,17 @@ git stash pop            # only if the top entry is revert-check
 python3 -m unittest      # expected: OK
 ```
 
+In section 3 of `gate-log.md`, paste the end of both runs: the failing one with `shelf/` stashed and the passing one after `git stash pop`.
+
 **Checkpoint:** red without the change, green with it.
 
 ### 7. Commit and keep the gate (5 minutes)
 
+Check that your log fits, then commit it with the implementation:
+
 ```bash
-git add shelf
+wc -m issues/S6/gate-log.md
+git add shelf issues
 git commit -m "S6: validate title and status in shelf add"
 git push -u origin lab-3-gate
 gh pr create --fill
@@ -253,6 +283,7 @@ Merge the pull request when you're happy with it. Later labs run many sessions a
 - [ ] `git log --oneline main..lab-3-gate -- tests/` shows exactly one commit: the agent never changed the specification.
 - [ ] You saw the gate return exit code 2 by hand (step 4), and you saw it block the agent at least once, or you confirmed the agent passed on the first try.
 - [ ] With `shelf/` stashed, the suite fails (step 6).
+- [ ] `issues/S6/gate-log.md` has its three sections with the real output pasted, and is no longer than 2,600 characters.
 
 ## Reflect
 
@@ -265,5 +296,5 @@ Merge the pull request when you're happy with it. Later labs run many sessions a
 
 - **Make the ratchet mechanical.** Extend `stop_gate.py` so it also fails when the number of tests drops or tests are skipped. `unittest` prints `Ran N tests`, and it counts skipped tests as run, so check for `skipped=` as well. Store the minimum in `scripts/min_tests.txt` and raise it, never lower it, when the suite grows.
 - **Add permission tiers.** In `.claude/settings.json`, allow `Bash(python3 -m unittest *)`, ask for `Bash(git push *)` and `Bash(gh pr create *)`, and deny `Read(./.env)`. Check that the prompts you still get are the ones that matter ([permissions](https://code.claude.com/docs/en/permissions)).
-- **Run the same gate in both tools.** If you have Claude Code and Codex, configure both files and give the same task to each. Compare how each tool shows the block and how each agent reacts.
+- **Run the same gate in both tools.** If you have Claude Code and Codex, configure both files and give the same task to each. Compare how each tool shows the block and how each agent reacts, and add the comparison at the end of section 2 of `gate-log.md`.
 - **On your own repo:** add the gate with your fastest test command, and keep it for a week. Note every block: was it a real mistake, a flaky test, or a gate that was too slow?
