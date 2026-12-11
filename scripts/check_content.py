@@ -45,6 +45,10 @@ BILINGUAL_PAIRS = [
 # Directory trees mirrored per language: <tree>/<lang>/...
 MIRRORED_TREES = ["content", "workshops"]
 
+# Lab data kept byte for byte as a scenario's team wrote it. Its relative
+# links were written for the folder it was copied from, not for this one.
+FIXTURE_TREES = ["practice/lab-04/start", "practice/lab-04/history"]
+
 REQUIRED_HEADINGS = {
     "lesson": {
         "en": [
@@ -261,7 +265,13 @@ def main() -> int:
         for path in sorted((ROOT / "content" / lang).rglob("*.md")):
             check_content_file(path, lang, report)
 
-    markdown = [p for p in ROOT.rglob("*.md") if ".git" not in p.parts and "node_modules" not in p.parts]
+    markdown = [
+        p
+        for p in ROOT.rglob("*.md")
+        if ".git" not in p.parts
+        and "node_modules" not in p.parts
+        and not any(p.is_relative_to(ROOT / d) for d in FIXTURE_TREES)
+    ]
     for path in sorted(markdown):
         check_links(path, report)
 

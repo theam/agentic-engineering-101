@@ -13,6 +13,9 @@
   "ignores": [
     "CODE_OF_CONDUCT.md",
     "CODE_OF_CONDUCT.es.md",
+    // Lab 4 starting repository: kept byte for byte as the team in the scenario wrote it.
+    "practice/lab-04/start/**",
+    "practice/lab-04/history/**",
     "**/node_modules/**"
   ]
 }
