@@ -87,7 +87,7 @@ The knowledge base is what the next session will believe. Have the agent update 
 - the rows of `kb/ACTIVE.md`,
 - a meeting note, `kb/meetings/2026-12-09-storage-sync.md`, starting with a `## Decisions` section.
 
-Correct the agent in one sentence each time. Don't edit the files by hand. Nothing personal about anyone goes in, only what was decided, by whom and by when.
+Correct the agent in one sentence each time. Don't edit the files by hand. Refer to people by role and leave out anything personal: only what was decided, which role owns it and by when.
 
 **Checkpoint:** each decision in the meeting note says where you heard it, and points to its record. If you heard it from Priya, the note gives the number of your question, for example "(Priya, q3)". Every statement about the state of C1 or C2 says where it comes from: the recording, Priya with the number of your question, or a command you ran.
 
