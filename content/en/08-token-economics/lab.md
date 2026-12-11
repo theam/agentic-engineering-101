@@ -19,7 +19,7 @@ Measure one real week of agentic work in the units from [the lesson](README.md):
 - **Earlier measurements**, if available. The [Lab 1 stretch](../01-from-chatbot-to-system/lab.md) records PR count and cycle time. This lab can be your first cost measurement.
 - **Access to what you pay for**: plan usage screens, invoices, the API console for any keys, and bills for review services.
 - `gh` signed in (`gh auth status`).
-- **A place to record results** in your knowledge base from [Lab 4](../04-context-is-infrastructure/lab.md), for example `kb/metrics/economics-<YYYY-MM-DD>.md`.
+- **A place to record results** in your knowledge base ([module 04](../04-context-is-infrastructure/README.md)), for example `kb/metrics/economics-<YYYY-MM-DD>.md`.
 
 > [!WARNING]
 > Spend numbers are private. If your knowledge base lives in a public repository, keep this file somewhere else.

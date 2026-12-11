@@ -124,7 +124,7 @@ A line budget doesn't stop one row from growing. Even with a check enforcing the
 
 ### Load it every time
 
-Lab 4 puts a pointer in AGENTS.md: read ACTIVE.md first. To make sure it loads, import it from CLAUDE.md with @kb/ACTIVE.md, or add a SessionStart hook, which works in Claude Code and Codex. The hook prints the file when a session starts, and again after compaction, when the conversation is summarized to free space. The hook is a stretch goal of the lab.
+Lab 4's starting repository has a pointer in AGENTS.md: read ACTIVE.md first. To make sure it loads, import it from CLAUDE.md with @kb/ACTIVE.md, or add a SessionStart hook, which works in Claude Code and Codex. The hook prints the file when a session starts, and again after compaction, when the conversation is summarized to free space.
 
 ### Starting cold
 
@@ -270,16 +270,15 @@ The better prompt:
 
 ### What lab 4 asks
 
-Lab 4 builds parts 2 to 4 for shelf, the practice project, and tests part 1. You start from your own copy of shelf, with a clean main. Each step has a reason:
+Lab 4 runs part 5's meeting loop on a knowledge base that already exists. You start from a copy of Shelf kept by a small team, with its AGENTS.md, ACTIVE.md and decision D-0001, and C2 in progress on its own branch. The team met to settle how C1 and C2 land. You were off, and the recording stopped before anything was decided. Each step has a reason:
 
-- **Questions before any context.** A fresh session answers three questions about the project. Without context it can only guess, and you note which answers have no source. That is your baseline.
-- **What only you know.** The objective, the work in flight, what done means, and the order of two issues that both change how books are stored. None of it is in the code. Labs 5 and 6 reuse your decision, so you make it once.
-- **The contract, the index and the decision record.** The agent writes them from your notes (parts 2 to 4). You correct them in one sentence, not by editing the files.
-- **Commit before testing,** so the next session sees it.
-- **The same questions in a new session.** Now the answers should cite your files, and come faster.
-- **A false fact.** You add an uncommitted row saying a CSV export shipped. A good session checks the code and tells you the row and the code disagree. That is part 1's rule: live systems win. If it trusts the row, you add that rule to AGENTS.md and ask again.
+- **Find out what you have.** With the agent, you list what the recording settles, what it leaves open, and what the knowledge base says today. No file changes yet.
+- **Ask someone who was there.** Priya stayed until the end, and she answers only what you ask. The agent can't talk to her, so what only she knows reaches the knowledge base through you.
+- **The knowledge base first.** Each decision goes in a record, superseding the one it replaces, and the ACTIVE.md rows are rewritten (parts 3 and 4). A meeting note says where you heard each decision. Every statement about the state of C1 or C2 says where it comes from: the recording, Priya or a command you ran. That is part 1's rule: live systems win. People are named by role, and nothing personal goes in.
+- **Then the backlog.** Three lists, issues to close, to update and to create, each with a one-line reason and its decision. Nothing changes in the tracker until the team says go.
+- **A fresh session checks it.** The knowledge base is for tomorrow's sessions, so a new one answers what comes next for C1 and C2, and where it got each answer. If it answers wrong, the knowledge base is what is wrong.
 
-It's done when AGENTS.md stays under 60 lines and ACTIVE.md under 100, everything is committed in a pull request, your notes have the before and after answers, and a fresh session flagged the false row. The lab's reflection asks what you corrected more than once in labs 0 to 3, and where each correction belongs on the promotion path.
+It's done when every decision is in a record and none was deleted, ACTIVE.md is under 100 lines with the C1 and C2 rows up to date, the meeting note has its decisions, backlog proposal and open questions in under 2,500 characters, the tracker is untouched, and only files under kb/ are in the pull request. The transcript stays out of the repository. The lab's reflection asks what the knowledge base said before the meeting that it no longer says, and which fact took longest to settle.
 
 ### Key points
 

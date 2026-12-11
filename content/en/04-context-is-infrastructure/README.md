@@ -502,6 +502,6 @@ anything where the knowledge base and the current code disagree. Then wait.
 - [OpenAI: Harness engineering](https://openai.com/index/harness-engineering/) — a short `AGENTS.md` as a map into a structured docs directory.
 - [Peter Steinberger: Just Talk To It](https://steipete.me/posts/just-talk-to-it) — the case for a long, agent-written instruction file.
 - [Mitchell Hashimoto: My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey) — turning every agent mistake into harness.
-- [Lab 4: give the project a memory](lab.md) — build `AGENTS.md`, `ACTIVE.md` and a decision record for the practice project, and compare a fresh session with and without them.
+- [Lab 4: the meeting that was cut short](lab.md) — the recording of a meeting about C1 and C2 stops before anything is decided. Ask someone who was there, update the knowledge base so the next session believes what is true, and propose the backlog changes for approval.
 
 Next: [5. Decompose into tracks](../05-decompose-into-tracks/README.md)

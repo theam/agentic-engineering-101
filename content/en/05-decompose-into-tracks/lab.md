@@ -11,7 +11,7 @@ last_reviewed: 2026-09-17
 
 ## Goal
 
-Have an agent turn the practice issue catalog into GitHub issues, find the overlaps between them on its own (including the one conflict that needs a human decision), apply the decision you already recorded for that conflict in [Lab 4](../04-context-is-infrastructure/lab.md), group the issues into tracks, and write kickoff prompts for three tracks that you will run at the same time in [Lab 6](../06-run-sessions-in-parallel/lab.md).
+Have an agent turn the practice issue catalog into GitHub issues, find the overlaps between them on its own (including the one conflict that needs a human decision), make and record the decision for that conflict once, group the issues into tracks, and write kickoff prompts for three tracks that you will run at the same time in [Lab 6](../06-run-sessions-in-parallel/lab.md).
 
 You practice the skills of [module 05](README.md): issues as prompts, sizing by blast radius, planning a merge order, and kickoff prompts that settle decisions before a session starts.
 
@@ -20,7 +20,7 @@ You practice the skills of [module 05](README.md): issues as prompts, sizing by 
 - **Your copy of the practice project on GitHub.** If you did [Lab 0](../00-start-here/lab.md) you already have one. Otherwise follow "Use it for the labs" in the [practice project README](../../../practice/shelf/README.md) (it uses `~/code/shelf`). This lab calls that folder "your repository".
 - **GitHub CLI logged in:** `gh auth status`.
 - **A clean, current `main`:** `git fetch origin && git status` in your repository says you're on `main`, up to date, with nothing to commit.
-- **Recommended:** [Lab 4](../04-context-is-infrastructure/lab.md), so your repository has an AGENTS.md, a `kb/ACTIVE.md` and the C1/C2 decision record `kb/decisions/D-0001-storage-change-order.md`. The lab works without them: skip the `ACTIVE.md` parts, and make the decision in step 3.
+- **Optional:** an AGENTS.md and a `kb/ACTIVE.md` in your repository, as in [module 04](../04-context-is-infrastructure/README.md). The lab works without them: skip the `ACTIVE.md` parts.
 - **Earlier work:** keep any issues you already opened for S1, optional S2, S3 or S6. Step 1 reuses them, including closed issues.
 
 **On your own repo:** collect 6 to 12 upcoming pieces of work (backlog items, roadmap notes, a list from a meeting) in one file the agent can read. Include at least one pair you suspect will collide. Where this lab uses `gh`, use your tracker's CLI, or have the agent write drafts you paste in yourself.
@@ -65,17 +65,18 @@ with gh issue view. Don't create or change anything. Tell me:
 
 **Checkpoint:** save the agent’s proposed overlaps and its evidence before continuing. Check one claim against the code yourself. If the analysis misses a shared contract, ask which issues change the stored file format and note whether that changes the answer. `git status` should still be clean.
 
-### 3. Apply the decision you already made (5 minutes)
+### 3. Make the decision once (5 minutes)
 
 C1 and C2 can merge in either order, with different consequences:
 
 - **C1 first:** C2 adapts, and version 2 of the file includes `tags`. One version, less code.
 - **C2 first:** C1 adapts, bumps the file to version 3 and adds a migration from version 2. More code, but it's what a real project does once version 2 has shipped.
 
-Only a human can choose, and you already did: Lab 4 recorded the choice as `D-0001`. Don't decide twice. Point the agent at the record:
+Only a human can choose. Choose once and record it as `D-0001`, so that no later session decides again:
 
 ```text
-Our C1/C2 decision is in kb/decisions/D-0001-storage-change-order.md. Add a
+Decision: <C1 first | C2 first>, because <one sentence>. First record it,
+dated today, in kb/decisions/D-0001-storage-change-order.md. Then add a
 "Coordination" section to the bodies of C1 and C2: the semantic conflict, the
 merge order, the decision with its date and a link to D-0001, and what the
 second one must do to adapt. If S1 or S6 is still open, add its textual
@@ -84,7 +85,7 @@ overlap with C1 to both issues (it merges before C1). Use gh issue edit with
 landed.
 ```
 
-If you skipped Lab 4, pick one order now, and replace the prompt's first sentence with `Decision: <C1 first | C2 first>, because <one sentence>. First record it, dated today, in kb/decisions/D-0001-storage-change-order.md.`
+If your repository already records the C1/C2 decision in `kb/decisions/`, don't decide twice: replace the prompt's first two sentences with `Our C1/C2 decision is in kb/decisions/<its file>.`
 
 **Look for:** the re-read. Tools sometimes fail silently, and a write isn't done until you've read it back.
 

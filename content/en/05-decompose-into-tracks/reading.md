@@ -187,7 +187,7 @@ By merge order:
 
 - **S2, S3, S4 and S5 merge any time.** They add files. S5 also adds a method to the storage code, away from the lines C1 and C2 change.
 - **S1 and S6 merge before C1.**
-- **C1 merges before C2,** if that is the decision you recorded in lab 4.
+- **C1 merges before C2,** if that is the decision you record in lab 5.
 - **S7 waits for its discussion.**
 
 ### Order by value
@@ -261,11 +261,11 @@ The agent writes the pack, because it has the context. You read two sections: Op
 
 ### What lab 5 asks
 
-Lab 5 turns Shelf's nine practice issues into GitHub issues, tracks and kickoff prompts for three tracks that lab 6 runs at the same time. You start from your copy of Shelf on GitHub, with a clean main. Lab 4 is recommended, because it recorded your C1/C2 decision. Without it, you make the decision during this lab.
+Lab 5 turns Shelf's nine practice issues into GitHub issues, tracks and kickoff prompts for three tracks that lab 6 runs at the same time. You start from your copy of Shelf on GitHub, with a clean main. You make the C1/C2 decision once, during this lab, and record it.
 
 - **Create the issues.** The agent waits for your OK before creating anything, because creating issues is an outward action and you are the gate, as in module 03.
 - **Find the overlaps before planning.** The agent reads the code and the issues and finds the overlaps, including the one between C1 and C2. You check one of its claims against the code. Part 3.
-- **Apply the decision you already made.** The agent adds a Coordination section to C1 and C2, then reads both back, because a write isn't done until you've read it back. Parts 2 and 4.
+- **Make the decision once.** You record it as D-0001, and the agent adds a Coordination section to C1 and C2, then reads both back, because a write isn't done until you've read it back. Parts 2 and 4.
 - **Group into tracks and plan the merges.** A tracks file with the files each track owns, the merge order and priority scores you would defend. Parts 3 and 4.
 - **Write kickoff prompts for three tracks:** one for S4 and S5, done one after the other with a PR each, one for C1 and one for C2. Each session of lab 6 must start without asking you anything. Part 5.
 - **Test one cold.** A new session reads the prompt of the track that merges second and lists what it would still need to ask. Each question is a gap in your prompt. Part 5.

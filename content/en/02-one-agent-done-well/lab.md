@@ -15,7 +15,7 @@ A reader who uses Shelf sends you a four-sentence request and her shelf. You'll 
 
 The videos and the reading follow [S3](../../../practice/issues/en.md), the stats command. This lab gives you a different request, so the decisions are yours.
 
-While you work, keep a **correction log**: one line every time you have to correct the agent. The pull request is the visible result, but the log is the real output of this lab. Each correction tells you something that was missing: context, a check, a decision or a better question. [Lab 4](../04-context-is-infrastructure/lab.md) turns some of those lines into rules.
+While you work, keep a **correction log**: one line every time you have to correct the agent. The pull request is the visible result, but the log is the real output of this lab. Each correction tells you something that was missing: context, a check, a decision or a better question. [Module 4](../04-context-is-infrastructure/README.md#memory-and-the-promotion-path) shows where those lines go next.
 
 ## Before you start
 

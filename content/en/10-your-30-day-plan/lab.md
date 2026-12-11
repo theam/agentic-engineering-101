@@ -20,7 +20,7 @@ The 90 minutes in the front matter are the lab's own time: about 30 minutes to s
 - **Your starting point.** Use the [Lab 1 stretch](../01-from-chatbot-to-system/lab.md) or run its command now for the 28 days before the plan. Save the repository, dates, merged PR count and median cycle time. Add other metrics when you have records.
 - **A repository:**
   - **On your own repo** (recommended): one you'll work in every day for the month. For the first weeks, pick one where a bad PR is an inconvenience, not an incident.
-  - **Practice project:** if you can't use real code yet, compress the plan into four 1–2 hour sessions on your copy of [`practice/shelf`](../../../practice/shelf/). Session 1 is lab 4, session 2 is lab 3, session 3 is lab 6 (three tracks: S4 with S5, C1 and C2, including the conflict between C1 and C2), and session 4 is labs 7 and 8. The numbers will be tiny. The goal is the habit and the templates.
+  - **Practice project:** if you can't use real code yet, compress the plan into four 1–2 hour sessions on your copy of [`practice/shelf`](../../../practice/shelf/). Session 1 builds module 4's context layer (`AGENTS.md`, `kb/ACTIVE.md` and a decision record), session 2 is lab 3, session 3 is lab 6 (three tracks: S4 with S5, C1 and C2, including the conflict between C1 and C2), and session 4 is labs 7 and 8. The numbers will be tiny. The goal is the habit and the templates.
 - The GitHub CLI (`gh`) authenticated, and a place for your knowledge base (`kb/`) that your agent can read and that you commit.
 - Optional: access to a second model or vendor for week 4, and a buddy doing the same plan.
 
