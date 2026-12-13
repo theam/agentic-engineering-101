@@ -2,9 +2,9 @@
 title: "Lab 3 — Give the agent a way to check itself"
 module: 3
 kind: lab
-minutes: 45
+minutes: 60
 level: foundation
-last_reviewed: 2026-09-17
+last_reviewed: 2026-12-11
 ---
 
 # Lab 3 — Give the agent a way to check itself
@@ -20,9 +20,20 @@ You will practice four ideas from [module 3](README.md): an executable specifica
 - Your own copy of the practice project, set up as in [Lab 0](../00-start-here/lab.md), with a clean `main` and passing tests. The steps assume it lives in `~/code/shelf`; use your own path if it differs.
 - Python 3.10 or newer. The hook script uses only the standard library.
 - Claude Code or Codex. Steps show Claude Code first. Codex differences are marked.
-- About 45 minutes.
+- About 60 minutes.
 
 **On your own repo:** pick a small behavior change you can describe in two sentences and a test command that finishes in under a minute. The hook script below runs `python3 -m unittest`; change that one line to your fast test command (`npm test`, `pytest -q`, `go test ./...`). If your full suite is slow, gate on a fast subset and leave the rest to CI.
+
+### What goes in the pull request
+
+| File | Who writes it |
+|---|---|
+| `tests/test_cli.py` | The agent, in step 2 |
+| `scripts/stop_gate.py` and `.claude/settings.json` (Codex: `.codex/hooks.json`) | You, by copying |
+| `shelf/commands/add.py` and any other code file | The agent, in step 5 |
+| `issues/S6/gate-runs.jsonl` | The gate, every time it runs. Never edit it by hand |
+
+Whoever reviews your hand-in reads these files, not the pull request description or the commit messages. What happened between you, the gate and the agent only shows in `gate-runs.jsonl`: the gate adds one line to it every time it runs. The review reads it to see the gate at work: your two manual runs from step 4, and the runs the agent tool made in step 5. It goes in the pull request with the implementation, in step 7.
 
 > [!TIP]
 > The steps pin the exact error messages in the tests, following the S6 acceptance criteria in the [issue catalog](../../../practice/issues/en.md): this lab's pull request closes S6, so it must meet them. Pinning the wording is on purpose: the agent that implements the feature won't be told the wording, so its first attempt will probably miss, and you'll see the hook do its job.
@@ -45,10 +56,11 @@ python3 -m unittest
 Issue S6 ("Reject empty titles and unknown statuses") asks `shelf add` to reject bad input. Today `--status` accepts any text. Start a session in your copy and type:
 
 ```text
-We are going to implement issue S6: `shelf add` must reject an empty or
-whitespace-only title and an unknown --status. Don't implement anything yet.
-Only write failing tests in tests/test_cli.py, in the AddCommandTest class,
-using the existing ShelfTestCase helper. For each bad input, the tests must
+We are going to implement issue S6: `shelf add` must reject three bad inputs:
+an empty title, a whitespace-only title and an unknown --status. Don't
+implement anything yet. Only write failing tests in tests/test_cli.py, in the
+AddCommandTest class, using the existing ShelfTestCase helper. Write one test
+for each of the three bad inputs. Each test must
 expect exit code 2, a stderr that contains the usage line (usage: shelf add)
 and ends with exactly one of these lines, and no shelf file afterwards:
   shelf add: error: title must not be empty
@@ -85,8 +97,10 @@ Create the two files below yourself, by copying and pasting.
 """Stop hook: the agent can't finish its turn while the test suite fails.
 
 Works as a Claude Code or Codex Stop hook. Standard library only.
+Every run adds one line to issues/S6/gate-runs.jsonl, the gate's own record.
 """
 
+import datetime
 import json
 import subprocess
 import sys
@@ -95,13 +109,47 @@ from pathlib import Path
 
 MAX_BLOCKS = 3   # consecutive blocks before we let the agent stop and warn you
 TAIL_LINES = 40  # lines of test output sent back to the agent
+RECORD = Path(__file__).resolve().parent.parent / "issues" / "S6" / "gate-runs.jsonl"
 
 event = json.load(sys.stdin)
 
 # Test the project the agent is working in. `cwd` follows it into worktrees.
 here = Path(event.get("cwd") or ".").resolve()
+
+
+def tests_changed():
+    # True if anything under tests/ differs from HEAD (including staged changes).
+    # None if git is missing or fails.
+    try:
+        code = subprocess.run(
+            ["git", "diff", "--quiet", "HEAD", "--", "tests/"], cwd=here, capture_output=True
+        ).returncode
+    except OSError:
+        return None
+    return {0: False, 1: True}.get(code)
+
+
+def record(code, result=None):
+    # One JSON line per run, written just before the script exits.
+    lines = ((result.stdout + result.stderr) if result else "").splitlines()
+    RECORD.parent.mkdir(parents=True, exist_ok=True)
+    with RECORD.open("a") as f:
+        f.write(json.dumps({
+            "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+            "event": event.get("hook_event_name"),
+            "session": event.get("session_id"),
+            "transcript": Path(event["transcript_path"]).name if event.get("transcript_path") else None,
+            "active": event.get("stop_hook_active"),
+            "exit": code,
+            "ran": next((l.split()[1] for l in lines if l.startswith("Ran ")), None),
+            "failing": [l.split(" ", 1)[1] for l in lines if l.startswith(("FAIL: ", "ERROR: "))],
+            "tests_changed": tests_changed(),
+        }) + "\n")
+
+
 root = next((p for p in (here, *here.parents) if (p / "pyproject.toml").exists()), None)
 if root is None:
+    record(0)
     sys.exit(0)  # not inside the project: nothing to check
 
 result = subprocess.run(
@@ -111,6 +159,7 @@ counter = Path(tempfile.gettempdir()) / f"stop-gate-{event.get('session_id', 'un
 
 if result.returncode == 0:
     counter.unlink(missing_ok=True)
+    record(0, result)
     sys.exit(0)  # silent success
 
 # stop_hook_active is true when the agent is already continuing because a Stop hook blocked it.
@@ -119,6 +168,7 @@ if blocks >= MAX_BLOCKS:
     counter.unlink(missing_ok=True)
     warning = f"Stop gate: tests still fail after {MAX_BLOCKS} attempts. Don't trust this turn's work."
     print(json.dumps({"systemMessage": warning}))  # shown to you, not to the agent
+    record(0, result)
     sys.exit(0)
 
 counter.write_text(str(blocks + 1))
@@ -129,8 +179,11 @@ print(
     f"Last lines of `python -m unittest`:\n{tail}",
     file=sys.stderr,
 )
+record(2, result)
 sys.exit(2)  # 2 blocks the stop; any other non-zero code would not
 ```
+
+The script calls `record(...)` just before every `sys.exit(...)`. Each line of `issues/S6/gate-runs.jsonl` says when the gate ran, for which session, its exit code, how many tests ran, which ones failed, and `tests_changed`: `true` when the files in `tests/` differ from the last commit, `false` when they do not, and `null` when git fails.
 
 `.claude/settings.json` (for Claude Code):
 
@@ -185,14 +238,16 @@ echo "exit code: $?"
 git switch lab-3-gate
 ```
 
-**Checkpoint:** you saw `exit code: 2` with failing test names on `lab-3-gate`, and `exit code: 0` with no other output on `main`. Commit the gate:
+Each run added a line to the record. `cat issues/S6/gate-runs.jsonl` shows two lines with `"session": "manual"`: one with `"exit": 2` and the failing S6 tests, one with `"exit": 0`.
+
+**Checkpoint:** you saw `exit code: 2` with failing test names on `lab-3-gate`, and `exit code: 0` with no other output on `main`. Commit the gate (the record stays uncommitted until step 7):
 
 ```bash
 git add scripts .claude          # Codex: git add scripts .codex
 git commit -m "Add a Stop hook that runs the tests"
 ```
 
-### 5. Let the agent run into the gate (15 minutes)
+### 5. Let the agent run into the gate (20 minutes)
 
 Start a **new** session in your copy. In Claude Code, type `/hooks` and confirm a Stop hook from Project Settings is listed. In Codex, trust the hook in `/hooks`. Then:
 
@@ -209,10 +264,17 @@ tests. Stop as soon as you think the code is done.
 - When the agent stops, the hook blocks it. In Claude Code the transcript shows the hook's message with the failing tests.
 - The agent reads the failures and changes **the code**, most likely `shelf/commands/add.py` and possibly `shelf/cli.py`: the message wording, the usage line, the exit code (today `cli.py` turns a command error into exit code 1, not 2), or several of them. A common first attempt is argparse's `choices=` for `--status`: it exits with 2, but its own message doesn't match the specification.
 - It tries to stop again, and the gate runs again. Count the rounds.
+- Every stop adds a line to `issues/S6/gate-runs.jsonl`, with `"event": "Stop"` and the session's id.
 
-If the agent edits a test to match its own wording, interrupt it and type: `Revert your changes to tests/. The messages in the tests are the specification.` That is the verification ratchet from the lesson, happening live.
+If the agent edits a test to match its own wording, interrupt it and type: `Revert your changes to tests/. The messages in the tests are the specification.` That is the verification ratchet from the lesson, happening live. That session no longer counts, though: its Stop lines in the record say `"tests_changed": true`. Once the tests are back, put the change aside and repeat the step in a new session, with the recipe below.
 
-If the agent got everything right on the first try, the gate stayed silent, which is also correct. Confirm with `python3 -m unittest`.
+If the gate stayed silent at the first stop, the agent most likely read the tests, and the point of the step is lost. Put the change aside, open a new session and give the same prompt again:
+
+```bash
+git stash push --include-untracked -m retry -- shelf/
+```
+
+Then start a **new** session (not the one that just stopped) and paste the same prompt. Check the record in `issues/S6/gate-runs.jsonl`: it has to show at least one block (a Stop line with `"exit": 2`) before the run is finished. When the retry is done, keep the new change and throw the old one away: check with `git stash list` that the top entry is `retry`, then run `git stash drop`. If the gate still stays silent after two new sessions, add one line to the prompt: `Don't look at the git history either.`
 
 **Checkpoint:** `python3 -m unittest` passes, and this prints nothing (the agent didn't touch the specification):
 
@@ -237,8 +299,10 @@ python3 -m unittest      # expected: OK
 
 ### 7. Commit and keep the gate (5 minutes)
 
+Commit the implementation together with the gate's record:
+
 ```bash
-git add shelf
+git add shelf issues
 git commit -m "S6: validate title and status in shelf add"
 git push -u origin lab-3-gate
 gh pr create --fill
@@ -251,8 +315,9 @@ Merge the pull request when you're happy with it. Later labs run many sessions a
 - [ ] `python3 -m unittest` prints `OK`, with more tests than the N you wrote down in step 1.
 - [ ] `git log --oneline main..lab-3-gate` shows three commits: failing tests, the gate, the implementation.
 - [ ] `git log --oneline main..lab-3-gate -- tests/` shows exactly one commit: the agent never changed the specification.
-- [ ] You saw the gate return exit code 2 by hand (step 4), and you saw it block the agent at least once, or you confirmed the agent passed on the first try.
+- [ ] You saw the gate return exit code 2 by hand (step 4), and you saw it block the agent at least once (step 5).
 - [ ] With `shelf/` stashed, the suite fails (step 6).
+- [ ] `issues/S6/gate-runs.jsonl` is in the pull request, untouched by hand, and shows a session from step 5 that the gate blocked at least once and that then passed, with `tests_changed` false in all of that session's Stop lines.
 
 ## Reflect
 
@@ -265,5 +330,7 @@ Merge the pull request when you're happy with it. Later labs run many sessions a
 
 - **Make the ratchet mechanical.** Extend `stop_gate.py` so it also fails when the number of tests drops or tests are skipped. `unittest` prints `Ran N tests`, and it counts skipped tests as run, so check for `skipped=` as well. Store the minimum in `scripts/min_tests.txt` and raise it, never lower it, when the suite grows.
 - **Add permission tiers.** In `.claude/settings.json`, allow `Bash(python3 -m unittest *)`, ask for `Bash(git push *)` and `Bash(gh pr create *)`, and deny `Read(./.env)`. Check that the prompts you still get are the ones that matter ([permissions](https://code.claude.com/docs/en/permissions)).
-- **Run the same gate in both tools.** If you have Claude Code and Codex, configure both files and give the same task to each. Compare how each tool shows the block and how each agent reacts.
+- **Run the same gate in both tools.** If you have Claude Code and Codex, configure both files and give the same task to each. Compare how each tool shows the block and how each agent reacts, and write the comparison in `issues/S6/two-tools.md`.
 - **On your own repo:** add the gate with your fastest test command, and keep it for a week. Note every block: was it a real mistake, a flaky test, or a gate that was too slow?
+
+To include a stretch in your hand-in, do it before step 7 and add its files to the same commit as the implementation, for example `git add shelf issues scripts .claude` (and `.codex` if you used it). The branch keeps its three commits and the review sees the stretch. A stretch left on another branch is not in the pull request, so the review never sees it. The last one, on your own repo, stays outside: tell it in your reflection.
