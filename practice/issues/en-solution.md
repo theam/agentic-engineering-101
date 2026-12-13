@@ -50,7 +50,7 @@ One way to split the work into three tracks for lab 6, if S1, S2, S3 and S6 have
 
 If S1, S2, S3 or S6 is still open, add it to track A.
 
-All three can run at the same time. Merge track A first. Then there are two reasonable ways to land C1 and C2, and lab 4 records the choice as `D-0001`:
+All three can run at the same time. Merge track A first. Then there are two reasonable ways to land C1 and C2, and lab 5 records the choice as `D-0001`:
 
 - **C1 first.** C2 merges `origin/main` into its branch and adapts: version 2 includes `tags`, and the version 1 migration gives old books an empty tag list. One version, less code.
 - **C2 first.** C1 merges `origin/main` and adapts. Adding `tags` now changes a versioned format, so C1 bumps `SCHEMA_VERSION` to 3 and adds a migration from version 2. More code, but it is what a real project does once version 2 has shipped.
@@ -64,8 +64,8 @@ Neither is wrong. Choosing is a human decision, and making that decision on purp
 | [Lab 0: the whole game](../../content/en/00-start-here/lab.md) | S1 | One agent builds a status filter. |
 | [Lab 2: one agent, done well](../../content/en/02-one-agent-done-well/lab.md) | A reader's request (S3 in the stretch) | Take a short request through explore → discuss → plan → build → verify, ask the reader what only she knows, and log every correction you make. |
 | [Lab 3: close the loop](../../content/en/03-close-the-loop/lab.md) | S6 | Write S6's tests first, add a Stop hook that runs the tests, and watch it send an agent back to fix its implementation. |
-| [Lab 4: context is infrastructure](../../content/en/04-context-is-infrastructure/lab.md) | C1, C2 | No code. Decide which of the two merges first and record it as decision `D-0001`. |
-| [Lab 5: decompose into tracks](../../content/en/05-decompose-into-tracks/lab.md) | All | Create the issues that don't exist yet on GitHub, spot the overlaps and the conflicting pair, reuse `D-0001` for the merge order and write kickoff prompts for three tracks: S4 and S5, C1, and C2. |
+| [Lab 4: context is infrastructure](../../content/en/04-context-is-infrastructure/lab.md) | C1, C2, in the lab's own starting repository | No code. A meeting about C1 and C2 was cut short: find out what it decided, update the knowledge base and propose the backlog changes for approval. |
+| [Lab 5: decompose into tracks](../../content/en/05-decompose-into-tracks/lab.md) | All | Create the issues that don't exist yet on GitHub, spot the overlaps and the conflicting pair, decide the merge order once and record it as `D-0001`, and write kickoff prompts for three tracks: S4 and S5, C1, and C2. |
 | [Lab 6: run sessions in parallel](../../content/en/06-run-sessions-in-parallel/lab.md) | S4, S5, C1, C2 | Run the three tracks in three worktrees, merge S4 and S5 first, then C1 and C2 in the order `D-0001` sets, and resolve their conflict. |
 | [Lab 7: agents review agents](../../content/en/07-agents-review-agents/lab.md) | A pull request from lab 6, preferably C1 or C2 | Review it with a fresh-context reviewer and a reviewer from another vendor, then triage the findings. |
 

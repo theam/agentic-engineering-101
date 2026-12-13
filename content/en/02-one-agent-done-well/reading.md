@@ -426,7 +426,7 @@ Cheaper can work for well-specified volume. DHH describes a long port, rewriting
 
 ### The correction log
 
-While you work, keep a correction log: one line every time you have to correct the agent. The pull request is the visible result, but the log is the real output of this lab. Lab 4 turns some of those lines into rules.
+While you work, keep a correction log: one line every time you have to correct the agent. The pull request is the visible result, but the log is the real output of this lab. Module 4 shows where those lines go next.
 
 Keep it in your notes, not in the repository. Each row says:
 

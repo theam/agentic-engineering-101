@@ -138,8 +138,8 @@ participants.
 
 Build it once from your own run-through and reuse it:
 
-- A reference `AGENTS.md`, `kb/ACTIVE.md` and one decision record for the
-  practice project (from your Lab 4).
+- A reference C1/C2 decision record, `D-0001`, for the practice project
+  (from your Lab 5).
 - A working guard (from your Lab 3).
 - Three kickoff prompts for Lab 6 (from your Lab 5), one per track: track A
   (S4 and S5), track B (C1) and track C (C2), with the note on how C1 and C2
@@ -150,9 +150,9 @@ Build it once from your own run-through and reuse it:
 Share the pieces in the room chat or a shared document when someone falls
 behind. Issues S1–S6 are independent, so a participant who didn't finish one
 lab can start the next from wherever they are: the labs say where a
-still-open issue goes. Only two steps depend on earlier output. Lab 5 reuses the
-C1/C2 decision record from Lab 4, and the start of Day 2 needs Lab 5's issues
-and kickoff prompts. The kit covers both.
+still-open issue goes. Only one step depends on earlier output: the start of
+Day 2 needs Lab 5's issues, its C1/C2 decision record and its kickoff prompts.
+The kit covers it.
 
 ## Signals and feedback in the room
 

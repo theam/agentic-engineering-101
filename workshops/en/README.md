@@ -295,7 +295,7 @@ point to the steps that can become homework when a lab runs long. The
 | 14:05 | 45 | **Lab 3:** add a deterministic guard that stops the agent from finishing while tests fail | [Lab 3](../../content/en/03-close-the-loop/lab.md) |
 | 14:50 | 15 | Break | — |
 | 15:05 | 20 | Context is infrastructure: instruction files, knowledge base, the `ACTIVE.md` index | [Lesson 04](../../content/en/04-context-is-infrastructure/README.md) |
-| 15:25 | 45 | **Lab 4:** `AGENTS.md`, `kb/ACTIVE.md` and a decision record; compare a fresh session with and without them | [Lab 4](../../content/en/04-context-is-infrastructure/lab.md) |
+| 15:25 | 45 | **Lab 4:** a meeting about C1 and C2 cut short: ask someone who was there, update the knowledge base, propose the backlog changes, check it with a fresh session | [Lab 4](../../content/en/04-context-is-infrastructure/lab.md) |
 | 16:10 | 15 | Decompose into tracks: issues as prompts, blast radius, merge order | [Lesson 05](../../content/en/05-decompose-into-tracks/README.md) |
 | 16:25 | 45 | **Lab 5:** issues from the catalog, independent tracks, the conflicting pair, three kickoff prompts. Day 2 starts from these | [Lab 5](../../content/en/05-decompose-into-tracks/lab.md) · [Issue catalog](../../practice/issues/en.md) |
 | 17:10 | 20 | Wrap-up: commit and push everything, minute cards, what to expect tomorrow | — |

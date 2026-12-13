@@ -186,7 +186,7 @@ Remove client names, secrets, internal URLs and anything your employer wouldn't 
 
 ### What lab 10 asks
 
-In lab 10 you plan, run and close the 30-day plan on your own code, during your normal work. If you can't use real code yet, compress it into four sittings of one to two hours on the practice project, one per layer: lab 4, lab 3, lab 6, then labs 7 and 8 together. The numbers will be tiny, but the habit is the same.
+In lab 10 you plan, run and close the 30-day plan on your own code, during your normal work. If you can't use real code yet, compress it into four sittings of one to two hours on the practice project, one per layer: module 4's context layer, lab 3, lab 6, then labs 7 and 8 together. The numbers will be tiny, but the habit is the same.
 
 - **Draft the plan file** with an agent, from the lab's skeleton and your baseline notes. Every deliverable says how to verify it, and every baseline row says how it was measured. Parts 1 and 2.
 - **Set up the check-ins:** a kb/checkins/ folder with the template saved as week-1.md, and a recurring 15-minute event in your calendar. Part 3.
