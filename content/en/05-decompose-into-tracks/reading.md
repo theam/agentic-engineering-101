@@ -261,17 +261,9 @@ The agent writes the pack, because it has the context. You read two sections: Op
 
 ### What lab 5 asks
 
-Lab 5 turns Shelf's nine practice issues into GitHub issues, tracks and kickoff prompts for three tracks that lab 6 runs at the same time. You start from your copy of Shelf on GitHub, with a clean main. You make the C1/C2 decision once, during this lab, and record it.
+You will plan three Shelf tracks. Find the connection between tags and file versions, choose a merge order and follow one book saved between merges. Show what the second change has to preserve and how a fresh session could check it.
 
-- **Create the issues.** The agent waits for your OK before creating anything, because creating issues is an outward action and you are the gate, as in module 03.
-- **Find the overlaps before planning.** The agent reads the code and the issues and finds the overlaps, including the one between C1 and C2. You check one of its claims against the code. Part 3.
-- **Make the decision once.** You record it as D-0001, and the agent adds a Coordination section to C1 and C2, then reads both back, because a write isn't done until you've read it back. Parts 2 and 4.
-- **Group into tracks and plan the merges.** A tracks file with the files each track owns, the merge order and priority scores you would defend. Parts 3 and 4.
-- **Write kickoff prompts for three tracks:** one for S4 and S5, done one after the other with a PR each, one for C1 and one for C2. Each session of lab 6 must start without asking you anything. Part 5.
-- **Test one cold.** A new session reads the prompt of the track that merges second and lists what it would still need to ask. Each question is a gap in your prompt. Part 5.
-- **Commit the plan,** so the sessions of lab 6 find it.
-
-It's done when every catalog entry has exactly one issue, S7 has no implementation plan, everything is pushed, and the prompt of the track that merges second passed the cold test.
+Put the plan, decision and three kickoff prompts in a planning PR. Leave the book club request open until you know what the club needs. Submit the PR and explain what reversing the order would cost. Merge the reviewed plan before Lab 6.
 
 ### Key points
 
