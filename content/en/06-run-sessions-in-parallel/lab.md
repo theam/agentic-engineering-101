@@ -26,7 +26,7 @@ Each track has a small preview, like the dev server of a web app, and a check to
 
 ### Lena
 
-Lena leads Shelf this week. She is in **Ask Lena**, on this lab's page in the Academy, just above the hand-in.
+Lena leads the Shelf team, as in Lab 3. She is in **Ask Lena**, on this lab's page in the Academy, just above the hand-in.
 
 - She knows what the team decided today that isn't written anywhere yet. She answers only what you ask, briefly.
 - Ask one question per message, in a few words.
