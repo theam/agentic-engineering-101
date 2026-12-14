@@ -2,9 +2,9 @@
 title: "Lab 3 — Give the agent a way to check itself"
 module: 3
 kind: lab
-minutes: 60
+minutes: 75
 level: foundation
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-14
 ---
 
 # Lab 3 — Give the agent a way to check itself
@@ -13,16 +13,29 @@ last_reviewed: 2026-12-11
 
 Add a deterministic guard to the practice project: a Stop hook that won't let the agent finish its turn while the tests fail. Then give an agent a task, tell it *not* to run the tests, and watch the hook catch its mistake and send it back to fix the code.
 
-You will practice four ideas from [module 3](README.md): an executable specification (tests written first), a hook that blocks with exit code 2, testing a guard before trusting it, and proving that the tests fail when the change is reverted.
+Then build a guard of your own. Lena, who leads the Shelf team, knows a rule that agents keep missing. You find out which rule it is, why it exists and what an agent should do instead, and you turn it into a second guard whose error message tells the agent all three.
+
+You will practice five ideas from [module 3](README.md): an executable specification (tests written first), a hook that blocks with exit code 2, testing a guard before trusting it, proving that the tests fail when the change is reverted, and moving a rule that is missed again and again from prose into code.
 
 ## Before you start
 
 - Your own copy of the practice project, set up as in [Lab 0](../00-start-here/lab.md), with a clean `main` and passing tests. The steps assume it lives in `~/code/shelf`; use your own path if it differs.
 - Python 3.10 or newer. The hook script uses only the standard library.
 - Claude Code or Codex. Steps show Claude Code first. Codex differences are marked.
-- About 60 minutes.
+- About 75 minutes.
 
-**On your own repo:** pick a small behavior change you can describe in two sentences and a test command that finishes in under a minute. The hook script below runs `python3 -m unittest`; change that one line to your fast test command (`npm test`, `pytest -q`, `go test ./...`). If your full suite is slow, gate on a fast subset and leave the rest to CI.
+### Lena
+
+Lena is in **Ask Lena**, on this lab's page in the Academy, just above the hand-in.
+
+- She leads the Shelf team and has reviewed every agent's pull request this year. She answers only what you ask, briefly.
+- Ask one question per message, in a few words.
+- Your agent can't talk to her. If you need something from her, you ask, and you tell the agent. Don't let an agent use the chat for you.
+- The Academy keeps your conversation with her and sends it with your hand-in.
+
+If you're following the course without the Academy, ask a colleague to play Lena. Before you start, they pick a rule of the practice project that a program can check, a reason for it that only your team would know, and what an agent should do instead, and they answer only what you ask.
+
+**On your own repo:** pick a small behavior change you can describe in two sentences and a test command that finishes in under a minute. The hook script below runs `python3 -m unittest`; change that one line to your fast test command (`npm test`, `pytest -q`, `go test ./...`). If your full suite is slow, gate on a fast subset and leave the rest to CI. For step 7, ask the person who reviews most of your team's agent pull requests which rule they keep correcting.
 
 ### What goes in the pull request
 
@@ -32,8 +45,9 @@ You will practice four ideas from [module 3](README.md): an executable specifica
 | `scripts/stop_gate.py` and `.claude/settings.json` (Codex: `.codex/hooks.json`) | You, by copying |
 | `shelf/commands/add.py` and any other code file | The agent, in step 5 |
 | `issues/S6/gate-runs.jsonl` | The gate, every time it runs. Never edit it by hand |
+| `scripts/team_rule.py`, and its line in `.claude/settings.json` (Codex: `.codex/hooks.json`) | The agent, in step 7, from what Lena told you |
 
-Whoever reviews your hand-in reads these files, not the pull request description or the commit messages. What happened between you, the gate and the agent only shows in `gate-runs.jsonl`: the gate adds one line to it every time it runs. The review reads it to see the gate at work: your two manual runs from step 4, and the runs the agent tool made in step 5. It goes in the pull request with the implementation, in step 7.
+Whoever reviews your hand-in reads these files, not the pull request description or the commit messages. What happened between you, the gate and the agent only shows in `gate-runs.jsonl`: the gate adds one line to it every time it runs. The review reads it to see the gate at work: your two manual runs from step 4, and the runs the agent tool made in step 5. It goes in the pull request with the implementation, in step 8.
 
 > [!TIP]
 > The steps pin the exact error messages in the tests, following the S6 acceptance criteria in the [issue catalog](../../../practice/issues/en.md): this lab's pull request closes S6, so it must meet them. Pinning the wording is on purpose: the agent that implements the feature won't be told the wording, so its first attempt will probably miss, and you'll see the hook do its job.
@@ -240,7 +254,7 @@ git switch lab-3-gate
 
 Each run added a line to the record. `cat issues/S6/gate-runs.jsonl` shows two lines with `"session": "manual"`: one with `"exit": 2` and the failing S6 tests, one with `"exit": 0`.
 
-**Checkpoint:** you saw `exit code: 2` with failing test names on `lab-3-gate`, and `exit code: 0` with no other output on `main`. Commit the gate (the record stays uncommitted until step 7):
+**Checkpoint:** you saw `exit code: 2` with failing test names on `lab-3-gate`, and `exit code: 0` with no other output on `main`. Commit the gate (the record stays uncommitted until step 8):
 
 ```bash
 git add scripts .claude          # Codex: git add scripts .codex
@@ -297,12 +311,67 @@ python3 -m unittest      # expected: OK
 
 **Checkpoint:** red without the change, green with it.
 
-### 7. Commit and keep the gate (5 minutes)
+### 7. Guard the rule the team keeps missing (15 minutes)
 
-Commit the implementation together with the gate's record:
+Your gate enforces one rule: the tests pass before the agent stops. The Shelf team has another rule that agents keep missing, even though it is written down. You don't know which one. Lena does.
+
+A guard's error message is a prompt for the agent: it says which rule broke, why the rule exists and how to fix the problem ([the lesson](README.md#deterministic-guardrails-beat-reminder-text)). Ask Lena for what you need to write that message, and what the guard has to check. Keep her answers in your notes.
+
+Then start a new session and ask the agent for the guard, with what you learned. Fill in the brackets:
+
+```text
+Write scripts/team_rule.py, a guard for this rule of the Shelf team: [the rule].
+It checks [where the rule applies], and nothing else. When the rule is broken it
+exits with code 2 and prints to stderr, for each problem, the file and line, which
+rule broke, why the rule exists ([the reason]) and what to do instead ([what to
+do]). When the rule holds it exits 0 and prints nothing. It works out the project
+root from its own path, so it runs the same from a Stop hook and by hand.
+Use red/green: first show it failing on a temporary copy of the project where you
+break the rule on purpose, then show it passing here. Don't change anything else.
+```
+
+Read the guard's message the way an agent would. If it doesn't tell the agent what to do next, ask for a better one.
+
+Register it as a second Stop hook, next to the gate, so it runs every time the agent tries to stop. `.claude/settings.json` becomes:
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/scripts/stop_gate.py\"",
+            "timeout": 120
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/scripts/team_rule.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+**Codex:** add the same second entry to `.codex/hooks.json`, with `"python3 \"$(git rev-parse --show-toplevel)/scripts/team_rule.py\""`, and trust it in `/hooks`.
+
+**Checkpoint:** both commands below pass, and you saw the guard exit 2 with Lena's reason when the rule was broken on purpose.
 
 ```bash
-git add shelf issues
+python3 -m json.tool .claude/settings.json
+python3 scripts/team_rule.py; echo "exit code: $?"   # expected: exit code: 0, nothing else
+```
+
+### 8. Commit and keep the gate (5 minutes)
+
+Commit the implementation together with the gate's record and the new guard:
+
+```bash
+git add shelf issues scripts .claude      # Codex: add .codex too
 git commit -m "S6: validate title and status in shelf add"
 git push -u origin lab-3-gate
 gh pr create --fill
@@ -318,12 +387,13 @@ Merge the pull request when you're happy with it. Later labs run many sessions a
 - [ ] You saw the gate return exit code 2 by hand (step 4), and you saw it block the agent at least once (step 5).
 - [ ] With `shelf/` stashed, the suite fails (step 6).
 - [ ] `issues/S6/gate-runs.jsonl` is in the pull request, untouched by hand, and shows a session from step 5 that the gate blocked at least once and that then passed, with `tests_changed` false in all of that session's Stop lines.
+- [ ] `scripts/team_rule.py` checks the rule Lena told you about, is registered as a Stop hook, exits 0 on your branch, and you saw it exit 2 when the rule was broken. Its message says why the rule exists and what to do instead, in Lena's terms.
 
 ## Reflect
 
 - How many times did the gate block the agent, and what did it change each time? Was the failure output enough for it, or did it guess?
 - The gate also stops the agent from pausing to ask you a question while the suite is red. Where would that hurt on your own repository, and is a cap of 3 right for it?
-- Which rule in your own repository is still only prose, and has been missed at least twice? Which rung of the ladder (hook, validator, CI, server) would enforce it?
+- Lena's rule was written down and agents still missed it. Was a Stop hook the right rung for it, or would a validator in CI, or the server, hold it better? Which rule in your own repository is in the same situation?
 - Your gate lives in files the agent can edit. What stops an agent from weakening it, and who would notice?
 
 ## Stretch
@@ -333,4 +403,4 @@ Merge the pull request when you're happy with it. Later labs run many sessions a
 - **Run the same gate in both tools.** If you have Claude Code and Codex, configure both files and give the same task to each. Compare how each tool shows the block and how each agent reacts, and write the comparison in `issues/S6/two-tools.md`.
 - **On your own repo:** add the gate with your fastest test command, and keep it for a week. Note every block: was it a real mistake, a flaky test, or a gate that was too slow?
 
-To include a stretch in your hand-in, do it before step 7 and add its files to the same commit as the implementation, for example `git add shelf issues scripts .claude` (and `.codex` if you used it). The branch keeps its three commits and the review sees the stretch. A stretch left on another branch is not in the pull request, so the review never sees it. The last one, on your own repo, stays outside: tell it in your reflection.
+To include a stretch in your hand-in, do it before step 8 and add its files to the same commit as the implementation, for example `git add shelf issues scripts .claude` (and `.codex` if you used it). The branch keeps its three commits and the review sees the stretch. A stretch left on another branch is not in the pull request, so the review never sees it. The last one, on your own repo, stays outside: tell it in your reflection.
