@@ -2,9 +2,9 @@
 title: "Lab 5 — From a backlog to parallel tracks"
 module: 5
 kind: lab
-minutes: 40
+minutes: 50
 level: intermediate
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-14
 ---
 
 # Lab 5 — From a backlog to parallel tracks
@@ -13,13 +13,28 @@ last_reviewed: 2026-12-13
 
 Two changes to Shelf look safe on their own. One adds tags to books. The other versions the file that stores them. Can you let both teams start now without losing anyone’s books when the changes meet? Trace one book through your plan and leave three sessions ready for [Lab 6](../06-run-sessions-in-parallel/lab.md).
 
+Shelf has a real user who isn't in the code: Nadia, who runs a book club and filed S7. The code can't tell you how she uses Shelf, what her club needs or what matters most to her. You ask her, and your plan uses what she says.
+
 ## Before you start
 
 Use your public [Shelf practice copy](../../../practice/shelf/README.md) from Lab 0. Lab 4 used a separate meeting repository. Leave that one alone. You can work solo with one coding agent, Git and the GitHub CLI. Check `gh repo view`, `gh auth status` and `git status`. Start on a clean, current main. Run `git switch -c lab-5-plan`. This is a planning PR. Leave feature code for Lab 6.
 
+Keep a notes file outside the repository, for example `~/notes/lab-5.md`.
+
+### Nadia
+
+Nadia is in **Ask Nadia**, on this lab's page in the Academy, just above the hand-in.
+
+- She runs a book club that uses Shelf, and she filed S7. She knows how she uses Shelf today, what the club needs and what matters most to her. She doesn't know the code.
+- She answers only what you ask, briefly. Ask one question per message, in a few words.
+- Your agent can't talk to her. If you need something from her, you ask, and you tell the agent. Don't let an agent use the chat for you.
+- The Academy keeps your conversation with her and sends it with your hand-in.
+
+If you're following the course without the Academy, ask a colleague to play Nadia. Before you start, they privately decide how they use Shelf's output today, what the club needs from S7 and which open issue they need first, and they answer only what you ask.
+
 ## Steps
 
-### 1. Find the collision (10 minutes)
+### 1. Find the collision (15 minutes)
 
 Open your agent in your Shelf folder. In Academy, choose **Copy task for my agent** and paste it into the session. It includes the nine issue descriptions. If you are reading on GitHub, paste the prompt and then the linked catalog into the same message.
 
@@ -46,6 +61,8 @@ Stop before choosing an order or writing a plan.
 
 **Checkpoint:** Open the code yourself. Find where a book becomes stored data and where it is read back. In `kb/tracks.md`, name a file and symbol, the assumption both changes depend on and a failure Git might miss. A shared file alone does not explain the risk.
 
+The code is not the only thing that depends on what Shelf prints and stores. Ask Nadia what you need to know about how she uses Shelf today. Write her answers in your notes, in her words, with the number of your question: q1 is the first one you sent her, q2 the second. If a change would break something she relies on, add it to the risks in `kb/tracks.md` and say what has to happen before that change merges.
+
 ### 2. Follow one book through the change (10 minutes)
 
 You decide which change merges first. Reuse an existing decision in this repository if it still applies. Before asking the agent to write instructions, choose a book and imagine a user saving it **between the two merges**.
@@ -60,11 +77,18 @@ Ask your agent to challenge your example. Correct the plan if needed. No impleme
 
 **Checkpoint:** Someone reading your example can tell whether a book survived the transition, even if both changes pass their own tests.
 
-### 3. Decide what can start together (10 minutes)
+### 3. Decide what can start together (15 minutes)
 
 Record your order, date, reason and the second track’s obligation in `kb/decisions/D-0001-storage-change-order.md`. Reuse an existing record when appropriate. Restate the order and reason in `kb/tracks.md`. With your approval, have the agent link the decision and add coordination to C1 and C2. Read both issues back with `gh issue view`.
 
-In the plan, map each track to its affected files. Distinguish shared files from a shared data format. List what can start now, what must merge first and why. Leave S7 out of implementation and write the question you need the book club to answer.
+In the plan, map each track to its affected files. Distinguish shared files from a shared data format. List what can start now, what must merge first and why.
+
+Two things in this step depend on Nadia, not on the code:
+
+- **Value.** Track A runs its issues one after another, so their order is a priority call. Find out from Nadia what matters most to her and when, and order A by value, not by convenience.
+- **S7.** It's her request. Ask her what you need to decide what S7's first slice is. Record her answer, what that slice would change (commands, and whether the shelf file format changes) and which track it has to wait for. Don't implement it.
+
+Everything the plan takes from Nadia cites the number of your question, for example "(Nadia, q2)".
 
 - **A** handles S4 and S5 in sequence, plus any open S1, S2, S3 or S6. One PR per issue. Reuse pending PRs and leave closed work closed. A merges first.
 - **B** takes C1, tags.
@@ -84,14 +108,16 @@ Read that second prompt on its own. Would it keep your book intact? Fix anything
 
 - [ ] The nine issues exist once each and C1 and C2 point to the same decision.
 - [ ] My plan names a shared contract, a code location and a concrete book before and after the second merge.
-- [ ] The plan separates start and merge order, maps files to tracks and has a question for S7.
+- [ ] The plan separates start and merge order, maps files to tracks and orders track A by what Nadia needs first.
+- [ ] The plan records Nadia's answer about S7 and what its first slice changes and waits for.
+- [ ] Everything the plan takes from Nadia cites the number of my question.
 - [ ] My public planning PR includes three kickoff files. The last track can check compatibility from its instructions.
 
 ## Reflect
 
-In Academy, name the order you chose, one consequence of reversing it and why you accept that trade-off. Keep it under 600 characters.
+In Academy, name the order you chose, one consequence of reversing it and why you accept that trade-off. Then name one answer from Nadia that changed your plan, and what it changed. Keep it under 600 characters.
 
 ## Stretch
 
-- **Take S7 one step further.** In your PR, compare two possible first slices, their commands and storage impact. Explain which answer from the club would change your choice. Leave implementation on hold.
+- **Write S7's first slice as an issue.** In your PR, add `kb/issues/s7-first-slice.md`: a stand-alone issue body for the slice that follows from Nadia's answer, with problem, evidence, fix sketch, acceptance criteria, out of scope and coordination with the track it waits for. Leave implementation on hold.
 - **Test a handoff pack.** Separate verified facts, beliefs and open questions. Give a fresh session only your bootstrap prompt. Include the pack and a brief note about what the session recovered or missed and how you checked it.
