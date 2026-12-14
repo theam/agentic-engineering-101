@@ -230,6 +230,7 @@ Codex supports the same hook, in its own settings file. It runs a new hook only 
 - **You make the gate fail before you trust it.** You feed the script a fake stop event and read the exit code: 2 on your branch with red tests, 0 on main.
 - **You tell the agent not to run the tests.** It's on purpose, so the gate has something to catch. Count how many times it blocks the agent. If the gate stays silent at the first stop, the agent most likely read the tests: you put the change aside and give the same task to a new session, until you see a block.
 - **Three separate commits:** the red tests, the gate, then the code. The history proves the agent never touched the tests. Then you merge the pull request yourself, and every later lab inherits the gate.
+- **You build a second guard from a rule only the team knows.** Lena, who leads the Shelf team, knows a rule that agents keep missing, why it exists and what an agent should do instead. Your agent can't ask her: you do, and the guard's message carries her answers to the next agent that breaks the rule.
 
 ### Key points
 
