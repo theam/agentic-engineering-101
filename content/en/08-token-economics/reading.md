@@ -240,17 +240,18 @@ Start from your lab 1 baseline and change one thing at a time. Give each change 
 
 ### What lab 8 asks
 
-Lab 8 measures one real week of your agentic work in the numbers of Part 3, then finds your top three token sinks. Your own repository gives the most useful numbers. On the practice project, use the week you did labs 5 to 7: the numbers are small, but the method is the same.
+Lab 8 measures one week of the Shelf team, 2 to 8 November 2026, in the numbers of Part 3. The team's bill went up by almost a third in a month, and Lena, who leads the team, has to say whether they are wasting money. The team's systems give you part of the week, in a data pack. What they don't record, Lena has: she is in a chat on the lab page, and your agent can't ask her. You compare the week with the one she measured in October, find three token sinks you can show with a number, and tell her what to change and what to leave alone.
 
-- **Pick seven days that ended at least a week ago,** and write the dates at the top of a results file in your knowledge base. If you can't wait, use the seven days ending today and mark the rework rate as provisional. Part 3.
-- **Count your merged PRs, then have a fresh session classify rework,** with the follow-up PR as evidence for every reworked one. Check at least two of its classifications yourself. Part 3.
-- **Collect your AI spend,** each line with its source, and note how much of your plan's limits you used. Parts 2 and 3.
-- **Estimate your minutes** on five merged PRs, small and large, and count the PRs you closed without merging. Parts 3 and 5.
-- **Compute cost per merged PR, rework rate, cost per net merged PR and your minutes,** and compare them with your lab 1 baseline. Part 3.
-- **Find your top three sinks** from your evidence, each with a number, one change and a metric for next week. Part 5.
-- **Commit the results** to your knowledge base, with a short "next week I will" paragraph.
+- **Read October's results and the data pack,** and work out which of October's sources the pack holds for November. Part 3.
+- **Count merged PRs and the PRs closed without merging,** with a command, not by eye. Part 3.
+- **Have a fresh session classify rework,** with the follow-up as evidence for every reworked PR. Check at least two of its classifications yourself. Part 3.
+- **Collect the AI spend,** each line with its source, prorated to the week, and note the plan headroom. Parts 2 and 3.
+- **Get the human minutes** from a timed sample. Parts 3 and 5.
+- **Compute cost per merged PR, rework rate, cost per net merged PR and the minutes,** and put both weeks side by side. Part 3.
+- **Find three sinks** from the evidence, each with a number, one change and a metric for next week, and write your answer to Lena. Part 5.
+- **Hand in a pull request** with the two results files.
 
-It's done when every count, spend line and minutes estimate has its source, the four numbers show their formulas and are compared with your lab 1 baseline, each of the three sinks has a number, a change and a metric, and the file is committed. Spend numbers are private: they never go to a public repository.
+It's done when every count, spend line and minutes figure has its source, the unit numbers show their formulas, both weeks are side by side, each of the three sinks has a number, a change and a metric, and your answer says whether the week was better or worse, what to change first and what to leave alone. The team's numbers are invented, so they can be public. When you run the same method on your own week, your spend is private: it never goes to a public repository.
 
 ### Key points
 

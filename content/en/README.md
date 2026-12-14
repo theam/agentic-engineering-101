@@ -38,7 +38,7 @@ plus a lab (`lab.md`). Times are for self-paced study.
 
 | # | Lesson | Lab | Time | Level |
 |---|---|---|---|---|
-| 08 | [Token economics](08-token-economics/README.md): cost per merged PR, waste, model choice, measurement | [Your cost per merged PR and your top token sinks](08-token-economics/lab.md) | 45 + 60 min | advanced |
+| 08 | [Token economics](08-token-economics/README.md): cost per merged PR, waste, model choice, measurement | [What one week bought](08-token-economics/lab.md) | 45 + 60 min | advanced |
 
 ## Beyond one person
 
