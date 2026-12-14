@@ -263,7 +263,7 @@ The agent writes the pack, because it has the context. You read two sections: Op
 
 You will plan three Shelf tracks. Find the connection between tags and file versions, choose a merge order and follow one book saved between merges. Show what the second change has to preserve and how a fresh session could check it.
 
-Put the plan, decision and three kickoff prompts in a planning PR. Leave the book club request open until you know what the club needs. Submit the PR and explain what reversing the order would cost. Merge the reviewed plan before Lab 6.
+Shelf also has a user the code doesn't show: Nadia, who runs the book club that filed S7. Ask her what the code can't tell you, and let her answers shape the plan. Put the plan, decision and three kickoff prompts in a planning PR. Submit the PR and explain what reversing the order would cost. Merge the reviewed plan before Lab 6.
 
 ### Key points
 
