@@ -232,17 +232,18 @@ There's also a temptation. Every prompt is a small bet with a fast, unpredictabl
 
 ### What lab 6 asks
 
-Lab 6 runs the three tracks you planned in lab 5 at the same time: Track A (S4, then S5), C1 and C2. Along the way you keep an attention log, one line for every time a session needs you. The log is about you: which of those moments a better prompt would have avoided.
+Lab 6 runs the three tracks you planned in lab 5 at the same time: Track A (S4 and S5, one after the other), C1 and C2. Each track gets its own worktree, data file and preview, and a check before its pull request. Both write to a shared run log, which you hand in with a short record of how the tracks ran. Lena, who leads Shelf this week, is in a chat on the lab page: what the issues and kickoffs leave open, you settle with her, because your sessions can't.
 
-- **Write the merge order at the top of your log,** and put the sessions on screen in that order, the track that merges first at the top. Part 4.
-- **Create three worktrees** from a freshly fetched origin/main, with no upstream. Track A's worktree takes S4's branch, then S5's. Part 2.
-- **Give each track its own shelf file,** and prove it: a book added in C1 doesn't show up in C2. Part 3.
-- **Launch three named sessions** with their kickoff prompts. Each first says what it will do and which files it will touch, and waits for your OK. A plan that touches another track's files gets corrected first. Part 4.
-- **Run the round-robin.** Don't watch the sessions work, and add any answer the issue and prompt didn't settle to that track's kickoff file, so a restarted session would know it. Part 4.
-- **Merge in the planned order.** Check that each PR touches only its track's files and that the tests pass. When the first of C1 and C2 merges, tell the other session and watch whether it adapts on its own. Module 05 explains the conflict.
-- **Check main by hand, then clean up** the worktrees whose PRs merged. Part 2.
+- **Write the merge order at the top of your notes,** and put the sessions on screen in that order, the track that merges first at the top. Part 4.
+- **Create three worktrees** from a freshly fetched origin/main, with no upstream. Part 2.
+- **Start each track's data and preview,** and get all three checks passing while all three previews run. A check that fails before you change any code is about what the tracks share, not about the code. Part 3.
+- **Launch three named sessions** with their kickoff prompts. Each first says what it will do and which files it will touch, and waits for your OK. Part 4.
+- **Run the round-robin.** Don't watch the sessions work. When a session needs something the issue doesn't settle, ask Lena, tell the session and write the answer in that track's kickoff file. Part 4.
+- **Merge in the planned order,** after asking Lena whether the plan still holds. When the first of C1 and C2 merges, tell the other session and watch whether it adapts on its own. Module 05 explains the conflict.
+- **Check main, stop your previews and clean up** the worktrees whose PRs merged. Part 2.
+- **Hand in a record PR:** the run log as written, a "how it ran" section and your kickoff changes.
 
-It's done when all three tracks have merged in the planned order (except any PR you keep open for lab 7, which reviews it), the tests pass on main, a shelf file written by main has a version and books with tags, the merged worktrees are gone, and your log has a line for every time a session needed you.
+It's done when the tracks have merged in the planned order, the tests and the compatibility check pass on main, the run log shows the three previews running together, each on its own branch, port and data, and every answer a session needed is in its kickoff file.
 
 ### Key points
 
