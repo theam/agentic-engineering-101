@@ -369,6 +369,6 @@ Firma cada comentario con "Redactado por el agente de triaje en nombre de <respo
 - [Informe DORA 2025](https://dora.dev/dora-report-2025/): la IA como amplificador, y las capacidades de equipo que deciden qué amplifica.
 - [Adopción e impacto de los agentes de programación de línea de comandos en Microsoft](https://arxiv.org/abs/2607.01418): cómo se extendió el uso y qué cambió.
 - [Políticas de IA en proyectos open source populares](https://arxiv.org/abs/2609.07542) y un [catálogo de políticas de contribución con IA en open source](https://github.com/melissawm/open-source-ai-contribution-policies).
-- [Laboratorio 9](lab.md): escribe el acuerdo de trabajo de tu equipo para el agentic engineering.
+- [Laboratorio 9](lab.md): escribe el acuerdo de trabajo del equipo de Shelf, a partir de sus archivos y de lo que sabe su líder.
 
 Siguiente: [10. Tu plan de 30 días](../10-your-30-day-plan/README.md)

@@ -292,19 +292,20 @@ Qué ayuda:
 
 ### Qué pide el lab 9
 
-El lab 9 te pide escribir, con un agente, un acuerdo de trabajo de una página sobre cómo usa un equipo los agentes de programación. El acuerdo es la palanca de las herramientas de la parte 1 en su forma más simple: un archivo compartido y revisado que leen tanto los agentes como las personas.
+El lab 9 te pide escribir, con un agente, el acuerdo de trabajo de una página sobre cómo usa el equipo de Shelf los agentes de programación. El acuerdo es la palanca de las herramientas de la parte 1 en su forma más simple: un archivo compartido y revisado que leen tanto los agentes como las personas.
 
-En shelf, el proyecto de práctica, casi todas las respuestas del inventario serán "todavía nada", y el acuerdo es lo que las define. En tu propio repositorio, ponte de acuerdo con quien lidera tu equipo antes de abrir el PR.
+El equipo es inventado y sus datos vienen con el lab: dos archivos de workflows, el tablero y las reglas que el equipo tiene escritas. Parte de cómo trabaja el equipo no está en ningún archivo. Lena, la líder del equipo, lo sabe, y responde solo a lo que le preguntas.
 
-- **Haz inventario de cómo funcionan hoy las cosas:** quién puede mergear, qué bots hay y qué credenciales usan, dónde se ejecutan los agentes. Cada punto tiene evidencia o dice "desconocido". Parte 3.
-- **Mapea la trifecta letal** de cada agente, más un revisor de PR y un agente de triaje de issues que planeas añadir. Parte 3.
+- **Haz inventario de cómo ejecuta hoy el equipo sus agentes:** cada agente y automatización, qué lee, qué credenciales usa y qué puede publicar. Cada punto tiene evidencia o dice "unknown". Parte 3.
+- **Pregunta lo que los archivos no muestran.** Tu agente no puede hablar con Lena: se lo preguntas tú y se lo cuentas al agente. Parte 2.
+- **Mapea la trifecta letal** de cada agente que ejecuta el equipo, incluidas las sesiones de las propias personas, y escribe el cambio más pequeño para cada fila con tres patas. Parte 3.
 - **Elige el tablero y sus puntos de control** entre dos o tres opciones, con agentes que actúan solo en la planificación y la implementación. Parte 2.
-- **Redacta el acuerdo** en una página: tablero y puntos de control, política de revisión (módulo 07), seguridad, declaración y firmas, cómo pedir decisiones, aprendizaje y arquitectura, y cómo cambiarlo. Lo que no hayas decidido se convierte en una línea "OPEN:". Partes 1 a 5.
-- **Haz determinista una regla** con un script, un hook o un paso de CI, y mírala fallar con un mal ejemplo y pasar con uno bueno. Parte 1 y módulo 03.
-- **Atácalo desde una sesión nueva** que no recuerde haberlo escrito. Da a cada hallazgo un veredicto: FIX_NOW, DEFER_TO_ISSUE o DISCARD. Los huecos de seguridad nunca se descartan. Parte 3 y módulo 07.
-- **Consigue una lectura humana,** de un compañero, o tuya a la mañana siguiente si trabajas solo, **y después abre tú el PR**, con una sección "AI assistance" que diga qué hizo el agente y qué decidiste tú. Parte 4.
+- **Escribe el acuerdo** en una página: tablero y puntos de control, revisión y merge (módulo 07), seguridad y declaración. Cada regla dice qué la hace cumplir: un ajuste, una comprobación o una persona. Partes 1 a 4.
+- **Pide a Lena una decisión** que necesita el acuerdo y que no te toca tomar a ti. Parte 2.
 
-Está hecho cuando el acuerdo tiene como mucho 100 líneas y al menos cinco secciones, entre ellas tablero, revisión, seguridad y declaración. Ningún agente de la tabla de la trifecta tiene las tres patas sin una mitigación. Has visto la comprobación fallar y pasar. Cada hallazgo de la revisión con una sesión nueva tiene su veredicto, y los FIX_NOW están aplicados. El PR muestra su sección de AI assistance. En shelf, si tocaste código, los tests siguen pasando.
+Está hecho cuando cada agente que ejecuta el equipo tiene una fila con sus fuentes, ninguna fila mantiene tres patas sin un cambio que sea más que una instrucción, los agentes actúan solo en dos columnas, cada regla nombra qué la hace cumplir y una petición a Lena tiene opciones y una recomendación.
+
+Dos extras dan mérito: convertir una regla en una comprobación determinista (parte 1 y módulo 03) y atacar el acuerdo desde una sesión nueva, con un veredicto para cada hallazgo (parte 3 y módulo 07). Un último paso opcional hace el mismo inventario con tu propio equipo, en privado.
 
 ### Ideas clave
 

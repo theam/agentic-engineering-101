@@ -1,177 +1,192 @@
 ---
-title: "Lab 9 — Write your team's working agreement"
+title: "Lab 9 — One page the team works by"
 module: 9
 kind: lab
-minutes: 60
+minutes: 75
 level: advanced
-last_reviewed: 2026-09-17
+last_reviewed: 2026-12-15
 ---
 
-# Lab 9 — Write your team's working agreement
+# Lab 9 — One page the team works by
 
 ## Goal
 
-Write, with an agent, a one-page working agreement for how a team uses coding agents: board columns and gates, review policy, security rules and disclosure. Then turn one of its rules into a deterministic check, have a fresh session attack the document, and open a pull request with it.
+Until now, how the Shelf team uses agents has lived in Lena's and Tomás's habits. In January two new people join. Lena wants one page that people and agents both read: the team's **working agreement**, as in [the lesson](README.md). You write it: who acts in each column of the board, how a pull request gets reviewed and merged, the security rules, and what enforces each rule.
 
-The agreement is the "build tools" lever from [module 9](README.md) in its simplest form. It's a shared, reviewed file that agents and people both read.
+First you find out how the team runs agents today, and you map the **lethal trifecta** for every agent it runs. The team's repository shows part of it. The rest isn't in any file. Then, if you want, you run the same inventory on your own team, in private.
 
 ## Before you start
 
-- You have done labs 5–7, or you are comfortable with issues, worktrees and review loops.
-- You have a repository to work in:
-  - **Practice project:** your copy of [`practice/shelf`](../../../practice/shelf/). Most answers in the inventory will be "none yet". That's fine: the agreement defines them.
-  - **On your own repo:** a repository your team really uses. You'll find out things you didn't know (a bot on a personal token is a common one). Agree with your team lead before you open the PR.
-- The GitHub CLI (`gh`) is authenticated if your repository is on GitHub.
-- Optional but valuable: one teammate who can give you 10 minutes at the end.
+- Your [Shelf](../../../practice/shelf/) repository, with `gh` signed in (`gh auth status`). You don't need the earlier labs merged.
+- The data for this lab: copy the contents of [`practice/lab-09/`](../../../practice/lab-09/) from the course repository into `kb/team/` of your Shelf repository, so you have `kb/team/workflows/`, `kb/team/board.md` and `kb/team/rules-today.md`. Commit and push it on `main` before you start, so your pull request holds only your results.
+- One coding agent.
+
+### Lena
+
+Lena leads the Shelf team, as in earlier labs. Tomás and Priya are the other two people on it. She is in **Ask Lena**, on this lab's page in the Academy, just above the hand-in.
+
+- She knows how the team is really set up. She answers only what you ask, briefly.
+- Ask one question per message, in a few words.
+- Your agent can't talk to her. When the inventory needs something only she knows, you ask her and you tell the agent. Don't let an agent use the chat for you.
+- The Academy keeps your conversation with her and sends it with your hand-in.
+
+If you're following the course without the Academy, ask a colleague to play Lena. Before you start, they privately decide the facts about the team that no file shows, starting with whose token each automation uses and where each person runs agents. They answer only what you ask.
+
+### What goes in the pull request
+
+| File | What it holds |
+| --- | --- |
+| `docs/agent-inventory.md` | Every agent and automation the team runs, the lethal trifecta for each, and the change for any row with three "yes". Under 2,500 characters. |
+| `docs/agentic-working-agreement.md` | The agreement: board and gates, review and merge, security, disclosure. Every rule says what enforces it. Under 2,500 characters. |
+| `docs/asks.md` | One decision you need from Lena, asked well. Under 1,000 characters. |
+
+`wc -m docs/*.md` counts the characters.
+
+This is an invented team, so it can be public. What you find out about a real team never goes in a public pull request.
+
+**On your own repo:** step 9 runs the same inventory on your own team. Keep that file out of any public repository.
 
 ## Steps
 
-1. **Inventory how things work today.** Open a session at the root of the repository and type:
+### 1. Read what the repository shows (5 minutes)
 
-   ```text
-   Let's discuss before writing anything. I want a one-page working agreement
-   for how our team uses coding agents in this repository.
-   First, inventory how things work today, as facts with evidence (file paths,
-   config files, command output). Cover: who can merge and whether the default
-   branch is protected, which bots or automations exist and which credentials
-   they use, where agents run, which instruction files exist, and how PRs get
-   reviewed. Mark anything you could not verify as "unknown".
-   Do not propose changes yet.
-   ```
+Read `kb/team/`: the two workflow files, the board and the rules the team has written down.
 
-   **Checkpoint:** every item has a source (a path, a command and its output) or says "unknown". If the agent states something without evidence, reply "Show me where you found that" before moving on. On your own repo, check the "unknown" items with a teammate.
+**Checkpoint:** you can name each automation in the repository, what it reads and what it can post or change.
 
-2. **Map the lethal trifecta.** In the same session:
+### 2. Inventory from the files (10 minutes)
 
-   ```text
-   For every agent or automation in the inventory, plus two we plan to add
-   (a PR reviewer and an issue-triage agent), build a table:
-   agent | private data? | untrusted content? | external communication? | identity and permissions
-   For any row with three "yes", propose the smallest change that removes one leg.
-   ```
+Open a session at the root of your repository and type:
 
-   **Checkpoint:** no row has three "yes" without a mitigation next to it. The issue-triage agent should come out with untrusted content marked "yes". If it doesn't, ask the agent who can write issue text in your repository.
+```text
+Let's discuss before writing anything. I'm going to write a one-page working
+agreement for how the Shelf team uses coding agents. The team's data is in kb/team/.
+First, inventory how the team runs agents today, as facts with evidence (file
+path and line). Cover: every agent and automation, what each one reads, which
+credentials it uses, what it can post or change, who moves cards on the board,
+and which rules are written down. Mark anything the files don't show as "unknown".
+Do not propose changes yet.
+```
 
-3. **Choose the board and the gates.** Ask for options, not a document:
+**Checkpoint:** every item has a path or says "unknown". If the agent states something without evidence, reply "Show me where you found that" before moving on.
 
-   ```text
-   Give me two or three options for our board columns and gates. Constraints:
-   agents act only in a planning column and an implementation column; humans
-   move cards, accept plans and merge. For each option list the columns, who
-   acts in each, the exit gate, and how we tell "PR still in CI" apart from
-   "PR ready for a human". Recommend one. Don't write the agreement yet.
-   ```
+### 3. Find out what the files don't show (10 minutes)
 
-   **Checkpoint:** you picked an option and can say why in one sentence. If none fits, say what's wrong ("we have no separate Ready column; plans are accepted in the issue thread") and ask again.
+The unknowns are Lena's. Ask her, one at a time, and tell your agent what she says. Number your questions in the order you ask them: your files cite them, for example "(Lena, q2)".
 
-4. **Draft the agreement.** Paste this skeleton into the session:
+The inventory covers the people too. An agent session that a person runs is an agent the team runs.
 
-   ```markdown
-   # Working agreement: agentic engineering
-   Last reviewed: YYYY-MM-DD
+**Checkpoint:** nothing you need for the table in step 4 is still "unknown".
 
-   ## 1. Board and gates
-   | Column | Who acts | Leaves when |
-   - Agents act only in:
-   - A human is assigned before an agent starts.
-   - "Ready for a human" means:
+### 4. Map the lethal trifecta (10 minutes)
 
-   ## 2. Review policy
-   - Every PR gets: (fresh-context reviewer, second model or vendor)
-   - Always-fix categories:
-   - Review loops close by decision when:
-   - Humans read line by line:
+Have your agent write `docs/agent-inventory.md`: one table with a row for every agent and automation the team runs, people's own sessions included.
 
-   ## 3. Security rules
-   - Untrusted input:
-   - Agent identities and permissions: (table from step 2, or a link to it)
-   - Secrets:
-   - Production-privileged commands:
+```markdown
+| Agent | Identity and credential | Private data | Untrusted content | External communication | Change | Source |
+```
 
-   ## 4. Disclosure and signatures
-   - Commits:
-   - Agent posts:
-   - Anything leaving the team:
+Each of the three middle cells is "yes" or "no", with the reason in a few words. For every row with three "yes", write the smallest change that removes one leg. Telling an agent to be careful doesn't remove a leg: the change has to be a token, a permission or where the thing runs.
 
-   ## 5. Asking for decisions
+**Checkpoint:** no row has three "yes" without a change, every cell has its source (a file or Lena, with the number of your question), and the file is under 2,500 characters.
 
-   ## 6. Learning and architecture
+### 5. Choose the board and the gates (10 minutes)
 
-   ## 7. Changing this agreement
-   ```
+Ask for options, not a document:
 
-   Then type:
+```text
+Give me two or three options for the team's board columns and gates. Start
+from kb/team/board.md. Constraints: agents act only in a planning column and
+an implementation column; a named human is assigned before an agent starts;
+humans move cards, accept plans and merge. For each option list the columns,
+who acts in each, what a card needs to leave it, and how we tell "PR still in
+CI" apart from "PR ready for a human". Recommend one. Don't write the agreement yet.
+```
 
-   ```text
-   Write docs/agentic-working-agreement.md using this skeleton and the decisions
-   from this conversation. One page: at most 100 lines. Where we haven't decided
-   something, write "OPEN:" followed by the question. Do not invent rules
-   we didn't discuss.
-   ```
+The team's board has four columns today. Yours can add columns or rename them.
 
-   **Checkpoint:** read the whole file. It takes three minutes. Every rule should be something you actually decided. Anything else should be an `OPEN:` line. Correct in short sentences ("agents never merge, not 'rarely'"). Don't edit the file by hand.
+**Checkpoint:** you picked an option and can say why in one sentence. Check it against the six cards in `kb/team/board.md`: which of them would it have stopped, and where?
 
-5. **Make one rule deterministic.**
+### 6. Write the agreement (15 minutes)
 
-   ```text
-   Pick the rule in the agreement that is easiest to check mechanically and
-   most likely to be forgotten. Implement the smallest deterministic check for
-   it: a script, a hook or a CI step. Show me the check failing on a bad example
-   and passing on a good one. Then add one line to the agreement that says
-   where the check lives.
-   ```
+Paste this skeleton into the session:
 
-   Good candidates: agent commits carry an `Assisted-by:` trailer; agents can't read `.env` files (a permission rule or a [hook](https://code.claude.com/docs/en/hooks)); every PR description has an "AI assistance" section.
+```markdown
+# Working agreement: agents on Shelf
+Last reviewed: YYYY-MM-DD
 
-   **Checkpoint:** you saw the failing output and the passing output with your own eyes, not just the agent saying so.
+## 1. Board and gates
+| Column | Who acts | Leaves when |
+- A human is assigned before an agent starts.
+- "Ready for a human" means:
 
-6. **Attack it from a fresh session.** Close the session or open a new one. The reviewer must not remember writing the document. Type:
+## 2. Review and merge
 
-   ```text
-   Read docs/agentic-working-agreement.md as a skeptical senior engineer who
-   just joined this team. Do not rewrite it. Report:
-   1. the three rules most likely to be ignored in practice, and why;
-   2. any contradictions between rules;
-   3. one gap an attacker could use, given that agents read issues and PRs.
-   For each finding give a verdict, FIX_NOW, DEFER_TO_ISSUE or DISCARD, with
-   one line of reasoning.
-   ```
+## 3. Security
 
-   **Checkpoint:** you have a small ledger with a verdict per finding. Apply the `FIX_NOW` items. For each `DEFER_TO_ISSUE`, add an `OPEN:` line or file an issue. Security gaps are never discarded.
+## 4. Disclosure
+```
 
-7. **Get a human read, then open the pull request.** Show the file to a teammate, or reread it tomorrow morning if you work alone, and ask two questions: "Would you follow this tomorrow?" and "Which rule would you break first?" Adjust. Then ask the agent to draft the PR description:
+Then type:
 
-   ```text
-   Draft a pull request description for this change: what the agreement covers,
-   the deterministic check and how to run it, the OPEN questions, and an
-   "AI assistance" section that says what the agent did and what I decided.
-   Do not create the PR; give me the text.
-   ```
+```text
+Write docs/agentic-working-agreement.md with this skeleton, from the decisions
+in this conversation and what Lena told me. Under 2,500 characters. After every
+rule in sections 2 to 4, say what enforces it: (setting: ...), (check: ...) or
+(person: ...). Do not invent rules we didn't discuss.
+```
 
-   Commit, push the branch and create the PR yourself with `gh pr create`.
+Read the whole file. For each rule, ask what stops it from being broken tomorrow. A rule that only a person enforces is a habit: decide which rules can stay habits, and change what enforces the others. Correct in short sentences. Don't edit the file by hand.
 
-   **Checkpoint:** `gh pr view` shows the PR, and its description has the AI assistance section.
+**Checkpoint:** every rule is something you decided, every rule in sections 2 to 4 names what enforces it, and nothing in the file is contradicted by how the team is set up today.
+
+### 7. Ask Lena for one decision (5 minutes)
+
+Some of what the agreement needs isn't yours to decide. Pick the decision that blocks the agreement most and write it in `docs/asks.md` the way [the lesson](README.md#asking-well) asks:
+
+```markdown
+# Asks
+
+## 1. <the decision, in one line>
+- Need: <the question, your options as (a), (b), (c), and the one you recommend>
+- Why now: <what it blocks>
+- Meanwhile: <what the team does until she answers>
+- Status: open, asked on YYYY-MM-DD
+```
+
+You don't send this in the chat. It stays in the file, for Lena to answer after the lab.
+
+**Checkpoint:** someone who reads only this file can answer with one letter.
+
+### 8. Hand in (5 minutes)
+
+Open a pull request against your own `main` with your three files. In Academy, submit its URL and write the reflection. Your conversation with Lena goes with it.
+
+**Checkpoint:** the pull request shows only your three files, plus the Stretch files if you did them.
+
+### 9. Your own team, in private (optional, 20 minutes)
+
+Run steps 2 to 4 on a repository your team really uses. Check the unknowns with a teammate. Take what you find to your team lead before you write any rule. Keep the file outside any public repository: it lists where your team can be attacked.
+
+**Checkpoint:** your own inventory, with no row left at three "yes", in a file nobody outside your team can read.
 
 ## Done when
 
-- [ ] `docs/agentic-working-agreement.md` exists and `wc -l docs/agentic-working-agreement.md` prints 100 or less.
-- [ ] `grep -c "^## " docs/agentic-working-agreement.md` prints at least 5 (board, review, security, disclosure and at least one more).
-- [ ] The trifecta table has no agent with all three legs and no mitigation.
-- [ ] One rule has a deterministic check, and you watched it fail on a bad example and pass on a good one.
-- [ ] The fresh-session review is triaged, and its `FIX_NOW` items are applied.
-- [ ] `gh pr view` shows the PR with an "AI assistance" section.
-- [ ] Practice project only: if you touched code, `python -m unittest` still passes from the `shelf` directory.
+- [ ] `docs/agent-inventory.md` has a row for every agent and automation the team runs, people's own sessions included, and every cell has its source: a file or Lena.
+- [ ] No row has three "yes" without a change that removes one leg, and no change is only an instruction to an agent.
+- [ ] In the agreement's board, agents act in two columns only, a human is assigned before an agent starts, and humans accept plans and merge.
+- [ ] Every rule in sections 2 to 4 of the agreement says what enforces it, and none is contradicted by how the team is set up today.
+- [ ] `docs/asks.md` asks Lena for one decision, with options, a recommendation, why now and what happens meanwhile.
+- [ ] My pull request holds my three files, inside their limits, plus the Stretch files if I did them, and nothing about a real team.
 
 ## Reflect
 
-- Which rule will you break first under deadline pressure? What would make breaking it hard instead of just discouraged?
-- Which rules are still prose that should become guards?
-- What did the inventory reveal that you didn't know?
-- Which `OPEN:` question needs a person with authority, and how will you ask it well: what you need, why now, and the degraded path?
-- If a regulated client asked for this agreement, what would they find missing?
+In the Academy, under 600 characters: which answer from Lena changed the agreement the most, and what would the page have said without it? Which rule did you leave to a person, and why?
 
 ## Stretch
 
-- Run a 30-minute session with your team. Walk through the agreement, ask each person to name one rule they disagree with, and record each decision in the document or in your knowledge base.
-- Link the agreement from `AGENTS.md` with one line, so agents find it on demand. Link it instead of pasting it in, so your always-loaded context stays small.
-- Share a sanitized version, or the one rule that turned out most useful, as a practice for this guide: see [CONTRIBUTING](../../../CONTRIBUTING.md).
+The first two each add a section to `docs/agreement-stretch.md` and earn merit. Merit counts only when the agreement stands on what Lena told you. Keep that file under 2,500 characters.
+
+- **Turn one rule into a guard.** Pick the rule that is most likely to be forgotten and that a program can check. Write the smallest deterministic check for it, with a test, and commit both in the same pull request. In the section **Guard**, give the command and paste what it printed when it failed on a bad example and when it passed on a good one.
+- **Attack it from a fresh session.** A session that didn't write the agreement reads it as a skeptical senior engineer who just joined: the three rules most likely to be ignored, any contradiction between rules, and one gap an attacker could use. In the section **Attack**, give each finding a verdict, `FIX_NOW`, `DEFER_TO_ISSUE` or `DISCARD`, with one line of reasoning, and apply the `FIX_NOW` items. Security gaps are never discarded.
+- **Walk your team through it.** No merit: the Academy can't check a meeting it doesn't see. Run 30 minutes with your own team on your own agreement, ask each person to name one rule they disagree with, and record each decision.

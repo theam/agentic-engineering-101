@@ -292,19 +292,20 @@ What helps:
 
 ### What lab 9 asks
 
-Lab 9 has you write, with an agent, a one-page working agreement for how a team uses coding agents. The agreement is the tools lever of Part 1 in its simplest form: a shared, reviewed file that agents and people both read.
+Lab 9 has you write, with an agent, the one-page working agreement for how the Shelf team uses coding agents. The agreement is the tools lever of Part 1 in its simplest form: a shared, reviewed file that agents and people both read.
 
-On the shelf project, most answers in the inventory will be "none yet", and the agreement defines them. On your own repository, agree with your team lead before you open the PR.
+The team is invented and its data comes with the lab: two workflow files, the board and the rules the team has written down. Part of how the team works is in no file. Lena, the team lead, knows it, and she answers only what you ask.
 
-- **Inventory how things work today:** who can merge, which bots exist and which credentials they use, where agents run. Each item has evidence or says "unknown". Part 3.
-- **Map the lethal trifecta** for every agent, plus a PR reviewer and an issue-triage agent you plan to add. Part 3.
+- **Inventory how the team runs agents today:** every agent and automation, what it reads, which credentials it uses and what it can post. Each item has evidence or says "unknown". Part 3.
+- **Ask for what the files don't show.** Your agent can't talk to Lena: you ask her and you tell the agent. Part 2.
+- **Map the lethal trifecta** for every agent the team runs, people's own sessions included, and write the smallest change for each row with three legs. Part 3.
 - **Choose the board and its gates** from two or three options, with agents acting only in planning and implementation. Part 2.
-- **Draft the agreement** in one page: board and gates, review policy (module 07), security, disclosure and signatures, asking for decisions, learning and architecture, and how to change it. What you haven't decided becomes an "OPEN:" line. Parts 1 to 5.
-- **Make one rule deterministic** with a script, a hook or a CI step, and watch it fail on a bad example and pass on a good one. Part 1 and module 03.
-- **Attack it from a fresh session** that doesn't remember writing it. Give each finding a verdict: FIX_NOW, DEFER_TO_ISSUE or DISCARD. Security gaps are never discarded. Part 3 and module 07.
-- **Get a human read,** from a teammate or from yourself the next morning if you work alone, **then open the PR** yourself, with an "AI assistance" section that says what the agent did and what you decided. Part 4.
+- **Write the agreement** in one page: board and gates, review and merge (module 07), security and disclosure. Every rule says what enforces it: a setting, a check or a person. Parts 1 to 4.
+- **Ask Lena for one decision** that the agreement needs and that isn't yours to make. Part 2.
 
-It's done when the agreement has at most 100 lines and at least five sections, including board, review, security and disclosure. No agent in the trifecta table has all three legs without a mitigation. You watched the check fail and pass. Every finding of the fresh-session review has a verdict, and the FIX_NOW items are applied. The PR shows its AI assistance section. On the shelf project, if you touched code, the tests still pass.
+It's done when every agent the team runs has a row with its sources, no row keeps three legs without a change that is more than an instruction, agents act in two columns only, every rule names what enforces it, and one ask for Lena has options and a recommendation.
+
+Two extras earn merit: turn one rule into a deterministic check (Part 1 and module 03), and attack the agreement from a fresh session, with a verdict for each finding (Part 3 and module 07). A last optional step runs the same inventory on your own team, in private.
 
 ### Key points
 
