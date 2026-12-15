@@ -232,17 +232,18 @@ Hay además una tentación. Cada prompt es una pequeña apuesta con un premio r�
 
 ### Qué pide el lab 6
 
-El lab 6 ejecuta a la vez las tres pistas que planificaste en el lab 5: la pista A (S4 y después S5), C1 y C2. Por el camino llevas un diario de atención, una línea por cada vez que una sesión te necesita. El diario es sobre ti: cuáles de esos momentos habría evitado un prompt mejor.
+El lab 6 ejecuta a la vez las tres pistas que planificaste en el lab 5: la pista A (S4 y S5, una después de la otra), C1 y C2. Cada pista tiene su propio worktree, su archivo de datos y su vista previa, y una comprobación antes de su PR. Las dos escriben en un registro de ejecución compartido, que entregas con un breve informe de cómo corrieron las pistas. Lena, que lidera Shelf esta semana, está en un chat en la página del lab: lo que las issues y los arranques dejan abierto lo resuelves con ella, porque tus sesiones no pueden.
 
-- **Escribe el orden de fusión arriba del diario,** y pon las sesiones en pantalla en ese orden, con la pista que se fusiona primero arriba. Parte 4.
-- **Crea tres worktrees** desde un origin/main recién actualizado y sin upstream. El worktree de la pista A lleva la rama de S4 y después la de S5. Parte 2.
-- **Da a cada pista su propio archivo de estantería,** y compruébalo: un libro añadido en C1 no aparece en C2. Parte 3.
-- **Lanza tres sesiones con nombre** con sus prompts de arranque. Cada una dice primero qué va a hacer y qué archivos va a tocar, y espera tu OK. Un plan que toca archivos de otra pista se corrige antes. Parte 4.
-- **Haz la ronda por turnos.** No mires a las sesiones trabajar, y añade al archivo de arranque de esa pista cada respuesta que la issue y el prompt no dejaban resuelta, para que una sesión reiniciada la sepa. Parte 4.
-- **Fusiona en el orden planificado.** Comprueba que cada PR toca solo los archivos de su pista y que los tests pasan. Cuando se fusione la primera de C1 y C2, díselo a la otra sesión y mira si se adapta sola. El módulo 05 explica el conflicto.
-- **Comprueba main a mano y luego limpia** los worktrees cuyos PR se fusionaron. Parte 2.
+- **Escribe el orden de fusión arriba de tus notas,** y pon las sesiones en pantalla en ese orden, con la pista que se fusiona primero arriba. Parte 4.
+- **Crea tres worktrees** desde un origin/main recién actualizado y sin upstream. Parte 2.
+- **Arranca los datos y la vista previa de cada pista,** y consigue que las tres comprobaciones pasen con las tres vistas previas en marcha. Una comprobación que falla antes de que cambies código tiene que ver con lo que comparten las pistas, no con el código. Parte 3.
+- **Lanza tres sesiones con nombre** con sus prompts de arranque. Cada una dice primero qué va a hacer y qué archivos va a tocar, y espera tu OK. Parte 4.
+- **Haz la ronda por turnos.** No mires a las sesiones trabajar. Cuando una sesión necesite algo que la issue no resuelve, pregúntaselo a Lena, díselo a la sesión y escribe la respuesta en el archivo de arranque de esa pista. Parte 4.
+- **Fusiona en el orden planificado,** después de preguntar a Lena si el plan sigue en pie. Cuando se fusione la primera de C1 y C2, díselo a la otra sesión y mira si se adapta sola. El módulo 05 explica el conflicto.
+- **Comprueba main, detén tus vistas previas y limpia** los worktrees cuyos PR se fusionaron. Parte 2.
+- **Entrega un PR de registro:** el registro de ejecución tal como se escribió, una sección "cómo corrió" y los cambios en tus arranques.
 
-Está hecho cuando las tres pistas se han fusionado en el orden planificado (salvo los PR que dejes abiertos para el lab 7, que los revisa), los tests pasan en main, un archivo de estantería escrito por main tiene una versión y libros con etiquetas, los worktrees fusionados ya no están y tu diario tiene una línea por cada vez que una sesión te necesitó.
+Está hecho cuando las pistas se han fusionado en el orden planificado, los tests y la comprobación de compatibilidad pasan en main, el registro de ejecución muestra las tres vistas previas en marcha a la vez, cada una en su propia rama, puerto y datos, y cada respuesta que una sesión necesitó está en su archivo de arranque.
 
 ### Ideas clave
 

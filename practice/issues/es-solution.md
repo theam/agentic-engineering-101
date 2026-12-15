@@ -40,7 +40,7 @@ Comprobamos esta tabla implementando de S1 a S6, C1 y C2 de forma mínima, cada 
 - S1 con C1 se detiene en `shelf/commands/list_books.py`. S6 con C1 se detiene en `shelf/commands/add.py`.
 - C1 con C2 se detiene en `tests/test_store.py`. Git combina `models.py` y `store.py` sin quejarse. Si resuelves el test quedándote con cualquiera de los dos lados, falla un test del formato guardado hasta que alguien decide qué contiene la versión 2.
 
-También probamos los squash merges. Primero llegaron a `main` S1 (laboratorio 0), S2, S3 (laboratorio 2) y S6 (laboratorio 3). Después S4, S5, C1 y C2 salieron cada una en su rama desde ese `main`. S4 y S5 hicieron merge sin conflictos, igual que la primera de C1 y C2. La otra, al hacer merge de `origin/main` en su rama, se detuvo solo en `tests/test_store.py`, en cualquiera de los dos órdenes, con el mismo fallo del formato guardado hasta que aplicamos la decisión.
+También probamos los squash merges. Primero llegaron a `main` S1 (laboratorio 0), S2, S3 y S6 (laboratorio 3). Después S4, S5, C1 y C2 salieron cada una en su rama desde ese `main`. S4 y S5 hicieron merge sin conflictos, igual que la primera de C1 y C2. La otra, al hacer merge de `origin/main` en su rama, se detuvo solo en `tests/test_store.py`, en cualquiera de los dos órdenes, con el mismo fallo del formato guardado hasta que aplicamos la decisión.
 
 La implementación de tu agente será distinta de la nuestra, así que toma estos resultados como probables, no como garantizados.
 
@@ -52,7 +52,7 @@ Una forma de repartir el trabajo en tres pistas para el laboratorio 6, si S1, S2
 
 Si S1, S2, S3 o S6 siguen abiertas, añádelas a la pista A.
 
-Las tres pueden ejecutarse a la vez. Haz primero el merge de la pista A. Después hay dos formas razonables de integrar C1 y C2, y el laboratorio 4 registra la elección como `D-0001`:
+Las tres pueden ejecutarse a la vez. Haz primero el merge de la pista A. Después hay dos formas razonables de integrar C1 y C2, y el laboratorio 5 registra la elección como `D-0001`:
 
 - **Primero C1.** C2 hace merge de `origin/main` en su rama y se adapta: la versión 2 incluye `tags` y la migración desde la versión 1 da a los libros antiguos una lista de etiquetas vacía. Una sola versión, menos código.
 - **Primero C2.** C1 hace merge de `origin/main` y se adapta. Añadir `tags` cambia ahora un formato versionado, así que C1 sube `SCHEMA_VERSION` a 3 y añade una migración desde la versión 2. Más código, pero es lo que hace un proyecto real cuando la versión 2 ya se ha publicado.
@@ -64,10 +64,10 @@ Ninguna es incorrecta. Elegir es una decisión humana, y tomarla a conciencia es
 | Laboratorio | Issues | Qué haces con ellas |
 | --- | --- | --- |
 | [Laboratorio 0: el juego completo](../../content/es/00-start-here/lab.md) | S1 | Un agente añade el filtro por estado. |
-| [Laboratorio 2: un agente, bien usado](../../content/es/02-one-agent-done-well/lab.md) | S3 | Llevas una issue por el ciclo conversar → planificar → construir → verificar y apuntas cada corrección que haces. |
+| [Laboratorio 2: un agente, bien usado](../../content/es/02-one-agent-done-well/lab.md) | La petición de una lectora (S3 en "Para ir más allá") | Llevas una petición corta por el ciclo explorar → conversar → planificar → construir → verificar, preguntas a la lectora lo que solo ella sabe y apuntas cada corrección que haces. |
 | [Laboratorio 3: cierra el ciclo](../../content/es/03-close-the-loop/lab.md) | S6 | Escribes primero los tests de S6, añades un hook Stop que ejecuta los tests y ves cómo devuelve a un agente a arreglar su implementación. |
-| [Laboratorio 4: el contexto es infraestructura](../../content/es/04-context-is-infrastructure/lab.md) | C1, C2 | Sin código. Decides cuál de las dos hace merge primero y lo registras como la decisión `D-0001`. |
-| [Laboratorio 5: descomponer en pistas](../../content/es/05-decompose-into-tracks/lab.md) | Todas | Creas en GitHub las issues que aún no existen, detectas los solapamientos y la pareja en conflicto, reutilizas `D-0001` para el orden de merge y escribes prompts de arranque para tres pistas: S4 y S5, C1, y C2. |
+| [Laboratorio 4: el contexto es infraestructura](../../content/es/04-context-is-infrastructure/lab.md) | C1, C2, en el repositorio de partida del propio laboratorio | Sin código. Una reunión sobre C1 y C2 se cortó: averiguas qué decidió, actualizas la base de conocimiento y propones los cambios del backlog para que los aprueben. |
+| [Laboratorio 5: descomponer en pistas](../../content/es/05-decompose-into-tracks/lab.md) | Todas | Creas en GitHub las issues que aún no existen, detectas los solapamientos y la pareja en conflicto, decides una vez el orden de merge y lo registras como `D-0001`, y escribes prompts de arranque para tres pistas: S4 y S5, C1, y C2. |
 | [Laboratorio 6: sesiones en paralelo](../../content/es/06-run-sessions-in-parallel/lab.md) | S4, S5, C1, C2 | Ejecutas las tres pistas en tres worktrees, haces merge primero de S4 y S5, después de C1 y C2 en el orden que fija `D-0001`, y resuelves su conflicto. |
 | [Laboratorio 7: agentes que revisan agentes](../../content/es/07-agents-review-agents/lab.md) | Un pull request del laboratorio 6, mejor el de C1 o el de C2 | Lo revisas con un revisor de contexto limpio y con un revisor de otro proveedor, y clasificas los hallazgos. |
 

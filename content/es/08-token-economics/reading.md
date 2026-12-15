@@ -240,17 +240,18 @@ Parte de tu línea base del lab 1 y cambia una cosa cada vez. Dale a cada cambio
 
 ### Qué pide el lab 8
 
-El lab 8 mide una semana real de tu trabajo agéntico con los números de la parte 3, y después encuentra tus tres sumideros de tokens principales. Tu propio repositorio da los números más útiles. En el proyecto de práctica, usa la semana en que hiciste los labs 5 a 7: los números son pequeños, pero el método es el mismo.
+El lab 8 mide una semana del equipo de Shelf, del 2 al 8 de noviembre de 2026, con los números de la parte 3. La factura del equipo ha subido casi un tercio en un mes, y Lena, que lidera el equipo, tiene que decir si están malgastando dinero. Los sistemas del equipo te dan una parte de la semana, en un paquete de datos. Lo que no registran lo tiene Lena: está en un chat en la página del lab, y tu agente no puede preguntarle. Comparas la semana con la que ella midió en octubre, encuentras tres sumideros de tokens que puedas mostrar con un número, y le dices qué cambiar y qué dejar como está.
 
-- **Elige siete días que terminaron hace al menos una semana,** y escribe las fechas al principio de un fichero de resultados en tu base de conocimiento. Si no puedes esperar, usa los siete días que terminan hoy y marca la tasa de retrabajo como provisional. Parte 3.
-- **Cuenta tus PR mergeados, y luego pide a una sesión nueva que clasifique el retrabajo,** con el PR de seguimiento como evidencia de cada uno con retrabajo. Comprueba tú al menos dos de sus clasificaciones. Parte 3.
-- **Reúne tu gasto en IA,** cada línea con su fuente, y apunta qué parte de los límites de tu plan usaste. Partes 2 y 3.
-- **Estima tus minutos** en cinco PR mergeados, pequeños y grandes, y cuenta los PR que cerraste sin mergear. Partes 3 y 5.
-- **Calcula el coste por PR mergeado, la tasa de retrabajo, el coste por PR mergeado neto y tus minutos,** y compáralos con tu línea base del lab 1. Parte 3.
-- **Encuentra tus tres sumideros principales** a partir de tu evidencia, cada uno con un número, un cambio y una métrica para la semana siguiente. Parte 5.
-- **Haz commit de los resultados** en tu base de conocimiento, con un párrafo corto de "la semana que viene voy a".
+- **Lee los resultados de octubre y el paquete de datos,** y averigua cuáles de las fuentes de octubre tiene el paquete para noviembre. Parte 3.
+- **Cuenta los PR mergeados y los PR cerrados sin mergear,** con un comando, no a ojo. Parte 3.
+- **Pide a una sesión nueva que clasifique el retrabajo,** con el seguimiento como evidencia de cada PR con retrabajo. Comprueba tú al menos dos de sus clasificaciones. Parte 3.
+- **Reúne el gasto en IA,** cada línea con su fuente, prorrateado a la semana, y apunta el margen del plan. Partes 2 y 3.
+- **Saca los minutos humanos** de una muestra cronometrada. Partes 3 y 5.
+- **Calcula el coste por PR mergeado, la tasa de retrabajo, el coste por PR mergeado neto y los minutos,** y pon las dos semanas lado a lado. Parte 3.
+- **Encuentra tres sumideros** a partir de la evidencia, cada uno con un número, un cambio y una métrica para la semana siguiente, y escribe tu respuesta a Lena. Parte 5.
+- **Entrega un pull request** con los dos archivos de resultados.
 
-Está hecho cuando cada recuento, cada línea de gasto y la estimación de minutos tienen su fuente, los cuatro números muestran su fórmula y están comparados con tu línea base del lab 1, cada uno de los tres sumideros tiene un número, un cambio y una métrica, y el fichero tiene su commit. Los números de gasto son privados: nunca van a un repositorio público.
+Está hecho cuando cada recuento, cada línea de gasto y cada cifra de minutos tienen su fuente, los números por unidad muestran su fórmula, las dos semanas están lado a lado, cada uno de los tres sumideros tiene un número, un cambio y una métrica, y tu respuesta dice si la semana fue mejor o peor, qué cambiar primero y qué dejar como está. Los números del equipo son inventados, así que pueden ser públicos. Cuando ejecutes el mismo método con tu propia semana, tu gasto es privado: nunca va a un repositorio público.
 
 ### Ideas clave
 

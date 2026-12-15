@@ -121,7 +121,7 @@ El prompt mejor abre una conversación, no una construcción:
 - **Pide los casos abiertos,** con opciones y una recomendación.
 - **Frena la construcción** hasta que tú lo digas.
 
-La issue #3 es la tarea de estadísticas del proyecto de práctica. En tu repositorio puede tener otro número. El lab 2 explica cómo crearla.
+La issue #3 es la tarea de estadísticas del proyecto de práctica. En tu repositorio puede tener otro número. El lab 2 trabaja con otra petición, y sus ejercicios extra enseñan a crear esta.
 
 ### Planificar
 
@@ -149,7 +149,7 @@ El módulo 03 trata entero sobre este paso.
 
 ### Hacer commit
 
-Pequeño, con un mensaje que recoja las decisiones y no solo el cambio. En el lab 2, la descripción del pull request también explica cada decisión y lo que se gana y se pierde con ella.
+Pequeño, con un mensaje que recoja las decisiones y no solo el cambio. En el lab 2, el pull request lleva además un plan corto con tu regla y la alternativa que descartaste.
 
 Kent Beck, conocido por el desarrollo guiado por tests, separa en commits distintos los cambios estructurales y los de comportamiento: los que reorganizan el código, aparte de los que cambian lo que hace. Ese hábito hace mucho más fácil revisar el trabajo de un agente.
 
@@ -262,7 +262,7 @@ Responde con correcciones de una frase:
 - "Usa el año natural en UTC, como las marcas de tiempo guardadas."
 - "Los tests no pueden depender de la fecha de hoy; escribe el archivo de la estantería con marcas de tiempo fijas."
 
-La última es una de las dos decisiones que te pide el lab 2: cómo probar "este año" sea cual sea el año en que se ejecuten los tests. Las marcas de tiempo fijas son una opción. Otra es una función de conteo que recibe la fecha de hoy como parámetro, no como opción de la línea de comandos, porque elegir el año queda fuera de alcance. También puedes usar las dos.
+La última es una de las decisiones que deja abiertas S3: cómo probar "este año" sea cual sea el año en que se ejecuten los tests. Las marcas de tiempo fijas son una opción. Otra es una función de conteo que recibe la fecha de hoy como parámetro, no como opción de la línea de comandos, porque elegir el año queda fuera de alcance. También puedes usar las dos.
 
 ### Deja que el agente dibuje el sistema
 
@@ -410,18 +410,15 @@ En el lab 2, empezar de nuevo es opcional: lo practicas si fallaron dos correcci
 
 ### Lo que te pide el lab 2
 
-En el lab 2 implementas S3, una issue del proyecto de práctica shelf, que los prompts del lab llaman #3: un comando de estadísticas que muestra cuatro líneas de cuentas. Un agente y el ciclo completo. La issue fija mucho: las cuatro líneas en orden, ceros en una estantería vacía, UTC, y que solo cambian el comando nuevo y su archivo de tests. También deja cosas fuera de alcance: estadísticas por autor o etiqueta, gráficos y una opción para elegir el año.
+En el lab 2, una lectora que usa shelf y no programa te pide un comando nuevo en cuatro frases, y te enseña su estantería. Tú conviertes su petición en `shelf next` con un agente, con el ciclo completo. Lo que decide la respuesta correcta es algo que solo ella sabe, y solo te lo cuenta si se lo preguntas. Tu agente no puede hablar con ella, así que preguntar es cosa tuya.
 
-S3 parece trivial. No lo es. Aun así, deja abiertas decisiones fáciles de pasar por alto:
+La petición parece trivial. No lo es. El agente no puede leer en el repositorio lo que solo sabe ella, así que, si no se lo preguntas y se lo cuentas, lo supondrá. Sus suposiciones se ven en lo que responde el comando con su estantería.
 
-- cómo probar "este año" sin depender del día en que se ejecutan los tests,
-- qué hacer con datos que la issue no menciona. Un libro se puede añadir directamente como done. Y shelf todavía no comprueba los estados, así que un archivo de la estantería ya puede tener un estado que no sea to-read, reading ni done.
-
-Se trata de encontrarlas en la conversación, no en el diff.
+Se trata de encontrar esas preguntas en la conversación, no en el diff.
 
 ### Antes de empezar
 
-Partes de tu propia copia del proyecto de práctica del lab 0, con sus tests pasando en main. Trabajas en un worktree nuevo: una carpeta más del mismo repositorio, en su propia rama. El lab te da los comandos. Abre ahí una sesión. También puedes hacer el lab en tu propio repositorio: elige una funcionalidad pequeña que esconda una pregunta de definición, como una cuenta, un rango de fechas o una zona horaria.
+Partes de tu propia copia del proyecto de práctica del lab 0, con sus tests pasando en main. Trabajas en un worktree nuevo: una carpeta más del mismo repositorio, en su propia rama. El lab te da los comandos. Abre ahí una sesión. También puedes hacer el lab en tu propio repositorio: elige una funcionalidad pequeña que alguien te haya pedido, donde el comportamiento correcto dependa de cosas que solo esa persona sabe.
 
 Usa el modelo más potente al que tengas acceso para planificar, diseñar la arquitectura, depurar y revisar. Los errores de un modelo más flojo cuestan tu atención, el recurso más escaso que tienes. Pasa un trabajo a un modelo más barato solo cuando tengas pruebas: una evaluación con tus propias tareas, o datos de coste que muestren que rinde igual.
 
@@ -429,7 +426,7 @@ Lo barato puede funcionar para volumen bien especificado. DHH describe una migra
 
 ### El registro de correcciones
 
-Mientras trabajas, lleva un registro de correcciones: una línea cada vez que tengas que corregir al agente. El pull request es el resultado visible, pero el registro es lo que de verdad sale de este lab. El lab 4 convierte algunas de esas líneas en reglas.
+Mientras trabajas, lleva un registro de correcciones: una línea cada vez que tengas que corregir al agente. El pull request es el resultado visible, pero el registro es lo que de verdad sale de este lab. El módulo 4 muestra adónde van esas líneas después.
 
 Guárdalo en tus notas, no en el repositorio. Cada fila dice:
 

@@ -263,8 +263,9 @@ Después del **día 1, "El sistema, no el prompt"** (módulos 00–05), cada
 participante puede:
 
 - Describir con números su propio punto de partida y fijar un objetivo (01).
-- Llevar una issue por el ciclo discutir → planificar → construir → verificar
-  con un agente, y enumerar las correcciones que tuvo que hacer (02).
+- Llevar una petición breve de una usuaria por el ciclo discutir → planificar →
+  construir → verificar con un agente, preguntarle lo que solo ella sabe y
+  enumerar las correcciones que tuvo que hacer (02).
 - Conseguir que un agente compruebe su propio trabajo con una barrera de
   seguridad determinista en lugar de con un recordatorio en un prompt (03).
 - Dar contexto completo a una sesión nueva mediante `AGENTS.md`, una base de
@@ -307,13 +308,13 @@ tarea cuando un laboratorio se alarga. La
 | 10:50 | 20 | Del chatbot al sistema: definición, el techo de adopción, qué dice la evidencia | [Lección 01](../../content/es/01-from-chatbot-to-system/README.md) |
 | 11:10 | 20 | **Medición inicial (cierre):** consolidar el punto de partida que empezaste hace una semana y fijar un objetivo a 30 días | [Medición inicial del taller](https://github.com/theam/agentic-engineering-101/blob/bb4ee65c85067a6c7c05bef90f82ddf3dab50c1b/content/es/01-from-chatbot-to-system/lab.md) |
 | 11:30 | 20 | Un agente, bien usado: demo en directo de discutir → planificar → construir → verificar | [Lección 02](../../content/es/02-one-agent-done-well/README.md) |
-| 11:50 | 55 | **Laboratorio 2:** la issue S3 por el ciclo completo, con un registro de cada corrección | [Laboratorio 2](../../content/es/02-one-agent-done-well/lab.md) |
+| 11:50 | 55 | **Laboratorio 2:** la petición de una lectora por el ciclo completo, preguntándole lo que solo ella sabe y con un registro de cada corrección | [Laboratorio 2](../../content/es/02-one-agent-done-well/lab.md) |
 | 12:45 | 60 | Comida | — |
 | 13:45 | 20 | Cerrar el ciclo: demo en directo de un agente que dice "terminado", y después una barrera que le obliga a demostrarlo | [Lección 03](../../content/es/03-close-the-loop/README.md) |
 | 14:05 | 45 | **Laboratorio 3:** añadir una barrera de seguridad determinista que impida al agente terminar mientras fallen los tests | [Laboratorio 3](../../content/es/03-close-the-loop/lab.md) |
 | 14:50 | 15 | Descanso | — |
 | 15:05 | 20 | El contexto es infraestructura: archivos de instrucciones, base de conocimiento, el índice `ACTIVE.md` | [Lección 04](../../content/es/04-context-is-infrastructure/README.md) |
-| 15:25 | 45 | **Laboratorio 4:** `AGENTS.md`, `kb/ACTIVE.md` y un registro de decisión; comparar una sesión nueva con y sin ellos | [Laboratorio 4](../../content/es/04-context-is-infrastructure/lab.md) |
+| 15:25 | 45 | **Laboratorio 4:** una reunión sobre C1 y C2 que se cortó: preguntar a alguien que estuvo, actualizar la base de conocimiento, proponer los cambios del backlog y comprobarlo con una sesión nueva | [Laboratorio 4](../../content/es/04-context-is-infrastructure/lab.md) |
 | 16:10 | 15 | Descomponer en pistas: issues como prompts, radio de impacto, orden de merge | [Lección 05](../../content/es/05-decompose-into-tracks/README.md) |
 | 16:25 | 45 | **Laboratorio 5:** issues a partir del catálogo, pistas independientes, la pareja en conflicto, tres prompts de arranque. El día 2 empieza desde aquí | [Laboratorio 5](../../content/es/05-decompose-into-tracks/lab.md) · [Catálogo de issues](../../practice/issues/es.md) |
 | 17:10 | 20 | Cierre: commit y push de todo, tarjetas de un minuto, qué esperar mañana | — |

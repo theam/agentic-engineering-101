@@ -186,7 +186,7 @@ Quita nombres de clientes, secretos, URL internas y cualquier cosa que tu empres
 
 ### Qué pide el lab 10
 
-En el lab 10 planificas, haces y cierras el plan de 30 días en tu propio código, durante tu trabajo normal. Si todavía no puedes usar código real, comprímelo en cuatro ratos de una a dos horas en el proyecto de práctica, uno por capa: el lab 4, el lab 3, el lab 6 y, por último, los labs 7 y 8 juntos. Las cifras serán mínimas, pero el hábito es el mismo.
+En el lab 10 planificas, haces y cierras el plan de 30 días en tu propio código, durante tu trabajo normal. Si todavía no puedes usar código real, comprímelo en cuatro ratos de una a dos horas en el proyecto de práctica, uno por capa: la capa de contexto del módulo 4, el lab 3, el lab 6 y, por último, los labs 7 y 8 juntos. Las cifras serán mínimas, pero el hábito es el mismo.
 
 - **Redacta el fichero del plan** con un agente, a partir del esqueleto del lab y de tus notas del punto de partida. Cada entregable dice cómo verificarlo, y cada fila del punto de partida dice cómo se midió. Partes 1 y 2.
 - **Prepara los check-ins:** una carpeta kb/checkins/ con la plantilla guardada como week-1.md, y un evento recurrente de 15 minutos en tu calendario. Parte 3.

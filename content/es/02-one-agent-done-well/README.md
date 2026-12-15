@@ -349,7 +349,7 @@ No escribas código hasta que te diga que construyas.
 
 ## Para profundizar
 
-- [Laboratorio 2 — Un agente, bien usado](lab.md): implementa S3 con el ciclo completo y un registro de correcciones.
+- [Laboratorio 2 — Un agente, bien usado](lab.md): convierte la petición breve de una lectora en un comando, con el ciclo completo y un registro de correcciones.
 - [Las buenas prácticas de Claude Code](https://code.claude.com/docs/en/best-practices): explorar, planificar, implementar y hacer commit; gestionar el contexto; patrones de fallo habituales.
 - [Las buenas prácticas de Codex](https://learn.chatgpt.com/guides/best-practices): estructura de los prompts, planificación y un chat por unidad de trabajo.
 - [Just Talk To It](https://steipete.me/posts/just-talk-to-it), de Peter Steinberger: prompts conversacionales, mensajes cortos y por qué dejó de sobrediseñar su entorno.

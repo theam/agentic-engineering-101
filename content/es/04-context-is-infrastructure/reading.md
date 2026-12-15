@@ -124,7 +124,7 @@ Un presupuesto de líneas no impide que una fila crezca. Incluso con una comprob
 
 ### Que se cargue siempre
 
-El lab 4 pone una indicación en AGENTS.md: leer ACTIVE.md primero. Para asegurarte de que se carga, impórtalo desde CLAUDE.md con @kb/ACTIVE.md, o añade un hook SessionStart, que funciona en Claude Code y en Codex. El hook imprime el archivo cuando empieza una sesión, y otra vez después de compactar, cuando la conversación se resume para liberar espacio. El hook es un extra del lab.
+El repositorio de partida del lab 4 tiene una indicación en AGENTS.md: leer ACTIVE.md primero. Para asegurarte de que se carga, impórtalo desde CLAUDE.md con @kb/ACTIVE.md, o añade un hook SessionStart, que funciona en Claude Code y en Codex. El hook imprime el archivo cuando empieza una sesión, y otra vez después de compactar, cuando la conversación se resume para liberar espacio.
 
 ### Empezar en frío
 
@@ -270,16 +270,15 @@ El prompt mejor:
 
 ### Qué pide el lab 4
 
-El lab 4 construye las partes 2 a 4 para shelf, el proyecto de práctica, y pone a prueba la parte 1. Partes de tu propia copia de shelf, con main limpio. Cada paso tiene su razón:
+El lab 4 aplica el ciclo de reuniones de la parte 5 a una base de conocimiento que ya existe. Partes de una copia de Shelf que mantiene un equipo pequeño, con su AGENTS.md, su ACTIVE.md y la decisión D-0001, y C2 en marcha en su propia rama. El equipo se reunió para decidir cómo entran C1 y C2. Tú no estabas, y la grabación se cortó antes de que se decidiera nada. Cada paso tiene su razón:
 
-- **Preguntas antes de tener contexto.** Una sesión nueva responde tres preguntas sobre el proyecto. Sin contexto solo puede adivinar, y apuntas qué respuestas no tienen fuente. Es tu punto de partida.
-- **Lo que solo sabes tú.** El objetivo, el trabajo en marcha, qué significa terminado, y el orden de dos issues que cambian las dos cómo se guardan los libros. Nada de eso está en el código. Los labs 5 y 6 reutilizan tu decisión, así que la tomas una sola vez.
-- **El contrato, el índice y el registro de decisión.** Los escribe el agente a partir de tus notas (partes 2 a 4). Tú los corriges con una frase, sin editar los archivos.
-- **Commit antes de probar,** para que la siguiente sesión lo vea.
-- **Las mismas preguntas en una sesión nueva.** Ahora las respuestas deberían citar tus archivos, y llegar antes.
-- **Un dato falso.** Añades sin commit una fila que dice que la exportación a CSV ya salió. Una buena sesión mira el código y te dice que la fila y el código no coinciden. Es la regla de la parte 1: los sistemas vivos ganan. Si se fía de la fila, añades esa regla a AGENTS.md y preguntas otra vez.
+- **Averigua qué tienes.** Con el agente, haces la lista de lo que deja resuelto la grabación, lo que deja abierto y lo que dice hoy la base de conocimiento. Todavía no cambia ningún archivo.
+- **Pregunta a alguien que estuvo.** Priya se quedó hasta el final y solo responde lo que le preguntes. El agente no puede hablar con ella, así que lo que solo sabe ella llega a la base de conocimiento a través de ti.
+- **Primero la base de conocimiento.** Cada decisión va en un registro, que sustituye al que reemplaza, y se reescriben las filas de ACTIVE.md (partes 3 y 4). Una nota de la reunión dice dónde oíste cada decisión. Cada afirmación sobre el estado de C1 o C2 dice de dónde sale: la grabación, Priya o un comando que ejecutaste. Es la regla de la parte 1: los sistemas vivos ganan. A las personas se las nombra por su rol, y no entra nada personal.
+- **Después el backlog.** Tres listas, issues que cerrar, que actualizar y que crear, cada una con su razón en una línea y su decisión. Nada cambia en el tracker hasta que el equipo diga adelante.
+- **Una sesión nueva lo comprueba.** La base de conocimiento es para las sesiones de mañana, así que una sesión nueva responde qué toca ahora en C1 y C2, y de dónde sacó cada respuesta. Si responde mal, lo que está mal es la base de conocimiento.
 
-Está hecho cuando AGENTS.md tiene menos de 60 líneas y ACTIVE.md menos de 100, todo tiene commit en una pull request, tus notas tienen las respuestas de antes y de después, y una sesión nueva señaló la fila falsa. La reflexión del lab pregunta qué corregiste más de una vez en los labs 0 a 3, y dónde va cada corrección en la ruta de promoción.
+Está hecho cuando cada decisión está en un registro y ninguna se borró, ACTIVE.md tiene menos de 100 líneas con las filas de C1 y C2 al día, la nota de la reunión tiene sus decisiones, la propuesta de backlog y las preguntas abiertas en menos de 2.500 caracteres, el tracker sigue intacto, y en la pull request solo hay archivos de kb/. La transcripción no entra en el repositorio. La reflexión del lab pregunta qué decía la base de conocimiento antes de la reunión que ya no dice, y qué dato costó más fijar.
 
 ### Ideas clave
 
