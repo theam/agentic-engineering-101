@@ -1,179 +1,192 @@
 ---
-title: "Laboratorio 9 — Escribe el acuerdo de trabajo de tu equipo"
+title: "Laboratorio 9 — Una página con la que trabaja el equipo"
 module: 9
 kind: lab
-minutes: 60
+minutes: 75
 level: advanced
-last_reviewed: 2026-09-17
+last_reviewed: 2026-12-15
 ---
 
-# Laboratorio 9 — Escribe el acuerdo de trabajo de tu equipo
+# Laboratorio 9 — Una página con la que trabaja el equipo
 
 ## Objetivo
 
-Escribir, con un agente, un acuerdo de trabajo de una página sobre cómo usa un equipo los agentes de programación: columnas del tablero y puntos de control, política de revisión, reglas de seguridad y declaración del uso de IA. Después, convertir una de sus reglas en una comprobación determinista, hacer que una sesión nueva ataque el documento y abrir un pull request con él.
+Hasta ahora, cómo usa el equipo de Shelf los agentes ha vivido en los hábitos de Lena y de Tomás. En enero se incorporan dos personas nuevas. Lena quiere una página que lean tanto las personas como los agentes: el **acuerdo de trabajo** (working agreement) del equipo, como en [la lección](README.md). Tú lo escribes: quién actúa en cada columna del tablero, cómo se revisa y se mergea un pull request, las reglas de seguridad y qué hace cumplir cada regla.
 
-El acuerdo es la palanca de "construir herramientas" del [módulo 9](README.md) en su forma más sencilla: un archivo compartido y revisado que leen tanto los agentes como las personas.
+Primero averiguas cómo ejecuta hoy el equipo sus agentes y mapeas la **trifecta letal** de cada agente que usa. El repositorio del equipo te muestra una parte. El resto no está en ningún archivo. Después, si quieres, haces el mismo inventario con tu propio equipo, en privado.
 
 ## Antes de empezar
 
-- Has hecho los laboratorios 5–7, o te manejas con issues, worktrees y bucles de revisión.
-- Tienes un repositorio en el que trabajar:
-  - **Proyecto de prácticas:** tu copia de [`practice/shelf`](../../../practice/shelf/). Casi todas las respuestas del inventario serán "todavía nada". No pasa nada: el acuerdo es lo que las define.
-  - **En tu propio repositorio:** uno que tu equipo use de verdad. Descubrirás cosas que no sabías (un bot con un token personal es un clásico). Háblalo con tu tech lead antes de abrir el PR.
-- La CLI de GitHub (`gh`) está autenticada, si tu repositorio está en GitHub.
-- Opcional pero valioso: alguien del equipo que te dé 10 minutos al final.
+- Tu repositorio de [Shelf](../../../practice/shelf/), con `gh` con la sesión iniciada (`gh auth status`). No necesitas tener mergeados los laboratorios anteriores.
+- Los datos de este laboratorio: copia el contenido de [`practice/lab-09/`](../../../practice/lab-09/) del repositorio del curso en `kb/team/` de tu repositorio de Shelf, de modo que tengas `kb/team/workflows/`, `kb/team/board.md` y `kb/team/rules-today.md`. Haz commit y push en `main` antes de empezar, para que tu pull request contenga solo tus resultados.
+- Un agente de programación.
+
+### Lena
+
+Lena lidera el equipo de Shelf, como en los laboratorios anteriores. Tomás y Priya son las otras dos personas del equipo. Lena está en **Ask Lena** (Pregúntale a Lena), en la página de este laboratorio en la Academy, justo encima de la entrega.
+
+- Sabe cómo está montado de verdad el equipo. Responde solo a lo que le preguntas, y con brevedad.
+- Haz una pregunta por mensaje, en pocas palabras.
+- Tu agente no puede hablar con ella. Cuando el inventario necesite algo que solo ella sabe, se lo preguntas tú y se lo cuentas al agente. No dejes que un agente use el chat por ti.
+- La Academy guarda tu conversación con ella y la envía con tu entrega.
+
+Si sigues el curso sin la Academy, pide a un compañero que haga de Lena. Antes de empezar, esa persona decide en privado los datos del equipo que ningún archivo muestra, empezando por de quién es el token que usa cada automatización y dónde ejecuta agentes cada persona. Solo responde a lo que le preguntes.
+
+### Qué va en el pull request
+
+| Archivo | Qué contiene |
+| --- | --- |
+| `docs/agent-inventory.md` | Cada agente y automatización que ejecuta el equipo, la trifecta letal de cada uno y el cambio para toda fila con tres "yes". Menos de 2.500 caracteres. |
+| `docs/agentic-working-agreement.md` | El acuerdo: tablero y puntos de control, revisión y merge, seguridad, declaración. Cada regla dice qué la hace cumplir. Menos de 2.500 caracteres. |
+| `docs/asks.md` | Una decisión que necesitas de Lena, pedida bien. Menos de 1.000 caracteres. |
+
+`wc -m docs/*.md` cuenta los caracteres.
+
+Es un equipo inventado, así que puede ser público. Lo que averigües sobre un equipo real nunca va en un pull request público.
+
+**En tu propio repositorio:** el paso 9 hace el mismo inventario con tu propio equipo. Mantén ese archivo fuera de cualquier repositorio público.
 
 ## Pasos
 
-1. **Haz inventario de cómo funcionan hoy las cosas.** Abre una sesión en la raíz del repositorio y escribe:
+### 1. Lee lo que muestra el repositorio (5 minutos)
 
-   ```text
-   Hablemos antes de escribir nada. Quiero un acuerdo de trabajo de una página
-   sobre cómo usa nuestro equipo los agentes de programación en este repositorio.
-   Primero, haz inventario de cómo funcionan hoy las cosas, como hechos con
-   evidencia (rutas de archivos, configuración, salida de comandos). Incluye:
-   quién puede mergear y si la rama principal está protegida, qué bots o
-   automatizaciones existen y qué credenciales usan, dónde se ejecutan los
-   agentes, qué archivos de instrucciones hay y cómo se revisan los PR.
-   Marca como "desconocido" todo lo que no hayas podido verificar.
-   No propongas cambios todavía.
-   ```
+Lee `kb/team/`: los dos archivos de workflows, el tablero y las reglas que el equipo tiene escritas.
 
-   **Punto de control:** cada elemento tiene una fuente (una ruta, un comando y su salida) o dice "desconocido". Si el agente afirma algo sin evidencia, responde "Enséñame dónde lo has encontrado" antes de seguir. En tu propio repositorio, confirma los "desconocido" con alguien del equipo.
+**Punto de control:** sabes nombrar cada automatización del repositorio, qué lee y qué puede publicar o cambiar.
 
-2. **Mapea la trifecta letal.** En la misma sesión:
+### 2. Inventario a partir de los archivos (10 minutos)
 
-   ```text
-   Para cada agente o automatización del inventario, más dos que queremos añadir
-   (un revisor de PR y un agente de triaje de issues), construye una tabla:
-   agente | ¿datos privados? | ¿contenido no confiable? | ¿comunicación hacia fuera? | identidad y permisos
-   En cualquier fila con tres "sí", propón el cambio más pequeño que quite una pata.
-   ```
+Abre una sesión en la raíz de tu repositorio y escribe:
 
-   **Punto de control:** ninguna fila tiene tres "sí" sin una mitigación al lado. El agente de triaje de issues debería salir con contenido no confiable en "sí". Si no, pregúntale al agente quién puede escribir texto en las issues de tu repositorio.
+```text
+Let's discuss before writing anything. I'm going to write a one-page working
+agreement for how the Shelf team uses coding agents. The team's data is in kb/team/.
+First, inventory how the team runs agents today, as facts with evidence (file
+path and line). Cover: every agent and automation, what each one reads, which
+credentials it uses, what it can post or change, who moves cards on the board,
+and which rules are written down. Mark anything the files don't show as "unknown".
+Do not propose changes yet.
+```
 
-3. **Elige el tablero y los puntos de control.** Pide opciones, no un documento:
+**Punto de control:** cada punto tiene una ruta o dice "unknown". Si el agente afirma algo sin evidencia, responde "Show me where you found that" antes de seguir.
 
-   ```text
-   Dame dos o tres opciones para las columnas y los puntos de control de nuestro
-   tablero. Restricciones: los agentes solo actúan en una columna de
-   planificación y en una de implementación; las personas mueven las tarjetas,
-   aceptan los planes y mergean. Para cada opción, enumera las columnas, quién
-   actúa en cada una, la condición de salida y cómo distinguimos "PR todavía en
-   CI" de "PR listo para una persona". Recomienda una. No escribas el acuerdo todavía.
-   ```
+### 3. Averigua lo que los archivos no muestran (10 minutos)
 
-   **Punto de control:** has elegido una opción y puedes explicar por qué en una frase. Si ninguna encaja, di qué falla ("no tenemos columna Listo; los planes se aceptan en el hilo de la issue") y vuelve a pedir.
+Los "unknown" son de Lena. Pregúntaselos de uno en uno y cuéntale a tu agente lo que responde. Numera tus preguntas en el orden en que las haces: tus archivos las citan, por ejemplo "(Lena, q2)".
 
-4. **Redacta el acuerdo.** Pega este esqueleto en la sesión:
+El inventario incluye también a las personas. Una sesión de agente que ejecuta una persona es un agente que ejecuta el equipo.
 
-   ```markdown
-   # Acuerdo de trabajo: agentic engineering
-   Última revisión: AAAA-MM-DD
+**Punto de control:** nada de lo que necesitas para la tabla del paso 4 sigue en "unknown".
 
-   ## 1. Tablero y puntos de control
-   | Columna | Quién actúa | Sale cuando |
-   - Los agentes solo actúan en:
-   - Hay una persona asignada antes de que empiece un agente.
-   - "Listo para una persona" significa:
+### 4. Mapea la trifecta letal (10 minutos)
 
-   ## 2. Política de revisión
-   - Cada PR recibe: (revisor con contexto limpio, segundo modelo o proveedor)
-   - Categorías que siempre se corrigen:
-   - Los bucles de revisión se cierran por decisión cuando:
-   - Las personas leen línea a línea:
+Pide a tu agente que escriba `docs/agent-inventory.md`: una tabla con una fila por cada agente y automatización que ejecuta el equipo, incluidas las sesiones de las propias personas.
 
-   ## 3. Reglas de seguridad
-   - Entradas no confiables:
-   - Identidades y permisos de los agentes: (tabla del paso 2, o un enlace a ella)
-   - Secretos:
-   - Comandos con privilegios de producción:
+```markdown
+| Agent | Identity and credential | Private data | Untrusted content | External communication | Change | Source |
+```
 
-   ## 4. Declaración y firmas
-   - Commits:
-   - Publicaciones de agentes:
-   - Todo lo que sale del equipo:
+Cada una de las tres celdas del medio es "yes" o "no", con el motivo en pocas palabras. Para cada fila con tres "yes", escribe el cambio más pequeño que quite una pata. Decirle a un agente que tenga cuidado no quita ninguna pata: el cambio tiene que ser un token, un permiso o el lugar donde se ejecuta.
 
-   ## 5. Pedir decisiones
+**Punto de control:** ninguna fila tiene tres "yes" sin un cambio, cada celda tiene su fuente (un archivo o Lena, con el número de tu pregunta) y el archivo tiene menos de 2.500 caracteres.
 
-   ## 6. Aprendizaje y arquitectura
+### 5. Elige el tablero y los puntos de control (10 minutos)
 
-   ## 7. Cómo cambia este acuerdo
-   ```
+Pide opciones, no un documento:
 
-   Y escribe:
+```text
+Give me two or three options for the team's board columns and gates. Start
+from kb/team/board.md. Constraints: agents act only in a planning column and
+an implementation column; a named human is assigned before an agent starts;
+humans move cards, accept plans and merge. For each option list the columns,
+who acts in each, what a card needs to leave it, and how we tell "PR still in
+CI" apart from "PR ready for a human". Recommend one. Don't write the agreement yet.
+```
 
-   ```text
-   Escribe docs/agentic-working-agreement.md con este esqueleto y las decisiones
-   de esta conversación. Una página: como mucho 100 líneas. Donde no hayamos
-   decidido algo, escribe "ABIERTO:" seguido de la pregunta. No inventes reglas
-   que no hayamos hablado.
-   ```
+El tablero del equipo tiene hoy cuatro columnas. El tuyo puede añadir columnas o cambiarles el nombre.
 
-   **Punto de control:** lee el archivo entero. Son tres minutos. Cada regla debería ser algo que decidiste de verdad. Todo lo demás debería ser una línea `ABIERTO:`. Corrige con frases cortas ("los agentes nunca mergean, no 'rara vez'"). No edites el archivo a mano.
+**Punto de control:** elegiste una opción y sabes decir por qué en una frase. Contrástala con las seis tarjetas de `kb/team/board.md`: ¿cuáles habría frenado y dónde?
 
-5. **Haz determinista una regla.**
+### 6. Escribe el acuerdo (15 minutos)
 
-   ```text
-   Elige la regla del acuerdo que sea más fácil de comprobar mecánicamente y
-   más probable que se olvide. Implementa la comprobación determinista más
-   pequeña posible: un script, un hook o un paso de CI. Enséñame la comprobación
-   fallando con un ejemplo malo y pasando con uno bueno. Después añade al acuerdo
-   una línea que diga dónde vive la comprobación.
-   ```
+Pega este esqueleto en la sesión:
 
-   Buenas candidatas: los commits de agentes llevan el trailer `Assisted-by:`; los agentes no pueden leer archivos `.env` (una regla de permisos o un [hook](https://code.claude.com/docs/en/hooks)); la descripción de cada PR tiene una sección de "AI assistance".
+```markdown
+# Working agreement: agents on Shelf
+Last reviewed: YYYY-MM-DD
 
-   **Punto de control:** has visto con tus propios ojos la salida que falla y la que pasa, no solo al agente diciéndolo.
+## 1. Board and gates
+| Column | Who acts | Leaves when |
+- A human is assigned before an agent starts.
+- "Ready for a human" means:
 
-6. **Atácalo desde una sesión nueva.** Cierra la sesión o abre otra. Quien revisa no debe recordar haber escrito el documento. Escribe:
+## 2. Review and merge
 
-   ```text
-   Lee docs/agentic-working-agreement.md como un ingeniero senior escéptico que
-   acaba de entrar en este equipo. No lo reescribas. Informa de:
-   1. las tres reglas que más probablemente se ignorarán en la práctica, y por qué;
-   2. cualquier contradicción entre reglas;
-   3. un hueco que podría usar un atacante, sabiendo que los agentes leen issues y PR.
-   Para cada hallazgo da un veredicto, FIX_NOW, DEFER_TO_ISSUE o DISCARD, con
-   una línea de razonamiento.
-   ```
+## 3. Security
 
-   **Punto de control:** tienes un pequeño registro con un veredicto por hallazgo. Aplica los `FIX_NOW`. Para cada `DEFER_TO_ISSUE`, añade una línea `ABIERTO:` o crea una issue. Los huecos de seguridad nunca se descartan.
+## 4. Disclosure
+```
 
-7. **Consigue una lectura humana y abre el pull request.** Enséñale el archivo a alguien del equipo, o reléelo mañana por la mañana si trabajas solo, y haz dos preguntas: "¿Seguirías esto mañana?" y "¿Qué regla romperías primero?". Ajusta. Luego pide al agente que redacte la descripción del PR:
+Después escribe:
 
-   ```text
-   Redacta la descripción de un pull request para este cambio: qué cubre el
-   acuerdo, la comprobación determinista y cómo ejecutarla, las preguntas
-   ABIERTO y una sección "AI assistance" que diga qué hizo el agente y qué
-   decidí yo. No crees el PR; dame el texto.
-   ```
+```text
+Write docs/agentic-working-agreement.md with this skeleton, from the decisions
+in this conversation and what Lena told me. Under 2,500 characters. After every
+rule in sections 2 to 4, say what enforces it: (setting: ...), (check: ...) or
+(person: ...). Do not invent rules we didn't discuss.
+```
 
-   Haz commit, sube la rama y crea tú el PR con `gh pr create`.
+Lee el archivo entero. Para cada regla, pregunta qué impide que se rompa mañana. Una regla que solo hace cumplir una persona es un hábito: decide qué reglas pueden seguir siendo hábitos y cambia lo que hace cumplir las demás. Corrige con frases cortas. No edites el archivo a mano.
 
-   **Punto de control:** `gh pr view` muestra el PR, y su descripción tiene la sección de AI assistance.
+**Punto de control:** cada regla es algo que decidiste tú, cada regla de las secciones 2 a 4 nombra qué la hace cumplir y nada del archivo contradice cómo está montado hoy el equipo.
+
+### 7. Pide a Lena una decisión (5 minutos)
+
+Parte de lo que necesita el acuerdo no te toca decidirlo a ti. Elige la decisión que más bloquea el acuerdo y escríbela en `docs/asks.md` como pide [la lección](README.md#preguntar-bien):
+
+```markdown
+# Asks
+
+## 1. <the decision, in one line>
+- Need: <the question, your options as (a), (b), (c), and the one you recommend>
+- Why now: <what it blocks>
+- Meanwhile: <what the team does until she answers>
+- Status: open, asked on YYYY-MM-DD
+```
+
+Esto no se envía por el chat. Se queda en el archivo, para que Lena lo responda después del laboratorio.
+
+**Punto de control:** alguien que lea solo este archivo puede responder con una letra.
+
+### 8. Entrega (5 minutos)
+
+Abre un pull request contra tu propio `main` con tus tres archivos. En la Academy, envía su URL y escribe la reflexión. Tu conversación con Lena va con ella.
+
+**Punto de control:** el pull request muestra solo tus tres archivos, más los del Stretch si los hiciste.
+
+### 9. Tu propio equipo, en privado (opcional, 20 minutos)
+
+Haz los pasos 2 a 4 en un repositorio que tu equipo use de verdad. Comprueba los "unknown" con un compañero. Lleva lo que encuentres a quien lidera tu equipo antes de escribir ninguna regla. Mantén el archivo fuera de cualquier repositorio público: enumera por dónde pueden atacar a tu equipo.
+
+**Punto de control:** tu propio inventario, sin ninguna fila con tres "yes", en un archivo que nadie fuera de tu equipo pueda leer.
 
 ## Cómo saber que has terminado
 
-- [ ] `docs/agentic-working-agreement.md` existe y `wc -l docs/agentic-working-agreement.md` imprime 100 o menos.
-- [ ] `grep -c "^## " docs/agentic-working-agreement.md` imprime al menos 5 (tablero, revisión, seguridad, declaración y al menos una más).
-- [ ] La tabla de la trifecta no tiene ningún agente con las tres patas y sin mitigación.
-- [ ] Una regla tiene una comprobación determinista, y la has visto fallar con un ejemplo malo y pasar con uno bueno.
-- [ ] La revisión de la sesión nueva está triada, y sus `FIX_NOW` están aplicados.
-- [ ] `gh pr view` muestra el PR con una sección "AI assistance".
-- [ ] Solo en el proyecto de prácticas: si has tocado código, `python -m unittest` sigue pasando desde el directorio `shelf`.
+- [ ] `docs/agent-inventory.md` tiene una fila por cada agente y automatización que ejecuta el equipo, incluidas las sesiones de las propias personas, y cada celda tiene su fuente: un archivo o Lena.
+- [ ] Ninguna fila tiene tres "yes" sin un cambio que quite una pata, y ningún cambio es solo una instrucción a un agente.
+- [ ] En el tablero del acuerdo, los agentes actúan solo en dos columnas, se asigna a una persona antes de que empiece un agente y las personas aceptan los planes y mergean.
+- [ ] Cada regla de las secciones 2 a 4 del acuerdo dice qué la hace cumplir, y ninguna la contradice cómo está montado hoy el equipo.
+- [ ] `docs/asks.md` pide a Lena una decisión, con opciones, una recomendación, por qué ahora y qué pasa mientras tanto.
+- [ ] Mi pull request contiene mis tres archivos, dentro de sus límites, más los del Stretch si los hice, y nada sobre un equipo real.
 
 ## Reflexiona
 
-- ¿Qué regla romperás primero con prisas? ¿Qué haría que romperla fuera difícil, y no solo algo desaconsejado?
-- ¿Qué reglas siguen siendo prosa y deberían convertirse en guardas?
-- ¿Qué te ha descubierto el inventario que no sabías?
-- ¿Qué pregunta `ABIERTO:` necesita a alguien con autoridad, y cómo la vas a plantear bien: qué necesitas, por qué ahora y el camino degradado?
-- Si un cliente de un sector regulado pidiera este acuerdo, ¿qué echaría en falta?
+En la Academy, en menos de 600 caracteres: ¿qué respuesta de Lena cambió más el acuerdo y qué habría dicho la página sin ella? ¿Qué regla dejaste a una persona y por qué?
 
 ## Para ir más allá
 
-- Haz una sesión de 30 minutos con tu equipo. Recorre el acuerdo con todos, pide a cada persona una regla con la que no esté de acuerdo y registra cada decisión en el documento o en la base de conocimiento del equipo.
-- Enlaza el acuerdo desde `AGENTS.md` con una línea, para que los agentes lo encuentren cuando lo necesiten. Enlázalo en lugar de copiarlo dentro, para que el contexto que se carga siempre siga siendo pequeño.
-- Comparte una versión sin datos sensibles, o la regla que te resultó más útil, como práctica para esta guía: consulta [CONTRIBUTING](../../../CONTRIBUTING.es.md).
+Los dos primeros añaden una sección a `docs/agreement-stretch.md` y dan mérito. El mérito solo cuenta si el acuerdo se sostiene con lo que Lena te dijo. Mantén ese archivo por debajo de 2.500 caracteres.
+
+- **Convierte una regla en una guarda.** Elige la regla que más probablemente se olvide y que un programa pueda comprobar. Escribe la comprobación determinista más pequeña para ella, con un test, y haz commit de ambos en el mismo pull request. En la sección **Guard**, da el comando y pega lo que imprimió cuando falló con un mal ejemplo y cuando pasó con uno bueno.
+- **Atácalo desde una sesión nueva.** Una sesión que no escribió el acuerdo lo lee como un ingeniero senior escéptico que acaba de llegar: las tres reglas con más probabilidad de ignorarse, cualquier contradicción entre reglas y un hueco que podría usar un atacante. En la sección **Attack**, da a cada hallazgo un veredicto, `FIX_NOW`, `DEFER_TO_ISSUE` o `DISCARD`, con una línea de razonamiento, y aplica los `FIX_NOW`. Los huecos de seguridad nunca se descartan.
+- **Repásalo con tu equipo.** Sin mérito: la Academy no puede comprobar una reunión que no ve. Dedica 30 minutos con tu propio equipo a tu propio acuerdo, pide a cada persona que nombre una regla con la que no esté de acuerdo y anota cada decisión.

@@ -367,6 +367,6 @@ Sign every comment "Drafted by the triage agent on behalf of <assignee>".
 - [DORA 2025 report](https://dora.dev/dora-report-2025/): AI as an amplifier, and the team capabilities that decide what it amplifies.
 - [Adoption and impact of command-line AI coding agents at Microsoft](https://arxiv.org/abs/2607.01418): how usage spread and what changed.
 - [AI policies in popular open-source projects](https://arxiv.org/abs/2609.07542) and a [catalog of open-source AI contribution policies](https://github.com/melissawm/open-source-ai-contribution-policies).
-- [Lab 9](lab.md): write your team's working agreement for agentic engineering.
+- [Lab 9](lab.md): write the Shelf team's working agreement, from its files and from what its lead knows.
 
 Next: [10. Your 30-day plan](../10-your-30-day-plan/README.md)

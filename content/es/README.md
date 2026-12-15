@@ -45,7 +45,7 @@ ritmo.
 
 | # | Lección | Laboratorio | Tiempo | Nivel |
 |---|---|---|---|---|
-| 09 | [Equipos y organizaciones](09-teams-and-organizations/README.md): práctica compartida, puntos de control, seguridad, preguntas abiertas | [Escribe el acuerdo de trabajo de tu equipo](09-teams-and-organizations/lab.md) | 55 + 60 min | avanzado |
+| 09 | [Equipos y organizaciones](09-teams-and-organizations/README.md): práctica compartida, puntos de control, seguridad, preguntas abiertas | [Una página con la que trabaja el equipo](09-teams-and-organizations/lab.md) | 55 + 75 min | avanzado |
 | 10 | [Tu plan de 30 días](10-your-30-day-plan/README.md): cuatro semanas con tu propio código | [Proyecto final: cuatro semanas con tu propio código](10-your-30-day-plan/lab.md) | 35 + 90 min, y después cuatro semanas | intermedio |
 
 ## Referencia
