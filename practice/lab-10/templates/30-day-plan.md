@@ -1,4 +1,4 @@
-# 30-day plan — <repository>, <start date> to <end date>
+# 30-day plan — REPOSITORY, START DATE to END DATE
 
 ## Baseline (from lab 1)
 

@@ -1,4 +1,4 @@
-# 30-day retrospective — <repository>, <start> to <end>
+# 30-day retrospective — REPOSITORY, START DATE to END DATE
 
 ## Context
 
