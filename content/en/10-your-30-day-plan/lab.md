@@ -1,236 +1,147 @@
 ---
-title: "Lab 10 — Capstone: four weeks on your own code"
+title: "Lab 10 — Did the 30 days work?"
 module: 10
 kind: lab
-minutes: 90
-level: intermediate
-last_reviewed: 2026-09-17
+minutes: 65
+level: advanced
+last_reviewed: 2026-12-15
 ---
 
-# Lab 10 — Capstone: four weeks on your own code
+# Lab 10 — Did the 30 days work?
 
 ## Goal
 
-Plan, run and close the 30-day plan from [module 10](README.md). At the end you'll have a plan file, four weekly check-ins, a capstone checklist backed by evidence, a retrospective that compares your practice with your module 01 baseline, and one practice shared back.
+Tomás ran the 30-day plan from [the lesson](README.md) on Shelf, from 16 November to 13 December 2026. Tomorrow he shows Lena his retrospective and asks to go from six parallel sessions to eight. You are his buddy for the plan, and he asked you to read it first.
 
-The 90 minutes in the front matter are the lab's own time: about 30 minutes to set up and about 60 for the final measurement and retrospective. The weekly check-ins take 15 minutes each. The practice itself happens during your normal work.
+You check his **deliverables** against the evidence, redo his **before and after** with the lesson's rule (same metrics, same method, same window), rule on the **five things he'll tell Lena**, and tell him what to **keep, change and drop**.
+
+His files give you part of the month. The rest isn't in any file. Then you start your own 30 days, in private.
 
 ## Before you start
 
-- **Your starting point.** Use the [Lab 1 stretch](../01-from-chatbot-to-system/lab.md) or run its command now for the 28 days before the plan. Save the repository, dates, merged PR count and median cycle time. Add other metrics when you have records.
-- **A repository:**
-  - **On your own repo** (recommended): one you'll work in every day for the month. For the first weeks, pick one where a bad PR is an inconvenience, not an incident.
-  - **Practice project:** if you can't use real code yet, compress the plan into four 1–2 hour sessions on your copy of [`practice/shelf`](../../../practice/shelf/). Session 1 builds module 4's context layer (`AGENTS.md`, `kb/ACTIVE.md` and a decision record), session 2 is lab 3, session 3 is lab 6 (three tracks: S4 with S5, C1 and C2, including the conflict between C1 and C2), and session 4 is labs 7 and 8. The numbers will be tiny. The goal is the habit and the templates.
-- The GitHub CLI (`gh`) authenticated, and a place for your knowledge base (`kb/`) that your agent can read and that you commit.
-- Optional: access to a second model or vendor for week 4, and a buddy doing the same plan.
+- Your [Shelf](../../../practice/shelf/) repository, with `gh` signed in (`gh auth status`). You don't need the earlier labs merged.
+- The data for this lab: copy the contents of [`practice/lab-10/`](../../../practice/lab-10/) from the course repository into `kb/buddy/` of your Shelf repository, so you have `kb/buddy/retrospective.md`, `kb/buddy/checkins/` and the rest. Paths inside those files start from `kb/buddy/`. Commit and push it on `main` before you start, so your pull request holds only your review.
+- One coding agent.
+
+### Tomás
+
+Tomás is on the Shelf team, as in earlier labs. He is in **Ask Tomás**, on this lab's page in the Academy, just above the hand-in.
+
+- He knows what he did during the month and how he got each number. He answers only what you ask, briefly.
+- Ask one question per message, in a few words, about one thing.
+- Your agent can't talk to him. When the review needs something only he knows, you ask him and you tell the agent. Don't let an agent use the chat for you.
+- The Academy keeps your conversation with him and sends it with your hand-in.
+
+If you're following the course without the Academy, ask a colleague to play Tomás. Before you start, they privately decide three facts about the month that no file shows. They answer only what you ask, and no more than you ask.
+
+### What goes in the pull request
+
+| File | What it holds |
+| --- | --- |
+| `kb/buddy/review/checklist.md` | Your verdict on the capstone checklist. Under 2,500 characters. |
+| `kb/buddy/review/before-after.md` | The before and after, redone. Under 2,500 characters. |
+| `kb/buddy/review/for-tomas.md` | Your ruling on his five claims, and keep, change and drop. Under 2,500 characters. |
+
+These are the team's invented numbers, so they can be public. Your own plan and your own numbers never go in this pull request.
+
+**On your own repo:** step 8 starts your own 30 days. Keep those files where your employer allows.
 
 ## Steps
 
-1. **Draft the plan file.** Open a session where your knowledge base lives and paste this skeleton:
+### 1. Read what Tomás will tell Lena (5 minutes)
 
-   ```markdown
-   # 30-day plan — <repository>, <start date> to <end date>
+Read `kb/buddy/retrospective.md`, then `kb/buddy/30-day-plan.md`. The retrospective opens with the five claims he'll make. His files are as he left them on 14 December, the day he wrote the draft. `merged.json` was exported later: it runs to 20 December.
 
-   ## Baseline (from lab 1)
-   | Metric | Value | How I measured it |
-   | --- | --- | --- |
+**Checkpoint:** for each of the five claims, you can name the number it rests on and where that number comes from.
 
-   ## Week 1 — Context
-   Goal:
-   Deliverables (each with how to verify it):
-   Metric:
-   Risks in this repository:
+### 2. Check the deliverables (15 minutes)
 
-   ## Week 2 — Verification and guards
-   Goal:
-   Deliverables (each with how to verify it):
-   Metric:
-   Risks in this repository:
+The four check-ins hold the 17 items of the capstone checklist, each with Tomás's mark: ticked, not ticked or dropped. A ticked box is a claim. For every item, open the evidence it points to and decide: **done** (the evidence shows it), **not shown** (ticked, but the evidence doesn't show it), **not done**, or **dropped with a reason**.
 
-   ## Week 3 — Parallel tracks
-   Goal:
-   Deliverables (each with how to verify it):
-   Metric:
-   Risks in this repository:
+Give the first pass to your agent. Then check it yourself: where the evidence is command output, read the output to the end, and where a check-in gives a list, compare it with the evidence.
 
-   ## Week 4 — Review and economics
-   Goal:
-   Deliverables (each with how to verify it):
-   Metric:
-   Risks in this repository:
+Write `kb/buddy/review/checklist.md`: one line with the four counts, then a table with a row for every item that isn't a plain **done**: the item, Tomás's mark, your verdict and the evidence in a few words.
 
-   ## Check-ins
-   Day and time:
-   Buddy:
-   ```
+**Checkpoint:** the four counts add up to 17, and every row names the file that shows it.
 
-   Then type:
+### 3. Redo the before and after (15 minutes)
+
+The lesson's rule is the same metrics, the same method and the same window. For each row of Tomás's table, decide whether his two numbers can be compared. From `merged.json`, have your agent compute with a command, for Tomás's own PRs:
+
+- PRs merged and median cycle time over the 28 days of his plan, a window as long as the baseline's.
+- Rework for week 4: PRs merged in the week that needed a follow-up fix or revert within 7 days of their merge. Read PR bodies when a title is ambiguous. A follow-up isn't always a fix, and 7 days means 7 days.
+
+Write `kb/buddy/review/before-after.md`: a table with one row per metric of his table that has two numbers, plus rework: baseline, the comparable number after, the change, your source, and whether window and method match. Where the files can't tell you, write what you'd need to know.
+
+**Checkpoint:** every number has the command or file it comes from, and you checked two rework classifications yourself.
+
+### 4. Ask Tomás (10 minutes)
+
+The files don't say how every number was taken, what else happened that month, or what the work was. Decide what you need to know to rule on each claim, and ask Tomás. Read each answer before you ask the next one: an answer can open a question you didn't have. Everything your review takes from him cites the number of your question, counting from your first one, for example "(Tomás, q2)".
+
+**Checkpoint:** no claim is left resting on something you assumed.
+
+### 5. Rule on the five claims (10 minutes)
+
+Write `kb/buddy/review/for-tomas.md`. Start with a table, one row per claim: **holds**, **doesn't hold** or **can't tell**, with the number and the reason in one line. If something else could explain a change, don't credit the plan with it. A number that got worse is a finding, not a failure.
+
+**Checkpoint:** each ruling cites a file, a command or an answer from Tomás.
+
+### 6. Keep, change and drop (5 minutes)
+
+In the same file, add:
+
+- **Keep**, **Change**, **Drop**: at least one item each, with the evidence for it.
+- **Eight sessions?** Your answer to what he wants to ask Lena, and what it depends on.
+- **Next 30 days:** one commitment to replace his three, with a deliverable someone else can verify and a metric with its method.
+
+**Checkpoint:** nothing in Keep is something your checklist marked not shown or not done.
+
+### 7. Hand in (5 minutes)
+
+Open a pull request against your own `main` with your three files. In Academy, submit its URL and write the reflection. Your conversation with Tomás goes with it.
+
+**Checkpoint:** the pull request shows only your three files.
+
+### 8. Your own 30 days, in private (optional, 30 minutes to start)
+
+`kb/buddy/templates/` has the four blank files Tomás started from. Copy them into your own knowledge base.
+
+1. **Take your baseline.** Run the [Lab 1 stretch](../01-from-chatbot-to-system/lab.md) command for the 28 days before your plan. Save the repository, the dates, the merged PR count and the median cycle time. Write down how you measured every other number you want to compare.
+2. **Draft the plan.** In a session where your knowledge base lives, type:
 
    ```text
    Read my baseline notes at <path>. Then read this repository and draft
-   kb/30-day-plan.md from the skeleton above. The four weeks are: context,
-   verification and guards, parallel tracks, review and economics.
+   kb/30-day-plan.md from kb/buddy/templates/30-day-plan.md. The four weeks
+   are: context, verification and guards, parallel tracks, review and economics.
    For each week, list deliverables that can be verified with a command or a
-   file, and the risks specific to this repository (slow or flaky tests,
-   missing docs, shared databases, ports). Ask me about anything you can't
-   find out from the code. Don't invent baseline numbers.
+   file, and the risks specific to this repository. Ask me about anything you
+   can't find out from the code. Don't invent baseline numbers.
    ```
 
-   **Checkpoint:** every deliverable says how to verify it, and every baseline row says how it was measured. If a baseline row has no method, fix it now. You'll need the same method in week 4.
+3. **Set up the check-ins.** Put a recurring 15-minute block in your calendar and find a buddy. At the end of each week, have your agent verify that week's items of the capstone checklist and show you the evidence, without fixing anything.
+4. **Close the month** the way you just closed Tomás's: the same window and method as your baseline, rework counted one week after week 4 ends, and a fresh session that reads your retrospective as a skeptical reviewer before anyone else does.
+5. **Share one practice back** through the "Share your practice" form described in [CONTRIBUTING](../../../CONTRIBUTING.md).
 
-2. **Set up the check-ins.** Create `kb/checkins/`, put a recurring 15-minute block in your calendar, and save the check-in template from the [module 10 lesson](README.md#the-weekly-check-in) as `kb/checkins/week-1.md`.
-
-   **Checkpoint:** `ls kb/checkins/` shows `week-1.md`, and the event is in your calendar.
-
-3. **Run the four weeks, and verify each one against the checklist.** Work through the plan during your normal work. At the end of each week, before the check-in, type:
-
-   ```text
-   Verify the week N items of the capstone checklist below. For each item,
-   run the command or open the file and show me the evidence. Mark an item
-   done only if the evidence supports it. List what's missing, without fixing it.
-   ```
-
-   Paste the checklist for that week along with the prompt.
-
-   **Checkpoint:** each check-in file links to the evidence for the items you marked done.
-
-   ### The capstone checklist
-
-   **Week 1 — Context**
-
-   - [ ] `AGENTS.md` exists. If you use Claude Code, `grep -n "@AGENTS.md" CLAUDE.md` finds the import.
-   - [ ] `wc -l kb/ACTIVE.md` prints 100 or less, with one row per live track.
-   - [ ] At least three decision records exist for decisions made this week.
-   - [ ] A fresh session answered "what are we working on, and why?" correctly, and its answer is saved in the check-in.
-   - [ ] `git status` in the knowledge base is clean at the end of each session.
-
-   **Week 2 — Verification and guards**
-
-   - [ ] One gate command is documented in `AGENTS.md` and passes on the default branch.
-   - [ ] A guard blocked a session: you broke a test on purpose, the session couldn't finish, and you saved the output.
-   - [ ] Permission tiers are configured, and reading secrets and force-pushing are denied.
-   - [ ] At least one test fixture varies the way production data varies.
-
-   **Week 3 — Parallel tracks**
-
-   - [ ] 5+ sessions ran in parallel on at least two days, with session IDs recorded in the check-in. Or you stopped at a lower level because module 06's signals didn't hold, and the check-in says which signal and what you fixed.
-   - [ ] Every live track has a row in `ACTIVE.md` with its state and next gate, and shipped tracks were removed.
-   - [ ] `git worktree list` at the end of the week shows only live tracks.
-   - [ ] A kickoff prompt template is saved where the next session can find it.
-   - [ ] Module 09's security baseline holds: no permission-bypass mode outside a sandbox, and no team automation on a personal token.
-
-   **Week 4 — Review and economics**
-
-   - [ ] At least three PRs have an intent statement, a fresh-context review and a triage ledger. `gh pr view <number> --comments` shows a reply on every review thread.
-   - [ ] Cost per merged PR is computed, with the formula and data sources written down.
-   - [ ] Each of your top three token sinks has one change applied.
-
-4. **Take the final measurement.** Use the same metrics, method and window length as the baseline: PRs merged, cycle time, human minutes per PR, cost per merged PR and rework, next to the session and usage numbers. Rework counts merged PRs that needed a follow-up fix or revert within 7 days, so fill in that row a week after week 4 ends. Type:
-
-   ```text
-   Create kb/retrospective.md with a before/after table:
-   Metric | Baseline | Week 4 | Change | Source | Confounders.
-   Use the same method as the baseline in kb/30-day-plan.md. For merged PRs run
-   the Lab 1 stretch command on the same repo for the final 28 days
-   and show me the output. Take every number from a source you can show me.
-   Leave a cell empty when there is no source. Do not estimate.
-   ```
-
-   Fill in by hand what the agent can't reach, such as plan usage from your account page and your waiting-time tally.
-
-   **Checkpoint:** every filled cell has a source, and the Confounders column isn't empty.
-
-5. **Write the retrospective.** Restructure `kb/retrospective.md` with this template, and move the table from step 4 into its place:
-
-   ```markdown
-   # 30-day retrospective — <repository>, <start> to <end>
-
-   ## Context
-   - Repository (kind, size, language) and team size:
-   - Agents and plans used:
-   - What else happened this month that affects the numbers:
-
-   ## Before and after
-   (the table from step 4)
-
-   ## What the PRs changed
-   One line per important PR: what it changed for users or for the team.
-
-   ## Deliverables
-   Link each weekly deliverable. Mark any you dropped, and why.
-
-   ## Keep
-
-   ## Change
-
-   ## Drop
-
-   ## Surprises
-
-   ## Promotions
-   Corrections that became a memory entry, a rule, a skill or a guard.
-
-   ## Costs
-   Money, attention, sleep.
-
-   ## Next 30 days
-   Three commitments, each with a metric.
-   1.
-   2.
-   3.
-
-   ## One practice to share
-   ```
-
-   Let the agent pre-fill **Context**, **Deliverables** and **Promotions** from your check-ins. Write **Keep**, **Change**, **Drop**, **Surprises**, **Costs** and **Next 30 days** yourself. That's where the judgment is.
-
-   **Checkpoint:** Keep, Change and Drop each have at least one item in your own words.
-
-6. **Challenge your conclusions in a fresh session.** Open a new session with no memory of the month and type:
-
-   ```text
-   Read kb/retrospective.md and kb/30-day-plan.md as a skeptical reviewer.
-   Which conclusions don't follow from the numbers? Which changes could be
-   explained by the confounders listed, or by a different mix of tasks?
-   Don't rewrite anything. List at most five points.
-   ```
-
-   **Checkpoint:** you qualified or changed at least one conclusion, or wrote down why each point doesn't apply.
-
-7. **Share one practice back.** Type:
-
-   ```text
-   Draft a "Share your practice" submission from kb/retrospective.md with:
-   context, what I did (the prompt, rule or guard, verbatim), evidence marked
-   as indicative, and what didn't work. Remove client names, internal URLs,
-   secrets and people's names. Give me the text; don't submit anything.
-   ```
-
-   Read the draft for anything confidential, then submit it yourself through the issue form described in [CONTRIBUTING](../../../CONTRIBUTING.md).
-
-   **Checkpoint:** the retrospective links to the issue you opened.
+**Checkpoint:** every deliverable in your plan says how to verify it, and every baseline row says how it was measured.
 
 ## Done when
 
-- [ ] `kb/30-day-plan.md` exists, with a baseline table that states each method and four weeks of goals.
-- [ ] `ls kb/checkins/` shows four check-in files.
-- [ ] Every capstone checklist item is checked with evidence, or marked as dropped with a reason.
-- [ ] `kb/retrospective.md` has the before/after table, with a source for every filled cell.
-- [ ] You wrote Keep, Change and Drop yourself.
-- [ ] The fresh-session challenge is done, and at least one conclusion was revisited.
-- [ ] One practice is shared, and the retrospective links to it.
-- [ ] `git status` in the knowledge base is clean: everything is committed and pushed.
+- [ ] My checklist verdict counts the 17 items in four groups, and every item that isn't done names its evidence.
+- [ ] My before and after uses the same window and method as the baseline, and rework for week 4 is counted with its evidence.
+- [ ] What I took from Tomás cites the number of my question.
+- [ ] Each of his five claims has a ruling with a number and a reason.
+- [ ] Keep, Change and Drop each have an item with evidence, and I answer whether he should go to eight sessions.
+- [ ] My pull request holds my three files, each under 2,500 characters.
 
 ## Reflect
 
-- Which layer made the biggest difference, and which the smallest? Is that what you expected on day 1?
-- Where did your review capacity top out, and what limited it?
-- Which number surprised you? Which confounder could explain it?
-- What would you tell a teammate starting this plan next Monday?
-- Which of your practices should become a team rule (see [lab 9](../09-teams-and-organizations/lab.md))?
+In the Academy, under 600 characters: which of Tomás's claims would you have believed from the retrospective alone, and what changed your mind?
 
 ## Stretch
 
-- Measure again in 30 days without following the plan. Did the numbers hold?
-- Run the plan alongside a teammate on a shared repository and compare your retrospectives.
-- Propose your most useful practice as a change to your team's working agreement from lab 9.
+The first two each add a section to a fourth file, `kb/buddy/review/extra.md`, and earn merit. Keep it under 2,500 characters too.
+
+- **Make one deliverable true.** Pick one item you marked not shown and do it in your own Shelf, in the same pull request: the change, and the saved output that shows it now holds ([module 3](../03-close-the-loop/README.md)). In `extra.md`, name both files.
+- **One practice to share.** From Tomás's month, write the practice you'd share back in the lesson's four parts: context, what he did verbatim, evidence marked as indicative, and what didn't work.
+- **Run it again in 30 days.** No merit: the Academy can't check a month it doesn't see. Measure your own numbers again a month after your plan ends, when you're no longer following it. Did they hold?

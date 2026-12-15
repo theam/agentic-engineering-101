@@ -1,239 +1,147 @@
 ---
-title: "Laboratorio 10 — Proyecto final: cuatro semanas con tu propio código"
+title: "Laboratorio 10 — ¿Funcionaron los 30 días?"
 module: 10
 kind: lab
-minutes: 90
-level: intermediate
-last_reviewed: 2026-09-17
+minutes: 65
+level: advanced
+last_reviewed: 2026-12-15
 ---
 
-# Laboratorio 10 — Proyecto final: cuatro semanas con tu propio código
+# Laboratorio 10 — ¿Funcionaron los 30 días?
 
 ## Objetivo
 
-Planificar, ejecutar y cerrar el plan de 30 días del [módulo 10](README.md). Al terminar tendrás un archivo de plan, cuatro check-ins semanales, una lista de comprobación final respaldada por evidencias, una retrospectiva que compara tu práctica con tu punto de partida del módulo 01 y una práctica compartida.
+Tomás siguió en Shelf el plan de 30 días de [la lección](README.md), del 16 de noviembre al 13 de diciembre de 2026. Mañana le enseña su retrospectiva a Lena y le pide pasar de seis sesiones en paralelo a ocho. Tú eres su compañero de plan y te ha pedido que la leas antes.
 
-Los 90 minutos del front matter son el tiempo del propio laboratorio: unos 30 minutos para prepararlo y unos 60 para la medición final y la retrospectiva. Cada check-in semanal lleva 15 minutos. La práctica en sí ocurre durante tu trabajo normal.
+Compruebas sus **entregables** con la evidencia, rehaces su **antes y después** con la regla de la lección (mismas métricas, mismo método, misma ventana), decides sobre las **cinco cosas que le dirá a Lena** y le dices qué **mantener, cambiar y abandonar**.
+
+Sus archivos te dan una parte del mes. El resto no está en ningún archivo. Después empiezas tus propios 30 días, en privado.
 
 ## Antes de empezar
 
-- **Tu punto de partida.** Recupera la [ampliación del laboratorio 1](../01-from-chatbot-to-system/lab.md) o ejecuta ahora su comando para los 28 días anteriores al plan. Guarda repositorio, fechas, PR integradas y mediana de tiempo de ciclo. Añade otras métricas si tienes registros.
-- **Un repositorio:**
-  - **En tu propio repositorio** (recomendado): uno en el que vayas a trabajar todos los días durante el mes. Para las primeras semanas, elige uno en el que un PR malo sea una molestia, no un incidente.
-  - **Proyecto de prácticas:** si todavía no puedes usar código real, condensa el plan en cuatro sesiones de 1–2 horas sobre tu copia de [`practice/shelf`](../../../practice/shelf/). La sesión 1 construye la capa de contexto del [módulo 4](../04-context-is-infrastructure/README.md) (`AGENTS.md`, `kb/ACTIVE.md` y un registro de decisión), la sesión 2 es el laboratorio 3, la sesión 3 es el laboratorio 6 (tres pistas: S4 con S5, C1 y C2, incluido el conflicto entre C1 y C2) y la sesión 4 son los laboratorios 7 y 8. Los números serán diminutos. Lo que buscas es el hábito y las plantillas.
-- La CLI de GitHub (`gh`) autenticada, y un sitio para tu base de conocimiento (`kb/`) que tu agente pueda leer y al que hagas commit.
-- Opcional: acceso a un segundo modelo o proveedor para la semana 4, y alguien que siga el mismo plan.
+- Tu repositorio de [Shelf](../../../practice/shelf/), con `gh` con la sesión iniciada (`gh auth status`). No necesitas tener mergeados los laboratorios anteriores.
+- Los datos de este laboratorio: copia el contenido de [`practice/lab-10/`](../../../practice/lab-10/) del repositorio del curso en `kb/buddy/` de tu repositorio de Shelf, de modo que tengas `kb/buddy/retrospective.md`, `kb/buddy/checkins/` y lo demás. Las rutas que aparecen dentro de esos archivos parten de `kb/buddy/`. Haz commit y push en `main` antes de empezar, para que tu pull request contenga solo tu revisión.
+- Un agente de programación.
+
+### Tomás
+
+Tomás está en el equipo de Shelf, como en los laboratorios anteriores. Está en **Ask Tomás** (Pregúntale a Tomás), en la página de este laboratorio en la Academy, justo encima de la entrega.
+
+- Sabe lo que hizo durante el mes y cómo obtuvo cada número. Responde solo a lo que le preguntas, y con brevedad.
+- Haz una pregunta por mensaje, en pocas palabras, sobre una sola cosa.
+- Tu agente no puede hablar con él. Cuando la revisión necesite algo que solo él sabe, se lo preguntas tú y se lo cuentas al agente. No dejes que un agente use el chat por ti.
+- La Academy guarda tu conversación con él y la envía con tu entrega.
+
+Si sigues el curso sin la Academy, pide a un compañero que haga de Tomás. Antes de empezar, esa persona decide en privado tres datos del mes que ningún archivo muestra. Solo responde a lo que le preguntes, y nada más que a eso.
+
+### Qué va en el pull request
+
+| Archivo | Qué contiene |
+| --- | --- |
+| `kb/buddy/review/checklist.md` | Tu veredicto sobre la lista de comprobación final. Menos de 2.500 caracteres. |
+| `kb/buddy/review/before-after.md` | El antes y después, rehecho. Menos de 2.500 caracteres. |
+| `kb/buddy/review/for-tomas.md` | Tu decisión sobre sus cinco afirmaciones, y qué mantener, cambiar y abandonar. Menos de 2.500 caracteres. |
+
+Estos son números inventados del equipo, así que pueden ser públicos. Tu propio plan y tus propios números nunca van en este pull request.
+
+**En tu propio repositorio:** el paso 8 empieza tus propios 30 días. Guarda esos archivos donde tu empresa lo permita.
 
 ## Pasos
 
-1. **Redacta el archivo de plan.** Abre una sesión donde viva tu base de conocimiento y pega este esqueleto:
+### 1. Lee lo que Tomás le dirá a Lena (5 minutos)
 
-   ```markdown
-   # Plan de 30 días — <repositorio>, <fecha de inicio> a <fecha de fin>
+Lee `kb/buddy/retrospective.md` y después `kb/buddy/30-day-plan.md`. La retrospectiva empieza con las cinco afirmaciones que hará. Sus archivos están como los dejó el 14 de diciembre, el día que escribió el borrador. `merged.json` se exportó después: llega hasta el 20 de diciembre.
 
-   ## Punto de partida (del laboratorio 1)
-   | Métrica | Valor | Cómo lo medí |
-   | --- | --- | --- |
+**Punto de control:** de cada una de las cinco afirmaciones sabes decir en qué número se apoya y de dónde sale ese número.
 
-   ## Semana 1 — Contexto
-   Objetivo:
-   Entregables (cada uno con cómo verificarlo):
-   Métrica:
-   Riesgos en este repositorio:
+### 2. Comprueba los entregables (15 minutos)
 
-   ## Semana 2 — Verificación y guardas
-   Objetivo:
-   Entregables (cada uno con cómo verificarlo):
-   Métrica:
-   Riesgos en este repositorio:
+Los cuatro check-ins contienen los 17 puntos de la lista de comprobación final, cada uno con la marca de Tomás: marcado, sin marcar o abandonado. Una casilla marcada es una afirmación. Para cada punto, abre la evidencia a la que apunta y decide: **done** (hecho: la evidencia lo muestra), **not shown** (no demostrado: está marcado, pero la evidencia no lo muestra), **not done** (no hecho) o **dropped with a reason** (abandonado con un motivo).
 
-   ## Semana 3 — Pistas en paralelo
-   Objetivo:
-   Entregables (cada uno con cómo verificarlo):
-   Métrica:
-   Riesgos en este repositorio:
+Dale la primera pasada a tu agente. Después compruébala tú: donde la evidencia sea la salida de un comando, lee la salida hasta el final, y donde un check-in dé una lista, compárala con la evidencia.
 
-   ## Semana 4 — Revisión y economía
-   Objetivo:
-   Entregables (cada uno con cómo verificarlo):
-   Métrica:
-   Riesgos en este repositorio:
+Escribe `kb/buddy/review/checklist.md`: una línea con los cuatro recuentos y después una tabla con una fila por cada punto que no sea un **done** sin más: el punto, la marca de Tomás, tu veredicto y la evidencia en pocas palabras.
 
-   ## Check-ins
-   Día y hora:
-   Compañero de plan:
-   ```
+**Punto de control:** los cuatro recuentos suman 17, y cada fila nombra el archivo que lo muestra.
 
-   Y escribe:
+### 3. Rehaz el antes y después (15 minutos)
 
-   ```text
-   Lee mis notas del punto de partida en <ruta>. Después lee este repositorio y
-   redacta kb/30-day-plan.md a partir del esqueleto de arriba. Las cuatro
-   semanas son: contexto, verificación y guardas, pistas en paralelo, revisión
-   y economía. Para cada semana, enumera entregables que se puedan verificar
-   con un comando o un archivo, y los riesgos propios de este repositorio
-   (tests lentos o inestables, documentación que falta, bases de datos
-   compartidas, puertos). Pregúntame lo que no puedas averiguar a partir del
-   código. No te inventes números del punto de partida.
-   ```
+La regla de la lección es mismas métricas, mismo método y misma ventana. Para cada fila de la tabla de Tomás, decide si sus dos números se pueden comparar. Con `merged.json`, pide a tu agente que calcule con un comando, para los PR del propio Tomás:
 
-   **Punto de control:** cada entregable dice cómo verificarlo, y cada fila del punto de partida dice cómo se midió. Si alguna fila no tiene método, arréglalo ya. Vas a necesitar el mismo método en la semana 4.
+- Los PR mergeados y la mediana del tiempo de ciclo en los 28 días de su plan, una ventana tan larga como la del punto de partida.
+- El retrabajo de la semana 4: los PR mergeados en esa semana que necesitaron un arreglo posterior o una reversión en los 7 días siguientes a su merge. Lee el cuerpo de los PR cuando un título sea ambiguo. Un PR posterior no siempre es un arreglo, y 7 días son 7 días.
 
-2. **Prepara los check-ins.** Crea `kb/checkins/`, reserva un bloque recurrente de 15 minutos en tu calendario y guarda la plantilla de check-in de la [lección del módulo 10](README.md#el-check-in-semanal) como `kb/checkins/week-1.md`.
+Escribe `kb/buddy/review/before-after.md`: una tabla con una fila por cada métrica de su tabla que tenga dos números, más el retrabajo: el punto de partida, el número comparable de después, el cambio, tu fuente, y si la ventana y el método coinciden. Donde los archivos no te lo puedan decir, escribe qué necesitarías saber.
 
-   **Punto de control:** `ls kb/checkins/` muestra `week-1.md`, y el evento está en tu calendario.
+**Punto de control:** cada número tiene el comando o el archivo del que sale, y has comprobado tú dos clasificaciones de retrabajo.
 
-3. **Recorre las cuatro semanas y verifica cada una con la lista de comprobación.** Avanza en el plan durante tu trabajo normal. Al final de cada semana, antes del check-in, escribe:
+### 4. Pregunta a Tomás (10 minutos)
 
-   ```text
-   Verifica los elementos de la semana N de la lista de comprobación final que
-   te pego debajo. Para cada elemento, ejecuta el comando o abre el archivo y
-   enséñame la evidencia. Marca un elemento como hecho solo si la evidencia lo
-   respalda. Enumera lo que falta, sin arreglarlo.
-   ```
+Los archivos no dicen cómo se tomó cada número, qué más pasó ese mes ni qué trabajo era. Decide qué necesitas saber para decidir sobre cada afirmación y pregúntaselo a Tomás. Lee cada respuesta antes de hacer la pregunta siguiente: una respuesta puede abrir una pregunta que no tenías. Todo lo que tu revisión tome de él cita el número de tu pregunta, contando desde la primera, por ejemplo "(Tomás, q2)".
 
-   Pega junto al prompt la lista de esa semana.
+**Punto de control:** ninguna afirmación queda apoyada en algo que hayas supuesto.
 
-   **Punto de control:** cada archivo de check-in enlaza la evidencia de los elementos que marcaste como hechos.
+### 5. Decide sobre las cinco afirmaciones (10 minutos)
 
-   ### La lista de comprobación final
+Escribe `kb/buddy/review/for-tomas.md`. Empieza con una tabla, una fila por afirmación: **holds** (se sostiene), **doesn't hold** (no se sostiene) o **can't tell** (no se puede saber), con el número y el motivo en una línea. Si otra cosa puede explicar un cambio, no se lo atribuyas al plan. Un número que empeoró es un hallazgo, no un fracaso.
 
-   **Semana 1 — Contexto**
+**Punto de control:** cada decisión cita un archivo, un comando o una respuesta de Tomás.
 
-   - [ ] `AGENTS.md` existe. Si usas Claude Code, `grep -n "@AGENTS.md" CLAUDE.md` encuentra el import.
-   - [ ] `wc -l kb/ACTIVE.md` imprime 100 o menos, con una fila por pista viva.
-   - [ ] Hay al menos tres registros de decisión de decisiones tomadas esta semana.
-   - [ ] Una sesión nueva respondió bien a "¿en qué estamos trabajando y por qué?", y su respuesta está guardada en el check-in.
-   - [ ] `git status` en la base de conocimiento está limpio al final de cada sesión.
+### 6. Mantener, cambiar y abandonar (5 minutos)
 
-   **Semana 2 — Verificación y guardas**
+En el mismo archivo, añade:
 
-   - [ ] Hay un comando de verificación documentado en `AGENTS.md` que pasa en la rama principal.
-   - [ ] Una guarda bloqueó una sesión: rompiste un test a propósito, la sesión no pudo terminar y guardaste la salida.
-   - [ ] Los niveles de permisos están configurados, y la lectura de secretos y el force-push están denegados.
-   - [ ] Al menos un fixture de test varía como varían los datos de producción.
+- **Keep** (mantener), **Change** (cambiar), **Drop** (abandonar): al menos una cosa en cada uno, con su evidencia.
+- **Eight sessions?** (¿Ocho sesiones?) Tu respuesta a lo que quiere pedirle a Lena, y de qué depende.
+- **Next 30 days** (Próximos 30 días): un compromiso que sustituya a los tres suyos, con un entregable que otra persona pueda verificar y una métrica con su método.
 
-   **Semana 3 — Pistas en paralelo**
+**Punto de control:** nada de lo que hay en Keep es algo que tu lista marcó como not shown o not done.
 
-   - [ ] Hubo 5 o más sesiones en paralelo al menos dos días, con los IDs de sesión apuntados en el check-in. O te quedaste en un nivel más bajo porque no se mantenían las señales del módulo 06, y el check-in dice qué señal fue y qué arreglaste.
-   - [ ] Cada pista viva tiene una fila en `ACTIVE.md` con su estado y su siguiente punto de control, y las pistas entregadas se han quitado.
-   - [ ] `git worktree list` al final de la semana solo muestra pistas vivas.
-   - [ ] Hay una plantilla de prompt de arranque guardada donde la próxima sesión pueda encontrarla.
-   - [ ] Se cumple la base de seguridad del módulo 09: ningún modo que se salte los permisos fuera de un sandbox, y ninguna automatización del equipo con un token personal.
+### 7. Entrega (5 minutos)
 
-   **Semana 4 — Revisión y economía**
+Abre un pull request contra tu propio `main` con tus tres archivos. En la Academy, envía su URL y escribe la reflexión. Tu conversación con Tomás va con la entrega.
 
-   - [ ] Al menos tres PR tienen declaración de intención, revisión con contexto limpio y registro de triaje. `gh pr view <número> --comments` muestra una respuesta en cada hilo de revisión.
-   - [ ] El coste por PR mergeado está calculado, con la fórmula y las fuentes de datos por escrito.
-   - [ ] Cada uno de tus tres mayores sumideros de tokens tiene un cambio aplicado.
+**Punto de control:** el pull request muestra solo tus tres archivos.
 
-4. **Toma la medición final.** Usa las mismas métricas, el mismo método y la misma duración de ventana que en el punto de partida: PR mergeados, tiempo de ciclo, minutos humanos por PR, coste por PR mergeado y retrabajo, junto a los números de sesiones y de uso. El retrabajo cuenta los PR mergeados que necesitaron un arreglo posterior o una reversión en 7 días, así que rellena esa fila una semana después de que termine la semana 4. Escribe:
+### 8. Tus propios 30 días, en privado (opcional, 30 minutos para empezar)
+
+`kb/buddy/templates/` tiene los cuatro archivos en blanco de los que partió Tomás. Cópialos en tu propia base de conocimiento.
+
+1. **Toma tu punto de partida.** Ejecuta el comando de la [ampliación del laboratorio 1](../01-from-chatbot-to-system/lab.md) para los 28 días anteriores a tu plan. Guarda el repositorio, las fechas, la cantidad de PR mergeados y la mediana del tiempo de ciclo. Apunta cómo mediste cualquier otro número que quieras comparar.
+2. **Redacta el plan.** En una sesión abierta donde vive tu base de conocimiento, escribe:
 
    ```text
-   Crea kb/retrospective.md con una tabla de antes y después:
-   Métrica | Punto de partida | Semana 4 | Cambio | Fuente | Factores de confusión.
-   Usa el mismo método que el punto de partida de kb/30-day-plan.md. Para los PR
-   mergeados ejecuta
-   el comando de la ampliación del laboratorio 1 en el mismo repo para los últimos 28 días
-   y enséñame la salida. Saca cada número de una fuente que me puedas enseñar.
-   Deja la celda vacía si no hay fuente. No estimes.
+   Read my baseline notes at <path>. Then read this repository and draft
+   kb/30-day-plan.md from kb/buddy/templates/30-day-plan.md. The four weeks
+   are: context, verification and guards, parallel tracks, review and economics.
+   For each week, list deliverables that can be verified with a command or a
+   file, and the risks specific to this repository. Ask me about anything you
+   can't find out from the code. Don't invent baseline numbers.
    ```
 
-   Rellena a mano lo que el agente no alcanza, como el uso del plan desde la página de tu cuenta y tu recuento de tiempo de espera.
+3. **Prepara los check-ins.** Pon en tu calendario un bloque de 15 minutos que se repita cada semana y busca un compañero de plan. Al final de cada semana, pide a tu agente que verifique los puntos de esa semana de la lista de comprobación final y te enseñe la evidencia, sin arreglar nada.
+4. **Cierra el mes** como acabas de cerrar el de Tomás: la misma ventana y el mismo método que tu punto de partida, el retrabajo contado una semana después de que termine la semana 4, y una sesión nueva que lea tu retrospectiva como un revisor escéptico antes que nadie.
+5. **Comparte una práctica** con el formulario "Share your practice" descrito en [CONTRIBUTING](../../../CONTRIBUTING.md).
 
-   **Punto de control:** cada celda rellena tiene una fuente, y la columna de factores de confusión no está vacía.
-
-5. **Escribe la retrospectiva.** Reorganiza `kb/retrospective.md` con esta plantilla y mueve la tabla del paso 4 a su sitio:
-
-   ```markdown
-   # Retrospectiva de 30 días — <repositorio>, <inicio> a <fin>
-
-   ## Contexto
-   - Repositorio (tipo, tamaño, lenguaje) y tamaño del equipo:
-   - Agentes y planes usados:
-   - Qué más pasó este mes que afecte a los números:
-
-   ## Antes y después
-   (la tabla del paso 4)
-
-   ## Qué cambiaron los PR
-   Una línea por PR importante: qué cambió para los usuarios o para el equipo.
-
-   ## Entregables
-   Enlaza cada entregable semanal. Marca los que abandonaste, y por qué.
-
-   ## Mantener
-
-   ## Cambiar
-
-   ## Abandonar
-
-   ## Sorpresas
-
-   ## Promociones
-   Correcciones que se convirtieron en una entrada de memoria, una regla, una skill o una guarda.
-
-   ## Costes
-   Dinero, atención, sueño.
-
-   ## Próximos 30 días
-   Tres compromisos, cada uno con una métrica.
-   1.
-   2.
-   3.
-
-   ## Una práctica para compartir
-   ```
-
-   Deja que el agente rellene **Contexto**, **Entregables** y **Promociones** a partir de tus check-ins. **Mantener**, **Cambiar**, **Abandonar**, **Sorpresas**, **Costes** y **Próximos 30 días** escríbelos tú. Ahí está el criterio.
-
-   **Punto de control:** Mantener, Cambiar y Abandonar tienen al menos un elemento cada uno, escrito con tus palabras.
-
-6. **Pon a prueba tus conclusiones en una sesión nueva.** Abre una sesión sin memoria del mes y escribe:
-
-   ```text
-   Lee kb/retrospective.md y kb/30-day-plan.md como un revisor escéptico.
-   ¿Qué conclusiones no se desprenden de los números? ¿Qué cambios podrían
-   explicarse por los factores de confusión que aparecen, o por una mezcla
-   distinta de tareas? No reescribas nada. Enumera como mucho cinco puntos.
-   ```
-
-   **Punto de control:** has matizado o cambiado al menos una conclusión, o has escrito por qué cada punto no aplica.
-
-7. **Comparte una práctica.** Escribe:
-
-   ```text
-   Redacta una aportación de "Share your practice" a partir de kb/retrospective.md
-   con: contexto, qué hice (el prompt, la regla o la guarda, literal), evidencia
-   marcada como orientativa y qué no funcionó. Quita nombres de clientes, URLs
-   internas, secretos y nombres de personas. Dame el texto; no envíes nada.
-   ```
-
-   Revisa el borrador buscando cualquier dato confidencial y envíalo tú mediante el formulario de issue descrito en [CONTRIBUTING](../../../CONTRIBUTING.es.md).
-
-   **Punto de control:** la retrospectiva enlaza la issue que abriste.
+**Punto de control:** cada entregable de tu plan dice cómo verificarlo, y cada fila de tu punto de partida dice cómo se midió.
 
 ## Cómo saber que has terminado
 
-- [ ] `kb/30-day-plan.md` existe, con una tabla del punto de partida que indica el método de cada métrica y cuatro semanas de objetivos.
-- [ ] `ls kb/checkins/` muestra cuatro archivos de check-in.
-- [ ] Cada elemento de la lista de comprobación final está marcado con evidencia, o marcado como abandonado con un motivo.
-- [ ] `kb/retrospective.md` tiene la tabla de antes y después, con una fuente para cada celda rellena.
-- [ ] Mantener, Cambiar y Abandonar los has escrito tú.
-- [ ] La prueba en una sesión nueva está hecha, y al menos una conclusión se ha revisado.
-- [ ] Has compartido una práctica, y la retrospectiva la enlaza.
-- [ ] `git status` en la base de conocimiento está limpio: todo tiene commit y push.
+- [ ] Mi veredicto sobre la lista cuenta los 17 puntos en cuatro grupos, y cada punto que no está hecho nombra su evidencia.
+- [ ] Mi antes y después usa la misma ventana y el mismo método que el punto de partida, y el retrabajo de la semana 4 está contado con su evidencia.
+- [ ] Lo que he tomado de Tomás cita el número de mi pregunta.
+- [ ] Cada una de sus cinco afirmaciones tiene una decisión con un número y un motivo.
+- [ ] Keep, Change y Drop tienen cada uno una cosa con su evidencia, y respondo si debería pasar a ocho sesiones.
+- [ ] Mi pull request contiene mis tres archivos, cada uno con menos de 2.500 caracteres.
 
 ## Reflexiona
 
-- ¿Qué capa marcó más diferencia y cuál menos? ¿Es lo que esperabas el día 1?
-- ¿Dónde tocó techo tu capacidad de revisión, y qué la limitó?
-- ¿Qué número te sorprendió? ¿Qué factor de confusión podría explicarlo?
-- ¿Qué le dirías a alguien de tu equipo que empieza este plan el lunes que viene?
-- ¿Cuál de tus prácticas debería convertirse en regla del equipo (consulta el [laboratorio 9](../09-teams-and-organizations/lab.md))?
+En la Academy, en menos de 600 caracteres: ¿cuál de las afirmaciones de Tomás te habrías creído solo con la retrospectiva, y qué te hizo cambiar de opinión?
 
 ## Para ir más allá
 
-- Vuelve a medir dentro de 30 días sin seguir el plan. ¿Se mantuvieron los números?
-- Sigue el plan a la vez que alguien de tu equipo sobre un repositorio compartido y compara tu retrospectiva con la suya.
-- Propón tu práctica más útil como cambio al acuerdo de trabajo de tu equipo del laboratorio 9.
+Los dos primeros añaden una sección a un cuarto archivo, `kb/buddy/review/extra.md`, y dan mérito. Mantenlo también por debajo de 2.500 caracteres.
+
+- **Haz que un entregable sea verdad.** Elige un punto que hayas marcado como not shown y hazlo en tu propio Shelf, en el mismo pull request: el cambio y la salida guardada que muestra que ahora se cumple ([módulo 3](../03-close-the-loop/README.md)). En `extra.md`, nombra los dos archivos.
+- **Una práctica para compartir.** Del mes de Tomás, escribe la práctica que compartirías, en las cuatro partes de la lección: el contexto, qué hizo literalmente, la evidencia marcada como orientativa y qué no funcionó.
+- **Repítelo dentro de 30 días.** Sin mérito: la Academy no puede comprobar un mes que no ve. Vuelve a medir tus propios números un mes después de terminar tu plan, cuando ya no lo estés siguiendo. ¿Se mantuvieron?

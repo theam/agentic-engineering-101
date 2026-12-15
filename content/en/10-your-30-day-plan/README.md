@@ -58,7 +58,7 @@ Module 09 isn't a week of its own. Apply its security baseline before week 3, wh
 1. **Find your baseline.** Use the [Lab 1 stretch](../01-from-chatbot-to-system/lab.md) or run it today for the 28 days before your plan. Keep PR count, median cycle time, dates and method. Add human time, cost or rework only where you have a source.
 2. **Pick one repository** you'll work in every day for the month. For the first weeks, choose one where a bad PR is an inconvenience, not an incident. If other people work in it, tell them what you're doing: you'll be adding files they'll see.
 3. **Protect time.** About 30 minutes a day of deliberate practice on top of normal work, plus 15 minutes for a weekly check-in. If you can, find a buddy doing the same plan and hold the check-ins together.
-4. **Create a plan file** where your agent can read it, for example `kb/30-day-plan.md` in a personal knowledge base or in the repository. [Lab 10](lab.md) gives you the template.
+4. **Create a plan file** where your agent can read it, for example `kb/30-day-plan.md` in a personal knowledge base or in the repository. The template is in [`practice/lab-10/templates/`](../../../practice/lab-10/templates/), and the last step of [Lab 10](lab.md) walks you through it.
 
 > [!NOTE]
 > **At The Agile Monkeys** we built the four-week follow-up of our workshop on this same plan: participants apply it to their real code and compare before/after numbers. Those numbers are indicative, not benchmarks. Their value is showing each person what changed for them.
@@ -292,6 +292,6 @@ Don't write conclusions: I'll write those.
 - [METR's task substitution analysis](https://metr.org/blog/2026-05-08-task-substitution-and-uplift/): why speedups per task overstate value.
 - [METR's 2026 uplift update](https://metr.org/blog/2026-02-24-uplift-update/): why measuring AI productivity is hard, even for researchers.
 - [Claude Code best practices](https://code.claude.com/docs/en/best-practices) and [Codex best practices](https://learn.chatgpt.com/guides/best-practices): official guidance to check your habits against.
-- [Lab 10](lab.md): the capstone checklist and the retrospective template.
+- [Lab 10](lab.md): review a finished 30-day plan, then start your own. Its [templates](../../../practice/lab-10/templates/) hold the plan, the check-in, the capstone checklist and the retrospective.
 
 Next: [Appendix — Where we are heading](../appendix/where-we-are-heading.md) (optional: the limits of this laptop-based practice and where we are taking it; you don't need it to apply this guide)

@@ -418,7 +418,7 @@ de él.
 | 1 | **Contexto** | [Lección 04](../../content/es/04-context-is-infrastructure/README.md) · [Lección 10](../../content/es/10-your-30-day-plan/README.md) | `AGENTS.md` (más un `CLAUDE.md` que lo importe, si usas Claude Code), una carpeta `kb/` con `ACTIVE.md` y tus primeros registros de decisión; haz commit de todo | La respuesta de una sesión nueva a "¿qué estamos haciendo y por qué?" |
 | 2 | **Verificación y barreras de seguridad** | [Lección 03](../../content/es/03-close-the-loop/README.md) · la parte de seguridad de la [lección 09](../../content/es/09-teams-and-organizations/README.md) | Un único comando local de "puerta"; una barrera determinista para una regla que el agente se saltó de verdad; niveles de permisos. Aplica la base de seguridad antes de la semana 3 | Un fallo que la barrera detectó y una cosa que todavía no puedes comprobar |
 | 3 | **Pistas en paralelo** | [Lección 05](../../content/es/05-decompose-into-tracks/README.md) · [Lección 06](../../content/es/06-run-sessions-in-parallel/README.md) | Cinco o más sesiones en worktrees durante al menos dos días; empieza el borrador del [laboratorio 9](../../content/es/09-teams-and-organizations/lab.md), el acuerdo de trabajo del equipo | El máximo de sesiones que sostuviste y qué se rompió primero |
-| 4 | **Revisión con agentes y economía** | [Lección 07](../../content/es/07-agents-review-agents/README.md) · [Lección 08](../../content/es/08-token-economics/README.md) | Dos revisores agentes y un registro de triaje en cada PR; coste por PR mergeado; la retrospectiva del [laboratorio 10](../../content/es/10-your-30-day-plan/lab.md) | Tu tabla de antes y después y una práctica para compartir |
+| 4 | **Revisión con agentes y economía** | [Lección 07](../../content/es/07-agents-review-agents/README.md) · [Lección 08](../../content/es/08-token-economics/README.md) | Dos revisores agentes y un registro de triaje en cada PR; coste por PR mergeado; tu propia retrospectiva (último paso del [laboratorio 10](../../content/es/10-your-30-day-plan/lab.md)) | Tu tabla de antes y después y una práctica para compartir |
 
 ### Sesión semanal (semanas 1–3, 60 minutos)
 
@@ -435,7 +435,7 @@ de él.
 | Hora | Min | Qué pasa |
 |---|---|---|
 | 0:00 | 10 | Ronda: tu antes y después en una frase |
-| 0:10 | 25 | Tríos: cada persona recorre con las otras dos la retrospectiva de su laboratorio 10 |
+| 0:10 | 25 | Tríos: cada persona recorre con las otras dos su propia retrospectiva (último paso del laboratorio 10) |
 | 0:35 | 20 | El antes y después agregado y anónimo de la sala, y lo que esos números muestran y no muestran |
 | 0:55 | 20 | Dos o tres voluntarios presentan su acuerdo de trabajo de equipo (laboratorio 9) |
 | 1:15 | 10 | Cada persona redacta una [issue de "share your practice"](https://github.com/theam/agentic-engineering-101/issues/new?template=share-your-practice.yml) |
@@ -482,8 +482,8 @@ una métrica estúpida en general» (traducción propia).
    día 2, ensaya el cálculo con números del workshop. Tienen ruido y salen de un
    proyecto de juguete. No pasa nada, porque lo que importa es el método.
 3. **Después:** la semana 4 del seguimiento, con las mismas definiciones y las
-   mismas herramientas, en la retrospectiva del
-   [laboratorio 10](../../content/es/10-your-30-day-plan/lab.md).
+   mismas herramientas, en tu propia retrospectiva (el último paso del
+   [laboratorio 10](../../content/es/10-your-30-day-plan/lab.md)).
 4. **Confianza:** el formulario de inscripción pide una autoevaluación, y las
    encuestas del día 2 y de la semana 4 la vuelven a pedir (consulta la
    [guía para facilitadores](facilitator-guide.md)).

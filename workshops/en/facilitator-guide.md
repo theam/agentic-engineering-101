@@ -894,7 +894,7 @@ Keep it under five minutes and anonymous.
 
 ### Survey at the end of week 4
 
-1. Your before/after table for the six metrics (from Lab 10).
+1. Your before/after table for the six metrics (from your own retrospective, the last step of Lab 10).
 2. Which practice stuck? Which did you drop, and why?
 3. Did quality suffer? Reverted PRs, bugs, incidents, rework.
 4. Confidence now, 1–5, on the same five skills.

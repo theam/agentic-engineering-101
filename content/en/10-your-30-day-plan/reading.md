@@ -186,17 +186,19 @@ Remove client names, secrets, internal URLs and anything your employer wouldn't 
 
 ### What lab 10 asks
 
-In lab 10 you plan, run and close the 30-day plan on your own code, during your normal work. If you can't use real code yet, compress it into four sittings of one to two hours on the practice project, one per layer: module 4's context layer, lab 3, lab 6, then labs 7 and 8 together. The numbers will be tiny, but the habit is the same.
+Lab 10 closes someone else's 30 days before you start yours. Tomás, on the Shelf team, ran this plan from 16 November to 13 December 2026. Tomorrow he shows Lena his retrospective and asks to go from six parallel sessions to eight. You are his buddy for the plan, and he asked you to read it first. His plan, his check-ins, his evidence and his retrospective come in a data pack. What he didn't write down, he knows: he is in a chat on the lab page, and your agent can't ask him.
 
-- **Draft the plan file** with an agent, from the lab's skeleton and your baseline notes. Every deliverable says how to verify it, and every baseline row says how it was measured. Parts 1 and 2.
-- **Set up the check-ins:** a kb/checkins/ folder with the template saved as week-1.md, and a recurring 15-minute event in your calendar. Part 3.
-- **Run the four weeks.** Before each check-in, have the agent verify that week's items of the lab's checklist and show the evidence for each one, then link the evidence from the check-in. In week 3, stopping below five sessions counts if the check-in says which signal didn't hold and what you fixed. Parts 2 and 3.
-- **Take the final measurement** into kb/retrospective.md: every filled cell with its source, and the confounders column not empty. Part 4.
-- **Write the retrospective** from the lab's template. The agent pre-fills the facts from your check-ins. You write what to keep, change and drop, the surprises, the costs and three commitments for the next 30 days, each with a metric. Parts 3 and 4.
-- **Challenge your conclusions** in a fresh session that reads the retrospective as a skeptical reviewer. Qualify or change at least one conclusion, or write down why each of its points doesn't apply. Part 4.
-- **Share one practice.** Have the agent draft it, read the draft for anything confidential, submit it yourself and link the issue from the retrospective. Part 4.
+- **Read the retrospective and the plan,** and name the number each of his five claims rests on. Parts 1 and 4.
+- **Check the 17 deliverables against their evidence:** done, not shown, not done, or dropped with a reason. Parts 2 and 3.
+- **Redo the before and after** with the same metrics, the same method and the same window, and count week 4's rework with a follow-up as evidence. Part 4.
+- **Ask Tomás** what the files can't tell you, and cite each answer. Part 4.
+- **Rule on the five claims:** holds, doesn't hold or can't tell, each with a number and a reason. Part 4.
+- **Tell him what to keep, change and drop,** answer whether he should go to eight sessions, and give him one commitment for the next 30 days, with a deliverable and a metric. Parts 3 and 4.
+- **Hand in a pull request** with your three review files.
 
-It's done when all of that is in place, with four check-in files, every checklist item checked with evidence or marked as dropped with a reason, and everything in the knowledge base committed and pushed.
+It's done when your checklist verdict counts the 17 items, your before and after uses the baseline's window and method, what you took from Tomás cites your question, each claim has a ruling, and Keep, Change and Drop each have an item with evidence. Tomás's numbers are invented, so they can be public.
+
+The lab's last step starts your own 30 days on your own code, in private, from the templates Tomás started from: the plan, the weekly check-in, the capstone checklist and the retrospective. If you can't use real code yet, compress the plan into four sittings of one to two hours on the practice project, one per layer: module 4's context layer, lab 3, lab 6, then labs 7 and 8 together. The numbers will be tiny, but the habit is the same.
 
 ### Key points
 

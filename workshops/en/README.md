@@ -393,7 +393,7 @@ not instead of it.
 | 1 | **Context** | [Lesson 04](../../content/en/04-context-is-infrastructure/README.md) · [Lesson 10](../../content/en/10-your-30-day-plan/README.md) | `AGENTS.md` (plus a `CLAUDE.md` that imports it, if you use Claude Code), a `kb/` with `ACTIVE.md` and your first decision records; commit them | A fresh session's answer to "what are we doing and why?" |
 | 2 | **Verification and guards** | [Lesson 03](../../content/en/03-close-the-loop/README.md) · the security part of [lesson 09](../../content/en/09-teams-and-organizations/README.md) | A single local "gate" command; one deterministic guard for a rule the agent actually missed; permission tiers. Apply the security baseline before week 3 | One failure the guard caught, and one thing you can't check yet |
 | 3 | **Parallel tracks** | [Lesson 05](../../content/en/05-decompose-into-tracks/README.md) · [Lesson 06](../../content/en/06-run-sessions-in-parallel/README.md) | Five or more sessions in worktrees on at least two days; start the draft of [Lab 9](../../content/en/09-teams-and-organizations/lab.md), the team working agreement | The most sessions you sustained, and what broke first |
-| 4 | **Agent review and economics** | [Lesson 07](../../content/en/07-agents-review-agents/README.md) · [Lesson 08](../../content/en/08-token-economics/README.md) | Two agent reviewers and a triage ledger on every PR; cost per merged PR; the [Lab 10](../../content/en/10-your-30-day-plan/lab.md) retrospective | Your before/after table and one practice to share |
+| 4 | **Agent review and economics** | [Lesson 07](../../content/en/07-agents-review-agents/README.md) · [Lesson 08](../../content/en/08-token-economics/README.md) | Two agent reviewers and a triage ledger on every PR; cost per merged PR; your own retrospective ([Lab 10](../../content/en/10-your-30-day-plan/lab.md), last step) | Your before/after table and one practice to share |
 
 ### Weekly check-in (weeks 1–3, 60 minutes)
 
@@ -410,7 +410,7 @@ not instead of it.
 | Time | Min | What happens |
 |---|---|---|
 | 0:00 | 10 | Round: your before/after in one sentence |
-| 0:10 | 25 | Trios: walk each other through your Lab 10 retrospective |
+| 0:10 | 25 | Trios: walk each other through your own retrospective (Lab 10, last step) |
 | 0:35 | 20 | The room's anonymous aggregate before/after, and what those numbers do and don't show |
 | 0:55 | 20 | Two or three volunteers present their team working agreement (Lab 9) |
 | 1:15 | 10 | Everyone drafts one ["share your practice" issue](https://github.com/theam/agentic-engineering-101/issues/new?template=share-your-practice.yml) |
@@ -456,8 +456,8 @@ metric in general".
    rehearses the calculation with workshop numbers. They are noisy and come from
    a toy project. That's fine, because the point is the method.
 3. **After:** week 4 of the follow-up, with the same definitions and the same
-   tools, in the [Lab 10](../../content/en/10-your-30-day-plan/lab.md)
-   retrospective.
+   tools, in your own retrospective (the last step of
+   [Lab 10](../../content/en/10-your-30-day-plan/lab.md)).
 4. **Confidence:** the registration form asks for a self-rating, and the Day 2
    and week 4 surveys ask again (see the [facilitator guide](facilitator-guide.md)).
 
