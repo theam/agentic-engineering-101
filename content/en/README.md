@@ -44,7 +44,7 @@ plus a lab (`lab.md`). Times are for self-paced study.
 
 | # | Lesson | Lab | Time | Level |
 |---|---|---|---|---|
-| 09 | [Teams and organizations](09-teams-and-organizations/README.md): shared practice, gates, security, open questions | [Write your team's working agreement](09-teams-and-organizations/lab.md) | 55 + 60 min | advanced |
+| 09 | [Teams and organizations](09-teams-and-organizations/README.md): shared practice, gates, security, open questions | [One page the team works by](09-teams-and-organizations/lab.md) | 55 + 75 min | advanced |
 | 10 | [Your 30-day plan](10-your-30-day-plan/README.md): four weeks on your own code | [Capstone: four weeks on your own code](10-your-30-day-plan/lab.md) | 35 + 90 min, then four weeks | intermediate |
 
 ## Reference
