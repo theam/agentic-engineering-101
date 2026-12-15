@@ -23,7 +23,7 @@ First you find out how the team runs agents today, and you map the **lethal trif
 
 ### Lena
 
-Lena leads the Shelf team, as in earlier labs. She is in **Ask Lena**, on this lab's page in the Academy, just above the hand-in.
+Lena leads the Shelf team, as in earlier labs. Tomás and Priya are the other two people on it. She is in **Ask Lena**, on this lab's page in the Academy, just above the hand-in.
 
 - She knows how the team is really set up. She answers only what you ask, briefly.
 - Ask one question per message, in a few words.
@@ -39,6 +39,8 @@ If you're following the course without the Academy, ask a colleague to play Lena
 | `docs/agent-inventory.md` | Every agent and automation the team runs, the lethal trifecta for each, and the change for any row with three "yes". Under 2,500 characters. |
 | `docs/agentic-working-agreement.md` | The agreement: board and gates, review and merge, security, disclosure. Every rule says what enforces it. Under 2,500 characters. |
 | `docs/asks.md` | One decision you need from Lena, asked well. Under 1,000 characters. |
+
+`wc -m docs/*.md` counts the characters.
 
 This is an invented team, so it can be public. What you find out about a real team never goes in a public pull request.
 
@@ -70,7 +72,7 @@ Do not propose changes yet.
 
 ### 3. Find out what the files don't show (10 minutes)
 
-The unknowns are Lena's. Ask her, one at a time, and tell your agent what she says. Number your questions in your notes: your files cite them, for example "(Lena, q2)".
+The unknowns are Lena's. Ask her, one at a time, and tell your agent what she says. Number your questions in the order you ask them: your files cite them, for example "(Lena, q2)".
 
 The inventory covers the people too. An agent session that a person runs is an agent the team runs.
 
@@ -100,6 +102,8 @@ humans move cards, accept plans and merge. For each option list the columns,
 who acts in each, what a card needs to leave it, and how we tell "PR still in
 CI" apart from "PR ready for a human". Recommend one. Don't write the agreement yet.
 ```
+
+The team's board has four columns today. Yours can add columns or rename them.
 
 **Checkpoint:** you picked an option and can say why in one sentence. Check it against the six cards in `kb/team/board.md`: which of them would it have stopped, and where?
 
@@ -144,11 +148,13 @@ Some of what the agreement needs isn't yours to decide. Pick the decision that b
 # Asks
 
 ## 1. <the decision, in one line>
-- Need: <the question, your options and the one you recommend>
+- Need: <the question, your options as (a), (b), (c), and the one you recommend>
 - Why now: <what it blocks>
 - Meanwhile: <what the team does until she answers>
 - Status: open, asked on YYYY-MM-DD
 ```
+
+You don't send this in the chat. It stays in the file, for Lena to answer after the lab.
 
 **Checkpoint:** someone who reads only this file can answer with one letter.
 
@@ -156,7 +162,7 @@ Some of what the agreement needs isn't yours to decide. Pick the decision that b
 
 Open a pull request against your own `main` with your three files. In Academy, submit its URL and write the reflection. Your conversation with Lena goes with it.
 
-**Checkpoint:** the pull request shows only your three files.
+**Checkpoint:** the pull request shows only your three files, plus the Stretch files if you did them.
 
 ### 9. Your own team, in private (optional, 20 minutes)
 
@@ -171,7 +177,7 @@ Run steps 2 to 4 on a repository your team really uses. Check the unknowns with 
 - [ ] In the agreement's board, agents act in two columns only, a human is assigned before an agent starts, and humans accept plans and merge.
 - [ ] Every rule in sections 2 to 4 of the agreement says what enforces it, and none is contradicted by how the team is set up today.
 - [ ] `docs/asks.md` asks Lena for one decision, with options, a recommendation, why now and what happens meanwhile.
-- [ ] My pull request holds my three files, inside their limits, and nothing about a real team.
+- [ ] My pull request holds my three files, inside their limits, plus the Stretch files if I did them, and nothing about a real team.
 
 ## Reflect
 
@@ -179,7 +185,7 @@ In the Academy, under 600 characters: which answer from Lena changed the agreeme
 
 ## Stretch
 
-The first two each add a section to `docs/agreement-stretch.md` and earn merit. Merit counts only when your agreement stands on everything Lena knows that the files don't show. Keep that file under 2,500 characters.
+The first two each add a section to `docs/agreement-stretch.md` and earn merit. Merit counts only when the agreement stands on what Lena told you. Keep that file under 2,500 characters.
 
 - **Turn one rule into a guard.** Pick the rule that is most likely to be forgotten and that a program can check. Write the smallest deterministic check for it, with a test, and commit both in the same pull request. In the section **Guard**, give the command and paste what it printed when it failed on a bad example and when it passed on a good one.
 - **Attack it from a fresh session.** A session that didn't write the agreement reads it as a skeptical senior engineer who just joined: the three rules most likely to be ignored, any contradiction between rules, and one gap an attacker could use. In the section **Attack**, give each finding a verdict, `FIX_NOW`, `DEFER_TO_ISSUE` or `DISCARD`, with one line of reasoning, and apply the `FIX_NOW` items. Security gaps are never discarded.

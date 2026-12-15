@@ -23,7 +23,7 @@ Primero averiguas cómo ejecuta hoy el equipo sus agentes y mapeas la **trifecta
 
 ### Lena
 
-Lena lidera el equipo de Shelf, como en los laboratorios anteriores. Está en **Ask Lena** (Pregúntale a Lena), en la página de este laboratorio en la Academy, justo encima de la entrega.
+Lena lidera el equipo de Shelf, como en los laboratorios anteriores. Tomás y Priya son las otras dos personas del equipo. Lena está en **Ask Lena** (Pregúntale a Lena), en la página de este laboratorio en la Academy, justo encima de la entrega.
 
 - Sabe cómo está montado de verdad el equipo. Responde solo a lo que le preguntas, y con brevedad.
 - Haz una pregunta por mensaje, en pocas palabras.
@@ -39,6 +39,8 @@ Si sigues el curso sin la Academy, pide a un compañero que haga de Lena. Antes 
 | `docs/agent-inventory.md` | Cada agente y automatización que ejecuta el equipo, la trifecta letal de cada uno y el cambio para toda fila con tres "yes". Menos de 2.500 caracteres. |
 | `docs/agentic-working-agreement.md` | El acuerdo: tablero y puntos de control, revisión y merge, seguridad, declaración. Cada regla dice qué la hace cumplir. Menos de 2.500 caracteres. |
 | `docs/asks.md` | Una decisión que necesitas de Lena, pedida bien. Menos de 1.000 caracteres. |
+
+`wc -m docs/*.md` cuenta los caracteres.
 
 Es un equipo inventado, así que puede ser público. Lo que averigües sobre un equipo real nunca va en un pull request público.
 
@@ -70,7 +72,7 @@ Do not propose changes yet.
 
 ### 3. Averigua lo que los archivos no muestran (10 minutos)
 
-Los "unknown" son de Lena. Pregúntaselos de uno en uno y cuéntale a tu agente lo que responde. Numera tus preguntas en tus notas: tus archivos las citan, por ejemplo "(Lena, q2)".
+Los "unknown" son de Lena. Pregúntaselos de uno en uno y cuéntale a tu agente lo que responde. Numera tus preguntas en el orden en que las haces: tus archivos las citan, por ejemplo "(Lena, q2)".
 
 El inventario incluye también a las personas. Una sesión de agente que ejecuta una persona es un agente que ejecuta el equipo.
 
@@ -100,6 +102,8 @@ humans move cards, accept plans and merge. For each option list the columns,
 who acts in each, what a card needs to leave it, and how we tell "PR still in
 CI" apart from "PR ready for a human". Recommend one. Don't write the agreement yet.
 ```
+
+El tablero del equipo tiene hoy cuatro columnas. El tuyo puede añadir columnas o cambiarles el nombre.
 
 **Punto de control:** elegiste una opción y sabes decir por qué en una frase. Contrástala con las seis tarjetas de `kb/team/board.md`: ¿cuáles habría frenado y dónde?
 
@@ -144,11 +148,13 @@ Parte de lo que necesita el acuerdo no te toca decidirlo a ti. Elige la decisió
 # Asks
 
 ## 1. <the decision, in one line>
-- Need: <the question, your options and the one you recommend>
+- Need: <the question, your options as (a), (b), (c), and the one you recommend>
 - Why now: <what it blocks>
 - Meanwhile: <what the team does until she answers>
 - Status: open, asked on YYYY-MM-DD
 ```
+
+Esto no se envía por el chat. Se queda en el archivo, para que Lena lo responda después del laboratorio.
 
 **Punto de control:** alguien que lea solo este archivo puede responder con una letra.
 
@@ -156,7 +162,7 @@ Parte de lo que necesita el acuerdo no te toca decidirlo a ti. Elige la decisió
 
 Abre un pull request contra tu propio `main` con tus tres archivos. En la Academy, envía su URL y escribe la reflexión. Tu conversación con Lena va con ella.
 
-**Punto de control:** el pull request muestra solo tus tres archivos.
+**Punto de control:** el pull request muestra solo tus tres archivos, más los del Stretch si los hiciste.
 
 ### 9. Tu propio equipo, en privado (opcional, 20 minutos)
 
@@ -171,7 +177,7 @@ Haz los pasos 2 a 4 en un repositorio que tu equipo use de verdad. Comprueba los
 - [ ] En el tablero del acuerdo, los agentes actúan solo en dos columnas, se asigna a una persona antes de que empiece un agente y las personas aceptan los planes y mergean.
 - [ ] Cada regla de las secciones 2 a 4 del acuerdo dice qué la hace cumplir, y ninguna la contradice cómo está montado hoy el equipo.
 - [ ] `docs/asks.md` pide a Lena una decisión, con opciones, una recomendación, por qué ahora y qué pasa mientras tanto.
-- [ ] Mi pull request contiene mis tres archivos, dentro de sus límites, y nada sobre un equipo real.
+- [ ] Mi pull request contiene mis tres archivos, dentro de sus límites, más los del Stretch si los hice, y nada sobre un equipo real.
 
 ## Reflexiona
 
@@ -179,7 +185,7 @@ En la Academy, en menos de 600 caracteres: ¿qué respuesta de Lena cambió más
 
 ## Para ir más allá
 
-Los dos primeros añaden una sección a `docs/agreement-stretch.md` y dan mérito. El mérito solo cuenta si tu acuerdo se sostiene con todo lo que Lena sabe y los archivos no muestran. Mantén ese archivo por debajo de 2.500 caracteres.
+Los dos primeros añaden una sección a `docs/agreement-stretch.md` y dan mérito. El mérito solo cuenta si el acuerdo se sostiene con lo que Lena te dijo. Mantén ese archivo por debajo de 2.500 caracteres.
 
 - **Convierte una regla en una guarda.** Elige la regla que más probablemente se olvide y que un programa pueda comprobar. Escribe la comprobación determinista más pequeña para ella, con un test, y haz commit de ambos en el mismo pull request. En la sección **Guard**, da el comando y pega lo que imprimió cuando falló con un mal ejemplo y cuando pasó con uno bueno.
 - **Atácalo desde una sesión nueva.** Una sesión que no escribió el acuerdo lo lee como un ingeniero senior escéptico que acaba de llegar: las tres reglas con más probabilidad de ignorarse, cualquier contradicción entre reglas y un hueco que podría usar un atacante. En la sección **Attack**, da a cada hallazgo un veredicto, `FIX_NOW`, `DEFER_TO_ISSUE` o `DISCARD`, con una línea de razonamiento, y aplica los `FIX_NOW`. Los huecos de seguridad nunca se descartan.
