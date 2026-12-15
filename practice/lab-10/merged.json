@@ -536,7 +536,7 @@
     "number": 388,
     "title": "Fix `--year` counting a book finished on 1 January twice (regression from #382)",
     "author": {
-      "login": "tomas-ferrer"
+      "login": "lena-ortiz"
     },
     "headRefName": "fix-year-boundary",
     "additions": 14,
@@ -549,7 +549,7 @@
     "number": 389,
     "title": "Fix `shelf add` exit code after the parser refactor (regression from #373)",
     "author": {
-      "login": "tomas-ferrer"
+      "login": "lena-ortiz"
     },
     "headRefName": "fix-add-exit-code",
     "additions": 22,

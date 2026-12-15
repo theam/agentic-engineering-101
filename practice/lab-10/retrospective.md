@@ -12,7 +12,7 @@ Draft. Tomás Ferrer, 14 December 2026. I show it to Lena after you've read it.
 
 ## Context
 
-- Repository (kind, size, language) and team size: Shelf, a Python CLI. Two of us.
+- Repository (kind, size, language) and team size: Shelf, a Python CLI. Three of us.
 - Agents and plans used: one coding agent on my own plan. The review bot runs on the team's API key.
 - What else happened this month that affects the numbers: the conference on 26 and 27 November.
 
