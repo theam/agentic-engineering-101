@@ -187,7 +187,7 @@ Por orden de merge:
 
 - **S2, S3, S4 y S5 hacen merge en cualquier momento.** Añaden archivos. S5 también añade un método al código de almacenamiento, lejos de las líneas que cambian C1 y C2.
 - **S1 y S6 hacen merge antes que C1.**
-- **C1 hace merge antes que C2,** si es la decisión que apuntaste en el lab 4.
+- **C1 hace merge antes que C2,** si es la decisión que apuntes en el lab 5.
 - **S7 espera a su discusión.**
 
 ### Ordena por valor
@@ -261,17 +261,9 @@ El paquete lo escribe el agente, porque tiene el contexto. Tú lees dos seccione
 
 ### Qué pide el lab 5
 
-El lab 5 convierte las nueve issues de práctica de Shelf en issues de GitHub, pistas y prompts de arranque para tres pistas que el lab 6 ejecuta a la vez. Partes de tu copia de Shelf en GitHub, con main limpio. Se recomienda el lab 4, porque apuntó tu decisión sobre C1 y C2. Sin él, tomas la decisión durante este lab.
+Planificarás tres pistas de Shelf. Encuentra la conexión entre las etiquetas y las versiones del archivo, elige un orden de merge y sigue un libro guardado entre merges. Muestra qué tiene que conservar el segundo cambio y cómo podría comprobarlo una sesión nueva.
 
-- **Crea las issues.** El agente espera tu OK antes de crear nada, porque crear issues es una acción hacia fuera y la puerta eres tú, como en el módulo 03.
-- **Encuentra los solapamientos antes de planificar.** El agente lee el código y las issues y encuentra los solapamientos, también el de C1 y C2. Tú compruebas una de sus afirmaciones contra el código. Parte 3.
-- **Aplica la decisión que ya tomaste.** El agente añade una sección de Coordinación a C1 y C2, y después vuelve a leer las dos, porque una escritura no está hecha hasta que la has vuelto a leer. Partes 2 y 4.
-- **Agrupa en pistas y planifica los merges.** Un archivo de pistas con los archivos de cada pista, el orden de merge y puntuaciones de prioridad que defenderías. Partes 3 y 4.
-- **Escribe prompts de arranque para tres pistas:** una para S4 y S5, hechas una detrás de otra con un PR cada una, otra para C1 y otra para C2. Cada sesión del lab 6 tiene que poder arrancar sin preguntarte nada. Parte 5.
-- **Prueba uno en frío.** Una sesión nueva lee el prompt de la pista que hace merge en segundo lugar y enumera lo que todavía necesitaría preguntar. Cada pregunta es un hueco en tu prompt. Parte 5.
-- **Haz commit del plan,** para que lo encuentren las sesiones del lab 6.
-
-Está terminado cuando cada entrada del catálogo tiene exactamente una issue, S7 no tiene plan de implementación, todo tiene push, y el prompt de la pista que hace merge en segundo lugar pasó la prueba en frío.
+Shelf también tiene una usuaria que el código no muestra: Nadia, que dirige el club de lectura que abrió S7. Pregúntale lo que el código no te dice, y deja que sus respuestas den forma al plan. Pon el plan, la decisión y los tres prompts de arranque en un PR de planificación. Entrega el PR y explica qué costaría invertir el orden. Haz merge del plan revisado antes del lab 6.
 
 ### Ideas clave
 

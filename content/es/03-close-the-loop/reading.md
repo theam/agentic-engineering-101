@@ -228,8 +228,9 @@ Codex admite el mismo hook, en su propio archivo de configuración. Solo ejecuta
 
 - **Instalas la puerta a mano, no con el agente.** En ese momento los tests están en rojo a propósito. Un agente que creara la puerta quedaría bloqueado por ella en ese mismo turno. Por el mismo motivo, cierras la sesión que escribió los tests en rojo antes de instalar la puerta.
 - **Haces fallar la puerta antes de fiarte de ella.** Le pasas al script un evento de parada falso y lees el código de salida: 2 en tu rama con los tests en rojo, 0 en main.
-- **Le dices al agente que no ejecute los tests.** Es a propósito, para que la puerta tenga algo que detectar. Cuenta cuántas veces bloquea al agente. Si el agente acierta a la primera, la puerta se queda callada, y eso también es correcto.
+- **Le dices al agente que no ejecute los tests.** Es a propósito, para que la puerta tenga algo que detectar. Cuenta cuántas veces bloquea al agente. Si la puerta se queda callada en la primera parada, lo más probable es que el agente haya leído los tests: apartas el cambio y le das la misma tarea a una sesión nueva, hasta que veas un bloqueo.
 - **Tres commits separados:** los tests en rojo, la puerta y después el código. El historial demuestra que el agente nunca tocó los tests. Después haces tú el merge del pull request, y todos los labs siguientes heredan la puerta.
+- **Construyes una segunda guarda a partir de una regla que solo conoce el equipo.** Lena, que lidera el equipo de Shelf, conoce una regla que los agentes se saltan una y otra vez, por qué existe y qué debería hacer un agente en su lugar. Tu agente no puede preguntarle: lo haces tú, y el mensaje de la guarda lleva sus respuestas al siguiente agente que rompa la regla.
 
 ### Ideas clave
 
@@ -395,8 +396,9 @@ Has terminado cuando:
 - **Los tests pasan,** y hay más que al empezar.
 - **La rama tiene tres commits:** los tests en rojo, la puerta y el código.
 - **El agente nunca cambió los tests.**
-- **Viste la puerta bloquear,** a mano y al menos una vez con el agente, salvo que acertara a la primera.
+- **Viste la puerta bloquear,** a mano y al menos una vez con el agente.
 - **Sin el código nuevo, los tests fallan.**
+- **El registro propio de la puerta está en el pull request,** sin tocar a mano, con una sesión que bloqueó y luego dejó pasar.
 
 La parte 2 prepara los tests. La parte 3, la puerta.
 

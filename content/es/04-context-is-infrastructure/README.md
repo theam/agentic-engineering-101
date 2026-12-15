@@ -504,6 +504,6 @@ coincidan. Después, espera.
 - [OpenAI: Harness engineering](https://openai.com/index/harness-engineering/) — un `AGENTS.md` corto como mapa hacia un directorio de documentación estructurado.
 - [Peter Steinberger: Just Talk To It](https://steipete.me/posts/just-talk-to-it) — los argumentos a favor de un archivo de instrucciones largo escrito por el agente.
 - [Mitchell Hashimoto: My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey) — convertir cada error del agente en parte del arnés.
-- [Laboratorio 4: dale memoria al proyecto](lab.md) — crea `AGENTS.md`, `ACTIVE.md` y un registro de decisión para el proyecto de prácticas, y compara una sesión nueva con y sin ellos.
+- [Laboratorio 4 — La reunión que se cortó](lab.md): la grabación de una reunión sobre C1 y C2 se corta antes de que se decida nada. Pregunta a alguien que estuvo, actualiza la base de conocimiento para que la siguiente sesión crea lo que es verdad, y propón los cambios del backlog para que los apruebe el equipo.
 
 Siguiente: [5. Divide el trabajo en pistas](../05-decompose-into-tracks/README.md)

@@ -25,7 +25,7 @@ ritmo.
 
 | # | Lección | Laboratorio | Tiempo | Nivel |
 |---|---|---|---|---|
-| 04 | [El contexto es infraestructura](04-context-is-infrastructure/README.md): archivos de instrucciones, base de conocimiento, memoria | [Dale memoria al proyecto](04-context-is-infrastructure/lab.md) | 55 + 45 min | intermedio |
+| 04 | [El contexto es infraestructura](04-context-is-infrastructure/README.md): archivos de instrucciones, base de conocimiento, memoria | [La reunión que se cortó](04-context-is-infrastructure/lab.md) | 55 + 55 min | intermedio |
 
 ## Ciclo externo: muchas pistas en paralelo
 
@@ -39,7 +39,7 @@ ritmo.
 
 | # | Lección | Laboratorio | Tiempo | Nivel |
 |---|---|---|---|---|
-| 08 | [Economía de tokens](08-token-economics/README.md): coste por PR mergeado, desperdicio, elección de modelo, medición | [Tu coste por PR mergeado y tus principales sumideros de tokens](08-token-economics/lab.md) | 45 + 60 min | avanzado |
+| 08 | [Economía de tokens](08-token-economics/README.md): coste por PR mergeado, desperdicio, elección de modelo, medición | [Lo que compró una semana](08-token-economics/lab.md) | 45 + 60 min | avanzado |
 
 ## Más allá de una persona
 

@@ -149,8 +149,8 @@ participantes.
 
 Prepáralo una vez a partir de tu propio recorrido y reutilízalo:
 
-- Un `AGENTS.md`, un `kb/ACTIVE.md` y un registro de decisión de referencia para
-  el proyecto de práctica (de tu laboratorio 4).
+- Un registro de decisión de referencia sobre C1 y C2, `D-0001`, para el
+  proyecto de práctica (de tu laboratorio 5).
 - Una barrera de seguridad (guardrail) que funcione (de tu laboratorio 3).
 - Tres prompts de arranque (kickoff prompts) para el laboratorio 6 (de tu
   laboratorio 5), uno por pista: pista A (S4 y S5), pista B (C1) y pista C (C2),
@@ -161,10 +161,10 @@ Prepáralo una vez a partir de tu propio recorrido y reutilízalo:
 Comparte las piezas en el chat de la sala o en un documento compartido cuando
 alguien se quede atrás. Las issues S1–S6 son independientes, así que quien no
 termine un laboratorio puede empezar el siguiente desde donde esté: los
-laboratorios dicen adónde va una issue que siga abierta. Solo dos pasos dependen
-de un resultado anterior. El laboratorio 5 reutiliza el registro de la decisión
-sobre C1 y C2 del laboratorio 4, y el inicio del día 2 necesita las issues y los
-prompts de arranque del laboratorio 5. El kit cubre los dos.
+laboratorios dicen adónde va una issue que siga abierta. Solo un paso depende de
+un resultado anterior: el inicio del día 2 necesita las issues del laboratorio 5,
+su registro de la decisión sobre C1 y C2 y sus prompts de arranque. El kit lo
+cubre.
 
 ## Señales y comentarios en la sala
 
@@ -366,7 +366,7 @@ esto funciona, o de que no funciona?"
 **Bloque:** día 1, 11:30–12:45 (demo de 20 minutos, laboratorio de 55 minutos).
 
 **Demo:** usa S7, la petición vaga a propósito, solo para la discusión, así no
-resuelves S3, que es el laboratorio:
+tocas la petición de la lectora, que es el laboratorio:
 
 ```text
 Vamos a discutir la issue S7 antes de construir nada: "Haz que shelf sea más
@@ -402,11 +402,14 @@ tiene contexto. Revisa la intención (el plan) antes de revisar líneas.*
 - **Un participante no puede juzgar el Python.** Ponlo en pareja, y que pida al
   agente que explique el diff en lenguaje llano y enseñe el test que lo
   demuestra.
-- **Los tests de S3 dependen de la fecha de hoy.** Los tests de "libros
-  terminados este año" que construyen sus datos con el reloj real pasan hoy y
-  pueden fallar el 1 de enero. Pregunta a la sala: "¿Este test seguiría pasando
-  el año que viene?" Después haz que el agente fije la fecha en el test en lugar
-  de leer el reloj.
+- **El agente rellena por su cuenta los huecos de la petición de la lectora.**
+  No les digas qué preguntarle. Pregunta: "¿Qué línea de tu plan depende de algo
+  que solo sabe la lectora? ¿Te lo dijo ella o lo supuso el agente?"
+- **Los participantes preguntan a la lectora por el código.** Ella no programa.
+  Que le pregunten por sus libros y por cómo lee.
+- **La sala no usa la Academy.** Haz tú de lectora. Antes del laboratorio, lee
+  la petición y su estantería, y decide en privado cómo respondería a lo que la
+  petición deja abierto. Después responde solo lo que te pregunten.
 
 **Pregunta a la sala:** "¿Dónde corregiste al agente, y esa corrección podría
 haber ido al contexto?"
