@@ -974,7 +974,7 @@ Que dure menos de cinco minutos y sea anónima.
 
 ### Encuesta al final de la semana 4
 
-1. Tu tabla de antes y después de las seis métricas (del laboratorio 10).
+1. Tu tabla de antes y después de las seis métricas (de tu propia retrospectiva, el último paso del laboratorio 10).
 2. ¿Qué práctica se ha quedado? ¿Cuál abandonaste, y por qué?
 3. ¿Se resintió la calidad? PR revertidos, bugs, incidencias, retrabajo.
 4. Confianza ahora, de 1 a 5, en las mismas cinco habilidades.

@@ -186,17 +186,19 @@ Quita nombres de clientes, secretos, URL internas y cualquier cosa que tu empres
 
 ### Qué pide el lab 10
 
-En el lab 10 planificas, haces y cierras el plan de 30 días en tu propio código, durante tu trabajo normal. Si todavía no puedes usar código real, comprímelo en cuatro ratos de una a dos horas en el proyecto de práctica, uno por capa: la capa de contexto del módulo 4, el lab 3, el lab 6 y, por último, los labs 7 y 8 juntos. Las cifras serán mínimas, pero el hábito es el mismo.
+El lab 10 cierra los 30 días de otra persona antes de que empieces los tuyos. Tomás, del equipo de Shelf, siguió este plan del 16 de noviembre al 13 de diciembre de 2026. Mañana le enseña su retrospectiva a Lena y le pide pasar de seis sesiones en paralelo a ocho. Tú eres su compañero de plan y te ha pedido que la leas antes. Su plan, sus check-ins, su evidencia y su retrospectiva vienen en un paquete de datos. Lo que no dejó escrito lo sabe él: está en un chat en la página del lab, y tu agente no puede preguntarle.
 
-- **Redacta el fichero del plan** con un agente, a partir del esqueleto del lab y de tus notas del punto de partida. Cada entregable dice cómo verificarlo, y cada fila del punto de partida dice cómo se midió. Partes 1 y 2.
-- **Prepara los check-ins:** una carpeta kb/checkins/ con la plantilla guardada como week-1.md, y un evento recurrente de 15 minutos en tu calendario. Parte 3.
-- **Haz las cuatro semanas.** Antes de cada check-in, pide al agente que verifique los puntos de esa semana de la lista del lab y que enseñe las pruebas de cada uno, y enlaza esas pruebas desde el check-in. En la semana 3, quedarte por debajo de cinco sesiones cuenta si el check-in dice qué señal no se mantuvo y qué arreglaste. Partes 2 y 3.
-- **Toma la medición final** en kb/retrospective.md: cada celda rellena con su fuente, y la columna de factores de confusión no vacía. Parte 4.
-- **Escribe la retrospectiva** con la plantilla del lab. El agente rellena los hechos a partir de tus check-ins. Tú escribes qué mantener, qué cambiar y qué abandonar, las sorpresas, los costes y tres compromisos para los próximos 30 días, cada uno con una métrica. Partes 3 y 4.
-- **Pon a prueba tus conclusiones** en una sesión nueva que lea la retrospectiva como un revisor escéptico. Matiza o cambia al menos una conclusión, o escribe por qué cada uno de sus puntos no se aplica. Parte 4.
-- **Comparte una práctica.** Pide al agente un borrador, léelo buscando cualquier cosa confidencial, envíalo tú y enlaza la issue desde la retrospectiva. Parte 4.
+- **Lee la retrospectiva y el plan,** y di en qué número se apoya cada una de sus cinco afirmaciones. Partes 1 y 4.
+- **Comprueba los 17 entregables con su evidencia:** hecho, no demostrado, no hecho o abandonado con un motivo. Partes 2 y 3.
+- **Rehaz el antes y después** con las mismas métricas, el mismo método y la misma ventana, y cuenta el retrabajo de la semana 4 con un PR posterior como evidencia. Parte 4.
+- **Pregunta a Tomás** lo que los archivos no te pueden decir, y cita cada respuesta. Parte 4.
+- **Decide sobre las cinco afirmaciones:** se sostiene, no se sostiene o no se puede saber, cada una con un número y un motivo. Parte 4.
+- **Dile qué mantener, cambiar y abandonar,** responde si debería pasar a ocho sesiones y dale un compromiso para los próximos 30 días, con un entregable y una métrica. Partes 3 y 4.
+- **Entrega un pull request** con tus tres archivos de revisión.
 
-Está hecho cuando todo eso está en su sitio, con cuatro ficheros de check-in, cada punto de la lista marcado con sus pruebas o como abandonado con un motivo, y todo lo de la base de conocimiento con commit y push.
+Está hecho cuando tu veredicto sobre la lista cuenta los 17 puntos, tu antes y después usa la ventana y el método del punto de partida, lo que has tomado de Tomás cita tu pregunta, cada afirmación tiene una decisión, y Keep, Change y Drop tienen cada uno una cosa con su evidencia. Los números de Tomás son inventados, así que pueden ser públicos.
+
+El último paso del lab empieza tus propios 30 días en tu propio código, en privado, con las plantillas de las que partió Tomás: el plan, el check-in semanal, la lista de comprobación final y la retrospectiva. Si todavía no puedes usar código real, comprime el plan en cuatro ratos de una a dos horas en el proyecto de práctica, uno por capa: la capa de contexto del módulo 4, el lab 3, el lab 6 y, por último, los labs 7 y 8 juntos. Las cifras serán mínimas, pero el hábito es el mismo.
 
 ### Ideas clave
 

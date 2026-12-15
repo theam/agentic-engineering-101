@@ -58,7 +58,7 @@ El módulo 09 no tiene semana propia. Aplica su base de seguridad antes de la se
 1. **Recupera tu punto de partida.** Usa la [ampliación del laboratorio 1](../01-from-chatbot-to-system/lab.md) o hazla hoy para los 28 días anteriores al plan. Guarda cantidad de PR, mediana de tiempo de ciclo, fechas y método. Añade tiempo humano, coste o retrabajo cuando tengas una fuente.
 2. **Elige un repositorio** en el que vayas a trabajar todos los días durante el mes. Para las primeras semanas, elige uno en el que un PR malo sea una molestia, no un incidente. Si trabaja más gente en él, cuéntales lo que vas a hacer: vas a añadir archivos que van a ver.
 3. **Protege tiempo.** Unos 30 minutos al día de práctica deliberada además del trabajo normal, y 15 minutos para un check-in semanal. Si puedes, busca a alguien que siga el mismo plan y haz los check-ins en compañía.
-4. **Crea un archivo de plan** donde tu agente pueda leerlo, por ejemplo `kb/30-day-plan.md` en una base de conocimiento (knowledge base) personal o en el propio repositorio. El [laboratorio 10](lab.md) te da la plantilla.
+4. **Crea un archivo de plan** donde tu agente pueda leerlo, por ejemplo `kb/30-day-plan.md` en una base de conocimiento (knowledge base) personal o en el propio repositorio. La plantilla está en [`practice/lab-10/templates/`](../../../practice/lab-10/templates/), y el último paso del [laboratorio 10](lab.md) te guía para usarla.
 
 > [!NOTE]
 > **En The Agile Monkeys** hemos construido el seguimiento de cuatro semanas de nuestro workshop sobre este mismo plan: cada participante lo aplica a su código real y compara sus números de antes y después. Esos números son orientativos, no benchmarks. Su valor está en enseñar a cada persona qué ha cambiado para ella.
@@ -292,6 +292,6 @@ No escribas conclusiones: esas las escribo yo.
 - [El análisis de METR sobre sustitución de tareas](https://metr.org/blog/2026-05-08-task-substitution-and-uplift/): por qué la aceleración por tarea exagera el valor.
 - [La actualización de METR de 2026](https://metr.org/blog/2026-02-24-uplift-update/): por qué medir la productividad con IA es difícil, incluso para investigadores.
 - [Buenas prácticas de Claude Code](https://code.claude.com/docs/en/best-practices) y [buenas prácticas de Codex](https://learn.chatgpt.com/guides/best-practices): la guía oficial con la que contrastar tus hábitos.
-- [Laboratorio 10](lab.md): la lista de comprobación final y la plantilla de retrospectiva.
+- [Laboratorio 10](lab.md): revisa un plan de 30 días ya terminado y después empieza el tuyo. Sus [plantillas](../../../practice/lab-10/templates/) tienen el plan, el check-in, la lista de comprobación final y la retrospectiva.
 
 Siguiente: [Apéndice — Hacia dónde vamos](../appendix/where-we-are-heading.md) (opcional: los límites de esta práctica basada en portátiles y hacia dónde la llevamos; no lo necesitas para aplicar esta guía)
