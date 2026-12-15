@@ -2,34 +2,41 @@
 title: "Laboratorio 5 — De un backlog a pistas en paralelo"
 module: 5
 kind: lab
-minutes: 60
+minutes: 50
 level: intermediate
-last_reviewed: 2026-09-17
+last_reviewed: 2026-12-14
 ---
 
 # Laboratorio 5 — De un backlog a pistas en paralelo
 
 ## Objetivo
 
-Haz que un agente convierta el catálogo de issues de práctica en issues de GitHub, encuentre por sí solo los solapamientos entre ellas (incluido el único conflicto que necesita una decisión humana), aplique la decisión que ya registraste para ese conflicto en el [laboratorio 4](../04-context-is-infrastructure/lab.md), las agrupe en pistas de trabajo (tracks) y escriba prompts de arranque para tres pistas que ejecutarás a la vez en el [laboratorio 6](../06-run-sessions-in-parallel/lab.md).
+Dos cambios en Shelf parecen seguros por separado. Uno añade etiquetas a los libros. El otro versiona el archivo donde se guardan. ¿Puedes dejar que los dos equipos empiecen ya sin perder los libros de nadie cuando los cambios se encuentren? Sigue un libro a lo largo de tu plan y deja tres sesiones listas para el [laboratorio 6](../06-run-sessions-in-parallel/lab.md).
 
-Practicas las habilidades del [módulo 05](README.md): issues como prompts, dimensionar por radio de impacto, planificar un orden de merge y escribir prompts de arranque que resuelvan las decisiones antes de que arranque una sesión.
+Shelf tiene una usuaria real que no está en el código: Nadia, que dirige un club de lectura y abrió S7. El código no te dice cómo usa Shelf, qué necesita su club ni qué es lo más importante para ella. Se lo preguntas, y tu plan usa lo que te responda.
 
 ## Antes de empezar
 
-- **Tu copia del proyecto de práctica en GitHub.** Si hiciste el [laboratorio 0](../00-start-here/lab.md), ya la tienes. Si no, sigue la sección «Use it for the labs» del [README del proyecto de práctica](../../../practice/shelf/README.md) (usa `~/code/shelf`). En este laboratorio la llamamos «tu repositorio».
-- **GitHub CLI con sesión iniciada:** `gh auth status`.
-- **Un `main` limpio y al día:** `git fetch origin && git status` en tu repositorio dice que estás en `main`, al día y sin nada pendiente de commit.
-- **Recomendado:** el [laboratorio 4](../04-context-is-infrastructure/lab.md), para que tu repositorio tenga un AGENTS.md, un `kb/ACTIVE.md` y el registro de la decisión sobre C1 y C2, `kb/decisions/D-0001-storage-change-order.md`. El laboratorio funciona sin ellos: sáltate las partes de `ACTIVE.md` y toma la decisión en el paso 3.
-- **Trabajo previo:** conserva las issues que ya abriste para S1, la S2 opcional, S3 o S6. El paso 1 reutiliza las existentes, incluidas las cerradas.
+Usa tu [copia pública de práctica de Shelf](../../../practice/shelf/README.md) del laboratorio 0. El laboratorio 4 usó un repositorio de reuniones aparte. No lo toques. Puedes trabajar solo, con un agente de código, Git y la CLI de GitHub. Comprueba `gh repo view`, `gh auth status` y `git status`. Empieza desde un main limpio y al día. Ejecuta `git switch -c lab-5-plan`. Este es un PR de planificación. Deja el código de las funcionalidades para el laboratorio 6.
 
-**En tu propio repositorio:** reúne entre 6 y 12 trabajos próximos (elementos del backlog, notas de la hoja de ruta, una lista salida de una reunión) en un archivo que el agente pueda leer. Incluye al menos una pareja que sospeches que va a chocar. Donde este laboratorio usa `gh`, usa la CLI de tu gestor de issues, o pide al agente borradores que pegues tú.
+Guarda un archivo de notas fuera del repositorio, por ejemplo `~/notes/lab-5.md`.
+
+### Nadia
+
+Nadia está en **Ask Nadia**, en la página de este laboratorio en la Academy, justo encima de la entrega.
+
+- Dirige un club de lectura que usa Shelf y abrió S7. Sabe cómo usa Shelf hoy, qué necesita el club y qué es lo más importante para ella. No conoce el código.
+- Responde solo lo que le preguntes, y brevemente. Haz una pregunta por mensaje, en pocas palabras.
+- Tu agente no puede hablar con ella. Si necesitas algo de ella, se lo preguntas tú y se lo cuentas al agente. No dejes que un agente use el chat por ti.
+- La Academy guarda tu conversación con ella y la envía junto con tu entrega.
+
+Si sigues el curso sin la Academy, pide a un colega que haga de Nadia. Antes de empezar, esa persona decide en privado cómo usa hoy lo que imprime Shelf, qué necesita el club de S7 y qué issue abierta necesita primero, y responde solo lo que le preguntes.
 
 ## Pasos
 
-### 1. Crea las issues a partir del catálogo (10 minutos)
+### 1. Encuentra la colisión (15 minutos)
 
-Abre tu agente en la carpeta de Shelf. En Academy, pulsa **Copy task for my agent** y pega la tarea en la sesión. Incluye los nueve enunciados. Si lees en GitHub, pega el prompt y después el catálogo enlazado en el mismo mensaje.
+Abre tu agente en la carpeta de Shelf. En la Academy, elige **Copy task for my agent** y pégala en la sesión. Incluye las descripciones de las nueve issues. Si lees en GitHub, pega el prompt y después el catálogo enlazado en el mismo mensaje.
 
 ```text
 Usa las nueve issues de Shelf que figuran a continuación. Ejecuta gh repo view y muéstrame el propietario y el repositorio. Espera mi confirmación antes de crear o modificar issues.
@@ -41,160 +48,77 @@ Si completé el laboratorio 3, pídeme la URL del pull request de S6. Cuando te 
 Muéstrame una tabla con los nueve IDs, los números de issue, los títulos y los estados. Para ahí para que pueda comprobar el resultado.
 ```
 
-[Nueve enunciados de Shelf](../../../practice/issues/es.md "copy-task")
+[Nueve descripciones de issues de Shelf](../../../practice/issues/es.md "copy-task")
 
-**Fíjate en:** el agente se detiene después de `gh repo view` y espera a tu OK. Si tu configuración pide permiso para cada `gh issue create`, es la barrera de seguridad (guardrail) del [módulo 03](../03-close-the-loop/README.md) haciendo su trabajo: crear issues es una acción hacia fuera, y la puerta eres tú.
-
-**Punto de control:** `gh issue list --state all --limit 30` muestra exactamente una issue para cada una de S1–S7, C1 y C2,. Decidir qué puede ir en paralelo es tu trabajo en el paso 2.
-
-### 2. Encuentra los solapamientos antes de planificar (10 minutos)
-
-En la misma sesión:
+En la misma sesión, pregunta:
 
 ```text
-Lee AGENTS.md, el paquete shelf/ y los tests, y después lee cada issue abierta
-con gh issue view. No crees ni cambies nada. Dime:
-1. Para cada issue: los archivos que probablemente tocará, los contratos
-   compartidos que cambia (formatos de datos, funciones públicas, salida de
-   comandos) y un tamaño (S, M o L).
-2. Cada pareja de issues que se solapa. Di si cada solapamiento es textual
-   (mismas líneas, git se detendrá) o semántico (mismo contrato, git puede
-   integrarlo y el resultado seguir estando mal), y por qué.
-3. Cualquier issue que no esté lista para implementarse tal como está escrita.
+Lee las issues abiertas, shelf/ y los tests. ¿Qué cambios podrían romperse
+entre sí aunque Git los integre sin conflictos? Muestra un archivo y un
+símbolo de cada lado. ¿Qué trabajo necesita que se responda antes una
+pregunta?
+Para antes de elegir un orden o escribir un plan.
 ```
 
-**Punto de control:** guarda los solapamientos que propone el agente y las pruebas que aporta. Comprueba una afirmación en el código. Si falta un contrato compartido, pregunta qué issues cambian el formato del archivo guardado y apunta si cambia la respuesta. `git status` debería seguir limpio.
+**Punto de control:** Abre tú mismo el código. Encuentra dónde un libro se convierte en datos guardados y dónde se vuelve a leer. En `kb/tracks.md`, nombra un archivo y un símbolo, la suposición de la que dependen los dos cambios y un fallo que Git podría pasar por alto. Compartir un archivo no basta para explicar el riesgo.
 
-### 3. Aplica la decisión que ya tomaste (5 minutos)
+El código no es lo único que depende de lo que Shelf imprime y guarda. Pregunta a Nadia lo que necesites saber sobre cómo usa Shelf hoy. Apunta sus respuestas en tus notas, con sus palabras, junto con el número de tu pregunta: q1 es la primera que le enviaste, q2 la segunda. Si un cambio rompiera algo de lo que ella depende, añádelo a los riesgos de `kb/tracks.md` y di qué tiene que pasar antes de que ese cambio haga merge.
 
-C1 y C2 pueden hacer merge en cualquier orden, con consecuencias distintas:
+### 2. Sigue un libro a través del cambio (10 minutos)
 
-- **Primero C1:** se adapta C2, y la versión 2 del archivo incluye `tags`. Una sola versión, menos código.
-- **Primero C2:** se adapta C1, que sube el archivo a la versión 3 y añade una migración desde la versión 2. Más código, pero es lo que hace un proyecto real cuando la versión 2 ya está publicada.
+Tú decides qué cambio hace merge primero. Reutiliza una decisión existente en este repositorio si sigue siendo válida. Antes de pedirle al agente que escriba instrucciones, elige un libro e imagina a un usuario guardándolo **entre los dos merges**.
 
-Solo una persona puede elegir, y ya lo hiciste: el laboratorio 4 registró la elección como `D-0001`. No decidas dos veces. Indica al agente dónde está el registro:
+Añade tres líneas breves al plan, con tus propias palabras.
 
-```text
-Nuestra decisión sobre C1 y C2 está en kb/decisions/D-0001-storage-change-order.md.
-Añade una sección «Coordinación» a los cuerpos de C1 y C2: el conflicto
-semántico, el orden de merge, la decisión con su fecha y un enlace a D-0001, y
-lo que tiene que hacer la segunda para adaptarse. Si S1 o S6 sigue abierta,
-añade su solapamiento textual con C1 a las dos issues (hace merge antes que
-C1). Usa gh issue edit con --body-file, después vuelve a leer cada issue con
-gh issue view y confirma que el cambio se guardó.
-```
+- **Entre los merges.** ¿Cómo queda este libro en disco después del primer cambio? Incluye el formato y los campos que importan.
+- **Después de los dos.** ¿Qué debe leer la siguiente versión y qué debe escribir en el siguiente guardado? Indica un valor concreto que puedas comprobar.
+- **Fallo.** ¿Qué verías si la segunda sesión mantuviera sin más su suposición original?
 
-Si te saltaste el laboratorio 4, elige ahora un orden y sustituye la primera frase del prompt por `Decisión: <primero C1 | primero C2>, porque <una frase>. Antes, regístrala con la fecha de hoy en kb/decisions/D-0001-storage-change-order.md.`
+Pide a tu agente que ponga a prueba tu ejemplo. Corrige el plan si hace falta. No hace falta implementar nada ni ejecutar tests.
 
-**Fíjate en:** la relectura. Las herramientas a veces fallan en silencio, y una escritura no está terminada hasta que la has vuelto a leer.
+**Punto de control:** Quien lea tu ejemplo puede saber si un libro sobrevivió a la transición, aunque los dos cambios pasen sus propios tests.
 
-**Punto de control:** `gh issue view` sobre C1 y sobre C2 muestra una sección de Coordinación que nombra la otra issue por su número, con la decisión de `D-0001` y su fecha.
+### 3. Decide qué puede empezar a la vez (15 minutos)
 
-### 4. Agrupa en pistas y planifica los merges (10 minutos)
+Registra tu orden, la fecha, el motivo y la obligación de la segunda pista en `kb/decisions/D-0001-storage-change-order.md`. Reutiliza un registro existente si procede. Repite el orden y el motivo en `kb/tracks.md`. Con tu aprobación, haz que el agente enlace la decisión y añada coordinación a C1 y C2. Vuelve a leer las dos issues con `gh issue view`.
 
-```text
-Agrupa las issues abiertas en pistas. Una pista es trabajo que una sesión
-puede hacer en un worktree sin editar archivos que sean de otra pista.
-Reglas: una issue, un PR (no dividas issues en fases); las issues que no
-están listas no son pistas; usa el orden de merge de D-0001. Para
-cada pista da: sus issues, los archivos que son suyos, sus restricciones de
-merge y una prioridad calculada como
-(valor de negocio + urgencia + reducción de riesgo) / esfuerzo,
-con una frase que justifique cada puntuación.
-Escríbelo en kb/tracks.md con un diagrama de flujo mermaid pequeño en el que
-una flecha signifique «hace merge antes que». Si existe kb/ACTIVE.md, añade
-una fila por pista.
-```
+En el plan, asigna cada pista de trabajo (track) a los archivos que afecta. Distingue los archivos compartidos de un formato de datos compartido. Enumera qué puede empezar ya, qué tiene que hacer merge primero y por qué.
 
-**Fíjate en:** C1 y C2 en pistas separadas (o juntas, con un buen motivo), S7 fuera, cualquier issue abierta que se solape con C1 (S1, S6) haciendo merge antes que ella, una nota sobre el seguimiento «la exportación incluye las etiquetas» y puntuaciones de prioridad que defenderías. Corrige en una frase cualquier puntuación con la que no estés de acuerdo.
+Dos cosas de este paso dependen de Nadia, no del código:
 
-**Punto de control:** existe `kb/tracks.md` y recoge el orden entre C1 y C2 de `D-0001`. Si tienes un `ACTIVE.md`, `wc -l kb/ACTIVE.md` sigue por debajo de 100 líneas.
+- **Valor.** La pista A ejecuta sus issues una tras otra, así que su orden es una decisión de prioridad. Averigua con Nadia qué es lo más importante para ella y cuándo, y ordena A por valor, no por comodidad.
+- **S7.** Es una petición suya. Pregúntale lo que necesites para decidir cuál es la primera porción de S7. Registra su respuesta, qué cambiaría esa porción (comandos, y si cambia el formato del archivo de la estantería) y a qué pista tiene que esperar. No la implementes.
 
-### 5. Escribe prompts de arranque para tres pistas (15 minutos)
+Todo lo que el plan tome de Nadia cita el número de tu pregunta, por ejemplo "(Nadia, q2)".
 
-El laboratorio 6 ejecuta estas tres pistas a la vez:
+- **A** se ocupa de S4 y S5 en secuencia, además de cualquier S1, S2, S3 o S6 que siga abierta. Un PR por issue. Reutiliza los PR pendientes y deja cerrado lo que ya está cerrado. A hace merge primero.
+- **B** toma C1, las etiquetas.
+- **C** toma C2, las versiones del archivo.
 
-- **Pista A:** S4 y S5, issues independientes que añaden archivos (más el método `remove` de S5 en `shelf/store.py`).
-- **Pista B:** C1.
-- **Pista C:** C2.
+**Punto de control:** Las tres pueden empezar en worktrees separados. Dos personas que lean el plan deberían estar de acuerdo en qué pista se integra la última y qué debe comprobar.
 
-Si te saltaste laboratorios anteriores y S1, S2, S3 o S6 siguen abiertas, añádelas a la pista A, que hace merge primero. S2 y S3 solo añaden archivos, y S1 y S6 tienen que hacer merge antes que C1 de todos modos. Si alguna ya tiene un pull request abierto de su laboratorio, haz merge de ese pull request en lugar de empezar la issue otra vez.
+### 4. Prepara los tres arranques (10 minutos)
 
-```text
-Escribe prompts de arranque para tres pistas que se ejecutarán a la vez:
-A (<issues>), B (C1, #<número>) y C (C2, #<número>).
-Cada prompt necesita estas secciones: objetivo; lo que ya he comprobado
-(hechos con archivo:línea de tu análisis, para que la sesión no los vuelva a
-deducir); haz esto primero: demuestra la premisa; decisiones ya tomadas, no
-las reabras; alcance e «informa, no arregles»; reglas del repositorio que
-romperán el build; notas del entorno; coordinación con las otras dos pistas;
-si te ves tomando decisiones de diseño, para e informa; terminado cuando;
-informe final.
-La pista A hace sus issues una detrás de otra, con una rama y un PR para cada
-una. Worktrees: ../shelf-a, ../shelf-c1 y ../shelf-c2. Ramas: una por issue,
-con su nombre (por ejemplo s4-export, c1-tags, c2-file-version).
-Cada sesión usa su propio SHELF_PATH. Guarda los prompts como
-kb/kickoffs/a.md, kb/kickoffs/c1.md y kb/kickoffs/c2.md.
-```
+Pide a tu agente que redacte `kb/kickoffs/a.md`, `kb/kickoffs/c1.md` y `kb/kickoffs/c2.md`. Cada uno necesita un objetivo, una primera comprobación, límites, un worktree y un `SHELF_PATH` propios, y un final observable. Los dos prompts de almacenamiento tienen que coincidir en tu orden. Dale al segundo la comprobación concreta del paso 2.
 
-(Si tienes abierta [la plantilla del prompt de arranque](README.md#el-prompt-de-arranque), pégala después del prompt.)
+Lee ese segundo prompt por sí solo. ¿Mantendría intacto tu libro? Arregla todo lo que siga abierto a interpretación. Si ya funciona, déjalo como está.
 
-**Fíjate en:**
-
-- `D-0001` aparece en «decisiones ya tomadas» en B y en C.
-- En el prompt de la pista que hace merge en segundo lugar: «cuando te avise de que la otra ha hecho merge, haz merge de `origin/main` y adáptate», explicando qué significa adaptarse.
-- En la pista A: puede hacer merge en cualquier momento y no debe tocar `models.py` ni `store.py` (salvo S5, por su método `remove`).
-- Cada «terminado cuando» incluye `python -m unittest`.
-
-**Punto de control:** `ls kb/kickoffs/` muestra los tres archivos.
-
-### 6. Prueba un prompt en frío (5 minutos)
-
-Abre una sesión **nueva**, sin memoria de esta. Pega el contenido del prompt de arranque de la pista que hace merge en *segundo* lugar (C1 o C2) y después:
-
-```text
-Antes de hacer nada (no cambies archivos ni crees ningún worktree), responde
-en puntos: qué harás primero, qué decisiones están ya tomadas, qué queda fuera
-de alcance, qué harás cuando la otra pista haga merge y cómo sabrás que has
-terminado. Después lista cada pregunta que necesitarías que te respondieran
-antes de empezar.
-```
-
-**Fíjate en:** respuestas que salen directamente del prompt. Cada pregunta de su lista es un hueco en tu prompt, no un defecto del agente. Corrige el archivo para cada hueco real y después cierra esta sesión.
-
-**Punto de control:** la lista de preguntas está vacía, o cada pregunta ya tiene respuesta en el archivo.
-
-### 7. Haz commit del plan (5 minutos)
-
-Ejecuta tú estos comandos:
-
-```bash
-git add kb/
-git commit -m "Plan tracks and kickoff prompts for lab 6"
-git push
-```
-
-**Punto de control:** `git status` está limpio y `git log -1 --stat` lista los archivos de `kb/`.
+**Punto de control:** Añade al área de preparación solo tus archivos de planificación. Ejecuta `git diff --cached` y revisa el plan y los tres prompts. Haz commit, push y abre un pull request público contra el main de tu propio Shelf. Envía la URL del PR en Academy. Déjalo disponible para revisión y haz merge del plan antes de empezar el laboratorio 6.
 
 ## Cómo saber que has terminado
 
-- [ ] `gh issue list --state all --limit 30` muestra una issue por cada entrada del catálogo (S1–S7, C1, C2), sin duplicados.
-- [ ] `gh issue view` sobre C1 y sobre C2 muestra una sección de Coordinación que nombra la otra issue, el orden de merge y la decisión con fecha de `D-0001`.
-- [ ] S7 no tiene plan de implementación.
-- [ ] `kb/tracks.md` lista las pistas, los archivos de cada una, las prioridades justificadas y un diagrama mermaid.
-- [ ] `ls kb/kickoffs/` muestra `a.md`, `c1.md` y `c2.md`, y el prompt de la pista que hace merge en segundo lugar ha superado la prueba en frío.
-- [ ] `git status` está limpio y el commit está subido.
+- [ ] Las nueve issues existen una sola vez cada una, y C1 y C2 apuntan a la misma decisión.
+- [ ] Mi plan nombra un contrato compartido, un lugar del código y un libro concreto antes y después del segundo merge.
+- [ ] El plan separa el orden de arranque del orden de merge, asigna archivos a pistas y ordena la pista A según lo que Nadia necesita primero.
+- [ ] El plan recoge la respuesta de Nadia sobre S7 y qué cambia y de qué depende su primera porción.
+- [ ] Todo lo que el plan toma de Nadia cita el número de mi pregunta.
+- [ ] Mi PR público de planificación incluye tres archivos de arranque. La última pista puede comprobar la compatibilidad a partir de sus instrucciones.
 
 ## Reflexiona
 
-- ¿Encontró el agente el conflicto entre C1 y C2 sin ayuda? ¿Lo llamó semántico o solo vio el archivo de test compartido? ¿Qué podría haberlo hecho más evidente en el código?
-- ¿Qué decisiones has tomado hoy en una sola frase? ¿Dónde están escritas ahora, y las encontrará sin ti una sesión del laboratorio 6?
-- ¿Cuánto tiempo has pasado leyendo cuerpos de issues y cuánto revisando el plan que explicaba el agente? ¿Qué te saltarías la próxima vez?
-- Mira un prompt de arranque. ¿Qué sección quitarías para un arreglo de una línea, y cuál no quitarías nunca?
-
-[Comparar mi plan con la solución](../../../practice/issues/es-solution.md). ¿Qué diferencias cambiarían tu orden de merge?
+En la Academy, nombra el orden que elegiste, una consecuencia de invertirlo y por qué aceptas ese equilibrio. Después nombra una respuesta de Nadia que cambió tu plan, y qué cambió. Máximo 600 caracteres.
 
 ## Para ir más allá
 
-- **Conversa sobre S7.** Sigue sus criterios de aceptación: pide al agente las preguntas que necesitan respuesta y dos o tres opciones, cada una con los comandos que añade, los archivos que toca y si cambia el formato del archivo. Elige una, registra la decisión en `kb/decisions/` y crea issues solo para la primera rebanada.
-- **Escribe un paquete de traspaso** para esta sesión de planificación, como si te fueras una semana. Usa [la plantilla del paquete de traspaso](README.md#paquetes-de-traspaso). Mañana, abre una sesión nueva, pega solo el prompt de reanudación y comprueba si continúa bien.
+- **Escribe la primera porción de S7 como una issue.** En tu PR, añade `kb/issues/s7-first-slice.md`: el cuerpo de una issue autónoma para la porción que se deduce de la respuesta de Nadia, con problema, evidencia, esbozo de la solución, criterios de aceptación, fuera de alcance y coordinación con la pista de la que depende. Deja la implementación en pausa.
+- **Prueba un paquete de traspaso.** Separa hechos verificados, creencias y preguntas abiertas. Dale a una sesión nueva solo tu prompt de arranque. Incluye el paquete y una nota breve sobre lo que la sesión recuperó o se dejó y cómo lo comprobaste.
